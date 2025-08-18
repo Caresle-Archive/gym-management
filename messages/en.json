@@ -1,3 +1,34 @@
 {
-	"hello": "Hello"
+	"hello": "Hello",
+	"app_name": "Gym Management",
+	"save": "Save",
+	"cancel": "Cancel",
+	"delete": "Delete",
+	"Navigation": {
+		"dashboard": "Dashboard",
+		"clients": "Clients",
+		"subscriptions": "Subscriptions",
+		"invoices": "Invoices",
+		"equipment": "Equipment",
+		"settings": "Settings"
+	},
+	"Clients": {
+		"title": "Clients",
+		"description": "Manage your gym memebers and their information.",
+		"add": "Add Client",
+		"noData": "No Clients found",
+		"formTitle": "Add a new client",
+		"contactInformation": "Contact Information",
+		"membershipInformation": "Membership Information",
+		"formDelete": "Delete Client",
+		"formDeleteMsg": "Are you sure you want to delete this client?",
+		"form": {
+			"name": "Name",
+			"email": "Email",
+			"phone": "Phone",
+			"membership": "Membership",
+			"status": "Status",
+			"joinDate": "Join Date"
+		}
+	}
 }
