@@ -53,5 +53,30 @@
 			"plan": "Plan",
 			"autoRenew": "Auto Renew"
 		}
+	},
+	"Invoices": {
+		"title": "Invoices",
+		"description": "Generate and manage membership invoices.",
+		"add": "Add Invoice",
+		"noData": "No Invoices found",
+		"formTitle": "Add a new invoice",
+		"formDelete": "Delete Invoice",
+		"formDeleteMsg": "Are you sure you want to delete this invoice?",
+		"table": {
+			"invoiceId": "Invoice ID",
+			"client": "Client",
+			"description": "Description",
+			"amount": "Amount",
+			"status": "Status",
+			"issueDate": "Issue Date",
+			"dueDate": "Due Date"
+		},
+		"form": {
+			"client": "Client",
+			"amount": "Amount",
+			"dueDate": "Due Date",
+			"status": "Status",
+			"description": "Description"
+		}
 	}
 }
