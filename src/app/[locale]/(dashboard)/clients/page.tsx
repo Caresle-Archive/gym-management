@@ -12,13 +12,14 @@ import ClientTable from "./_components/client-table"
 import ClientDeleteModal from "./_components/_modal/client-delete-modal"
 import { AnimatePresence } from "framer-motion"
 
-export default function Page() {
+export default function ClientsPage() {
 	const t = useTranslations(langNamespace.clients)
 	const { show } = useClientStore(state => state)
 
 	return (
 		<div className="flex h-full">
 			<ClientDeleteModal />
+
 			<GeneralDashboardLayout>
 				<GeneralHeaderSection
 					title={t("title")}
