@@ -41,16 +41,19 @@ import {
 	LuLoaderCircle,
 	LuLogOut,
 	LuMoon,
+	LuPalette,
 	LuPaperclip,
 	LuPencil,
 	LuPhone,
 	LuRefreshCcw,
 	LuSearch,
 	LuSend,
+	LuShield,
 	LuSun,
 	LuTags,
 	LuTrash2,
 	LuTruck,
+	LuUser,
 	LuUsersRound,
 	LuWrench,
 	LuX,
@@ -58,6 +61,8 @@ import {
 
 const Icons = {
 	Misc: {
+		Security: LuShield,
+		Preferences: LuPalette,
 		Private: LuGlobeLock,
 		Archive: LuArchive,
 		Books: LuBookText,
@@ -92,6 +97,7 @@ const Icons = {
 		HelpCircle: LuCircleHelp,
 		ClipboardPen: LuClipboardPen,
 		Dollar: LuCircleDollarSign,
+		User: LuUser,
 	},
 	Navbar: {
 		Home: LuLayoutDashboard,

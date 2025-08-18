@@ -103,5 +103,9 @@
 			"status": "Status",
 			"description": "Description"
 		}
+	},
+	"Settings": {
+		"title": "Settings",
+		"description": "Manage your account settings and preferences."
 	}
 }
