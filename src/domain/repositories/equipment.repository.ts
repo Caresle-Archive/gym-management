@@ -1,9 +1,19 @@
-import { Equipment } from "../entities/equipment"
+import { Equipment, EquipmentCategory } from "../entities/equipment"
 
 export interface EquipmentRepository {
 	getAll(): Promise<Equipment[]>
 	getById(id: string): Promise<Equipment | null>
 	create(equipment: Equipment): Promise<Equipment>
 	update(equipment: Equipment): Promise<Equipment | null>
+	delete(id: string): Promise<void>
+}
+
+export interface EquipmentCategoryRepository {
+	getAll(): Promise<EquipmentCategory[]>
+	getById(id: string): Promise<EquipmentCategory | null>
+	create(equipmentCategory: EquipmentCategory): Promise<EquipmentCategory>
+	update(
+		equipmentCategory: EquipmentCategory,
+	): Promise<EquipmentCategory | null>
 	delete(id: string): Promise<void>
 }
