@@ -2,7 +2,7 @@ import { Equipment } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
 import { InMemoryEquipmentRepository } from "@/infrastructure/repository/equipment/in-memory-equipment.repository"
 
-class EquipmentService implements EquipmentRepository {
+class EquipmentService {
 	constructor(private equipmentRepository: EquipmentRepository) {}
 
 	getAll(): Promise<Equipment[]> {
