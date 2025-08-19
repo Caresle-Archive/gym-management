@@ -1,10 +1,15 @@
 export interface Equipment {
 	id: string
 	name: string
-	category?: string | null
+	category?: EquipmentCategory | null
 	location?: string | null
 	status?: string | null
 	lastMaintenance?: Date | null
 	nextMaintenance?: Date | null
 	warrantyActive: boolean
+}
+
+export interface EquipmentCategory {
+	id: string
+	name: string
 }
