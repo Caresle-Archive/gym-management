@@ -1,8 +1,13 @@
 import { z } from "zod"
 
+export const equipmentCategoryValidator = z.object({
+	id: z.string().default(`new-${Date.now()}`),
+	name: z.string(),
+})
+
 export const equipmentValidator = z.object({
 	name: z.string(),
-	category: z.string().optional(),
+	category: equipmentCategoryValidator.optional(),
 	location: z.string().optional(),
 	status: z.nullable(z.string().default("operational")),
 	lastMaintenance: z.nullable(z.date()),
