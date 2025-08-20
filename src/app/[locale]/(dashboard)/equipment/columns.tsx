@@ -2,19 +2,21 @@
 
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
-import { Button, Chip } from "@heroui/react"
+import { Button, Chip, Tooltip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 import { useEquipmentStore } from "./_states/equipment.state"
 import { useEquipmentDeleteStore } from "./_states/equipment-delete.state"
 import { Equipment } from "@/domain/entities/equipment"
+import { useEquipmentMaintenanceStore } from "./_states/equipment-maintenance.state"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsEquipment = () => {
 	const t = useTranslations(langNamespace.equipment)
-	const { update: udpateEdit } = useEquipmentStore.getState()
-	const { update: udpateDelete } = useEquipmentDeleteStore.getState()
+	const { update: updateEdit } = useEquipmentStore.getState()
+	const { update: updateDelete } = useEquipmentDeleteStore.getState()
+	const { update: updateMaintenance } = useEquipmentMaintenanceStore.getState()
 
 	return [
 		columnHelper.accessor("name", {
@@ -59,28 +61,43 @@ export const useColumnsEquipment = () => {
 		}),
 		columnHelper.accessor("actions", {
 			header: "Actions",
-			cell: () => {
+			cell: ({ row }) => {
+				const equipment = row.original as Equipment
+
 				return (
 					<div className="flex items-center gap-2">
-						<Button isIconOnly variant="flat" color="default">
-							<Icons.Navbar.Settings />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="secondary"
-							onPress={() => udpateEdit({ show: true })}
-						>
-							<Icons.Actions.Edit />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="danger"
-							onPress={() => udpateDelete({ show: true })}
-						>
-							<Icons.Actions.Delete />
-						</Button>
+						<Tooltip content={t("tooltip.maintenance")}>
+							<Button
+								isIconOnly
+								variant="flat"
+								color="default"
+								onPress={() =>
+									updateMaintenance({ show: true, item: equipment })
+								}
+							>
+								<Icons.Navbar.Settings />
+							</Button>
+						</Tooltip>
+						<Tooltip content={t("tooltip.edit")} color="secondary">
+							<Button
+								isIconOnly
+								variant="flat"
+								color="secondary"
+								onPress={() => updateEdit({ show: true })}
+							>
+								<Icons.Actions.Edit />
+							</Button>
+						</Tooltip>
+						<Tooltip content={t("tooltip.delete")} color="danger">
+							<Button
+								isIconOnly
+								variant="flat"
+								color="danger"
+								onPress={() => updateDelete({ show: true, item: equipment })}
+							>
+								<Icons.Actions.Delete />
+							</Button>
+						</Tooltip>
 					</div>
 				)
 			},

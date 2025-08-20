@@ -103,6 +103,11 @@
 		"operational": "Operational",
 		"underMaintenance": "Under Maintenance",
 		"outOfService": "Out of Service",
+		"tooltip": {
+			"maintenance": "Maintenance",
+			"edit": "Edit Equipment",
+			"delete": "Delete Equipment"
+		},
 		"table": {
 			"name": "Name",
 			"category": "Category",
@@ -115,11 +120,11 @@
 			"expired": "Expired"
 		},
 		"form": {
-			"client": "Client",
-			"amount": "Amount",
-			"dueDate": "Due Date",
+			"name": "Name",
+			"category": "Category",
+			"location": "Location",
 			"status": "Status",
-			"description": "Description"
+			"warrantyActive": "Warranty Active"
 		},
 		"formCategory": {
 			"name": "Name"

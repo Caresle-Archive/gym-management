@@ -1,11 +1,21 @@
-import React from "react"
+import React, { useMemo } from "react"
 import { motion } from "framer-motion"
 import { appAnimations } from "@/constants/animations"
-import { Button, Input } from "@heroui/react"
+import {
+	Autocomplete,
+	AutocompleteItem,
+	Button,
+	Input,
+	Select,
+	SelectItem,
+} from "@heroui/react"
 import Icons from "@/components/icons"
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { useEquipmentStore } from "../_states/equipment.state"
+import { useQuery } from "@tanstack/react-query"
+import { queryKeys } from "@/constants/queryKeys"
+import { equipmentCategoryConsumer } from "@/application/services/equipment-category.service"
 
 const FormHeader = () => {
 	const t = useTranslations()
@@ -37,20 +47,47 @@ const FormHeader = () => {
 
 const FormContent = () => {
 	const t = useTranslations(langNamespace.equipment)
+	const QCategories = useQuery({
+		queryKey: [queryKeys.equipmentCategory],
+		queryFn: () => equipmentCategoryConsumer.getAll(),
+	})
+
+	const categories = useMemo(() => QCategories.data ?? [], [QCategories.data])
 
 	return (
 		<form className="flex flex-col gap-2">
-			<Input label={t("form.client")} startContent={<Icons.Misc.Users />} />
 			<Input
-				label={t("form.description")}
-				startContent={<Icons.Misc.Description />}
+				label={t("form.name")}
+				startContent={<Icons.Misc.Users />}
+				placeholder="Leg Press Machine"
 			/>
-			<Input label={t("form.amount")} startContent={<Icons.Misc.Dollar />} />
-			<Input label={t("form.dueDate")} startContent={<Icons.Misc.Calendar />} />
+			<Autocomplete
+				items={categories}
+				aria-label="Category Selector"
+				label={t("form.category")}
+				startContent={<Icons.Misc.Order />}
+			>
+				{category => (
+					<AutocompleteItem key={category.id}>{category.name}</AutocompleteItem>
+				)}
+			</Autocomplete>
 			<Input
-				label={t("form.status")}
+				label={t("form.location")}
+				startContent={<Icons.Misc.Location />}
+				placeholder="Main Floor"
+			/>
+			<Select label={t("form.status")} startContent={<Icons.Misc.HelpCircle />}>
+				<SelectItem>Operational</SelectItem>
+				<SelectItem>Under Maintenance</SelectItem>
+				<SelectItem>Out of Service</SelectItem>
+			</Select>
+			<Select
+				label={t("form.warrantyActive")}
 				startContent={<Icons.Misc.HelpCircle />}
-			/>
+			>
+				<SelectItem>Active</SelectItem>
+				<SelectItem>Expired</SelectItem>
+			</Select>
 		</form>
 	)
 }

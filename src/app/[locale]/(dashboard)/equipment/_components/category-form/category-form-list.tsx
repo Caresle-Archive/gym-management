@@ -53,7 +53,7 @@ export default function CategoryFormList() {
 			<div>
 				<Input startContent={<Icons.Actions.Search />} placeholder="Search" />
 			</div>
-			<div className="flex-1 overflow-y-auto">
+			<div className="flex-1 overflow-y-auto flex flex-col gap-2">
 				{data.map(item => (
 					<CategoryItem key={item.id} category={item} />
 				))}
