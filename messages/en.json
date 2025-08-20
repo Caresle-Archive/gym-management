@@ -35,8 +35,10 @@
 		"title": "Subscriptions",
 		"description": "Manage membership plans and subscriptions.",
 		"add": "Add Subscription",
+		"addMembership": "Add Membership",
 		"noData": "No Subscriptions found",
 		"formTitle": "Add a new subscription",
+		"formTitleMembership": "Add a new membership",
 		"formDelete": "Delete Subscription",
 		"formDeleteMsg": "Are you sure you want to delete this subscription?",
 		"table": {
@@ -49,6 +51,11 @@
 			"autoRenew": "Auto Renew"
 		},
 		"form": {
+			"client": "Client",
+			"plan": "Plan",
+			"autoRenew": "Auto Renew"
+		},
+		"formMembership": {
 			"client": "Client",
 			"plan": "Plan",
 			"autoRenew": "Auto Renew"

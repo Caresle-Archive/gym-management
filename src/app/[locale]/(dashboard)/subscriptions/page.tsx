@@ -12,10 +12,15 @@ import { useSubscriptionsStore } from "./_states/subscriptions.state"
 import SubscriptionForm from "./_component/subscription-form"
 import { AnimatePresence } from "framer-motion"
 import SubscriptionDeleteModal from "./_component/_modal/subscription-delete-modal"
+import { useSubscriptionsMembershipStore } from "./_states/subscriptions-membership.state"
+import SubscriptionMembershipForm from "./_component/subscription-membership-form"
 
 export default function SubscriptionsPage() {
 	const t = useTranslations(langNamespace.subscriptions)
 	const { show } = useSubscriptionsStore(state => state)
+	const { show: showMembership } = useSubscriptionsMembershipStore(
+		state => state,
+	)
 
 	return (
 		<div className="flex h-full">
@@ -34,6 +39,9 @@ export default function SubscriptionsPage() {
 				</div>
 			</GeneralDashboardLayout>
 			<AnimatePresence>{show && <SubscriptionForm />}</AnimatePresence>
+			<AnimatePresence>
+				{showMembership && <SubscriptionMembershipForm />}
+			</AnimatePresence>
 		</div>
 	)
 }
