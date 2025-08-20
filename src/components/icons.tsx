@@ -39,6 +39,7 @@ import {
 	LuInbox,
 	LuLayoutDashboard,
 	LuLoaderCircle,
+	LuLocateFixed,
 	LuLogOut,
 	LuMoon,
 	LuPalette,
@@ -100,6 +101,7 @@ const Icons = {
 		ClipboardPen: LuClipboardPen,
 		Dollar: LuCircleDollarSign,
 		User: LuUser,
+		Location: LuLocateFixed,
 	},
 	Navbar: {
 		Home: LuLayoutDashboard,
