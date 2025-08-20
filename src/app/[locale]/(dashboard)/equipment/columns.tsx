@@ -2,47 +2,60 @@
 
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
-import { Button } from "@heroui/react"
+import { Button, Chip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 import { useEquipmentStore } from "./_states/equipment.state"
 import { useEquipmentDeleteStore } from "./_states/equipment-delete.state"
+import { Equipment } from "@/domain/entities/equipment"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsEquipment = () => {
-	const t = useTranslations(langNamespace.invoices)
+	const t = useTranslations(langNamespace.equipment)
 	const { update: udpateEdit } = useEquipmentStore.getState()
 	const { update: udpateDelete } = useEquipmentDeleteStore.getState()
 
 	return [
-		columnHelper.accessor("id", {
-			header: () => <span>{t("table.invoiceId")}</span>,
+		columnHelper.accessor("name", {
+			header: () => <span>{t("table.name")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("client", {
-			header: () => <span>{t("table.client")}</span>,
-			cell: info => info.getValue(),
+		columnHelper.accessor("category", {
+			header: () => <span>{t("table.category")}</span>,
+			cell: ({ row }) => {
+				const original = row.original as Equipment
+
+				return <Chip>{original.category?.name}</Chip>
+			},
 		}),
-		columnHelper.accessor("description", {
-			header: () => <span>{t("table.description")}</span>,
-			cell: info => info.getValue(),
-		}),
-		columnHelper.accessor("amount", {
-			header: () => <span>{t("table.amount")}</span>,
+		columnHelper.accessor("location", {
+			header: () => <span>{t("table.location")}</span>,
 			cell: info => info.getValue(),
 		}),
 		columnHelper.accessor("status", {
 			header: () => <span>{t("table.status")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("issueDate", {
-			header: () => <span>{t("table.issueDate")}</span>,
+		columnHelper.accessor("lastMaintenance", {
+			header: () => <span>{t("table.lastMaintenance")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("dueDate", {
-			header: () => <span>{t("table.dueDate")}</span>,
+		columnHelper.accessor("nextMaintenance", {
+			header: () => <span>{t("table.nextMaintenance")}</span>,
 			cell: info => info.getValue(),
+		}),
+		columnHelper.accessor("warrantyActive", {
+			header: () => <span>{t("table.warrantyActive")}</span>,
+			cell: ({ row }) => {
+				const warrantyActive = (row.original as Equipment).warrantyActive
+
+				return (
+					<Chip color={warrantyActive ? "primary" : "danger"}>
+						{warrantyActive ? t("table.active") : t("table.expired")}
+					</Chip>
+				)
+			},
 		}),
 		columnHelper.accessor("actions", {
 			header: "Actions",
