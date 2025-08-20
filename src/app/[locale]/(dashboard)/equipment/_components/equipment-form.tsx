@@ -1,94 +1,80 @@
-import React, { useMemo } from "react"
 import { motion } from "framer-motion"
 import { appAnimations } from "@/constants/animations"
-import {
-	Autocomplete,
-	AutocompleteItem,
-	Button,
-	Input,
-	Select,
-	SelectItem,
-} from "@heroui/react"
+import { addToast, Button } from "@heroui/react"
 import Icons from "@/components/icons"
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { useEquipmentStore } from "../_states/equipment.state"
-import { useQuery } from "@tanstack/react-query"
+import EquipmentFormContent from "./equipment-form/equipment-form-content"
+import { equipmentValidator } from "@/domain/validators/equipment.validator"
+import z from "zod"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { equipmentConsumer } from "@/application/services/equipment.service"
+import { Equipment } from "@/domain/entities/equipment"
 import { queryKeys } from "@/constants/queryKeys"
-import { equipmentCategoryConsumer } from "@/application/services/equipment-category.service"
 
 const FormHeader = () => {
 	const t = useTranslations()
 	const tEquipment = useTranslations(langNamespace.equipment)
-	const { update } = useEquipmentStore.getState()
+	const { update, closeModal } = useEquipmentStore.getState()
+	const queryClient = useQueryClient()
+
+	const mut = useMutation({
+		mutationFn: (item: Equipment) => equipmentConsumer.create(item),
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: [queryKeys.equipment],
+			})
+			closeModal()
+		},
+	})
 
 	const onCloseForm = () => {
 		update({ show: false })
 	}
 
 	const onSaveForm = () => {
-		update({ show: false })
+		const body = useEquipmentStore.getState().item
+
+		const validated = equipmentValidator.safeParse(body)
+
+		if (!validated.success) {
+			const errors = z.flattenError(validated.error).fieldErrors
+			addToast({
+				title: t("validationError"),
+				color: "danger",
+				timeout: 900,
+			})
+			update({ errors })
+			return
+		}
+
+		update({ errors: {} })
+		mut.mutate({ ...validated.data, id: `temp-${Date.now()}` })
 	}
 
 	return (
 		<div className="flex items-center justify-between mb-2">
 			<div className="flex items-center gap-2">
-				<Button isIconOnly variant="light" onPress={onCloseForm}>
+				<Button
+					isIconOnly
+					variant="light"
+					onPress={onCloseForm}
+					disabled={mut.isPending}
+				>
 					<Icons.Actions.Close className="size-5" />
 				</Button>
 				<h2 className="text-xl font-semibold">{tEquipment("formTitle")}</h2>
 			</div>
-			<Button color="primary" variant="solid" onPress={onSaveForm}>
+			<Button
+				color="primary"
+				variant="solid"
+				onPress={onSaveForm}
+				disabled={mut.isPending}
+			>
 				{t("save")}
 			</Button>
 		</div>
-	)
-}
-
-const FormContent = () => {
-	const t = useTranslations(langNamespace.equipment)
-	const QCategories = useQuery({
-		queryKey: [queryKeys.equipmentCategory],
-		queryFn: () => equipmentCategoryConsumer.getAll(),
-	})
-
-	const categories = useMemo(() => QCategories.data ?? [], [QCategories.data])
-
-	return (
-		<form className="flex flex-col gap-2">
-			<Input
-				label={t("form.name")}
-				startContent={<Icons.Misc.Users />}
-				placeholder="Leg Press Machine"
-			/>
-			<Autocomplete
-				items={categories}
-				aria-label="Category Selector"
-				label={t("form.category")}
-				startContent={<Icons.Misc.Order />}
-			>
-				{category => (
-					<AutocompleteItem key={category.id}>{category.name}</AutocompleteItem>
-				)}
-			</Autocomplete>
-			<Input
-				label={t("form.location")}
-				startContent={<Icons.Misc.Location />}
-				placeholder="Main Floor"
-			/>
-			<Select label={t("form.status")} startContent={<Icons.Misc.HelpCircle />}>
-				<SelectItem>Operational</SelectItem>
-				<SelectItem>Under Maintenance</SelectItem>
-				<SelectItem>Out of Service</SelectItem>
-			</Select>
-			<Select
-				label={t("form.warrantyActive")}
-				startContent={<Icons.Misc.HelpCircle />}
-			>
-				<SelectItem>Active</SelectItem>
-				<SelectItem>Expired</SelectItem>
-			</Select>
-		</form>
 	)
 }
 
@@ -102,7 +88,7 @@ export default function EquipmentForm() {
 			exit="exit"
 		>
 			<FormHeader />
-			<FormContent />
+			<EquipmentFormContent />
 		</motion.div>
 	)
 }

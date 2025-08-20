@@ -49,7 +49,10 @@ export class ApiEquipmentRepository implements EquipmentRepository {
 			const response = await axiosInstance.post(url, equipment)
 			const apiResponse: ApiResponse<Equipment> = response.data
 
-			if (apiResponse.status !== ResponseStatus.OK) {
+			if (
+				apiResponse.status !== ResponseStatus.OK &&
+				apiResponse.status !== ResponseStatus.CREATED
+			) {
 				console.error(apiResponse.message)
 				console.error(apiResponse.errors)
 				return equipment

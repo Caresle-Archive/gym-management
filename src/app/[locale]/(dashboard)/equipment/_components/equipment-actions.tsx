@@ -9,7 +9,7 @@ import { useEquipmentCategoryStore } from "../_states/equipment-category.state"
 
 export default function EquipmentActions() {
 	const t = useTranslations(langNamespace.equipment)
-	const { update } = useEquipmentStore.getState()
+	const { openModal } = useEquipmentStore.getState()
 	const { openModal: openCategoryModal } = useEquipmentCategoryStore.getState()
 
 	return (
@@ -22,11 +22,7 @@ export default function EquipmentActions() {
 				<Icons.Actions.Add />
 				{t("addCategory")}
 			</Button>
-			<Button
-				color="primary"
-				variant="flat"
-				onPress={() => update({ show: true })}
-			>
+			<Button color="primary" variant="flat" onPress={() => openModal()}>
 				<Icons.Actions.Add />
 				{t("add")}
 			</Button>

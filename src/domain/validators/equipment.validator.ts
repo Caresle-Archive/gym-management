@@ -10,8 +10,8 @@ export const equipmentValidator = z.object({
 	category: equipmentCategoryValidator.optional(),
 	location: z.string().optional(),
 	status: z.nullable(z.string().default("operational")),
-	lastMaintenance: z.nullable(z.date()),
-	nextMaintenance: z.nullable(z.date()),
+	lastMaintenance: z.nullable(z.date()).default(null),
+	nextMaintenance: z.nullable(z.date()).default(null),
 	warrantyActive: z.boolean().default(true),
 })
 
