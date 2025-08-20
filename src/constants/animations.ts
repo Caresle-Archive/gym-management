@@ -1,10 +1,10 @@
 const formVariants = {
 	hidden: {
-		x: "100%",
+		x: 0,
 		opacity: 0,
 	},
 	exit: {
-		x: "100%",
+		x: 0,
 		opacity: 0,
 		transition: {
 			type: "tween",

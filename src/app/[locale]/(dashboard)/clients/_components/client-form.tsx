@@ -7,31 +7,7 @@ import { Button, Input } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import React from "react"
 import { motion } from "framer-motion"
-
-const formVariants = {
-	hidden: {
-		x: "100%",
-		opacity: 0,
-	},
-	exit: {
-		x: "100%",
-		opacity: 0,
-		transition: {
-			type: "tween",
-			duration: 0.4,
-			ease: "easeOut",
-		},
-	},
-	visible: {
-		x: 0,
-		opacity: 1,
-		transition: {
-			type: "tween",
-			duration: 0.4,
-			ease: "easeIn",
-		},
-	},
-} as const
+import { appAnimations } from "@/constants/animations"
 
 const FormHeader = () => {
 	const t = useTranslations()
@@ -89,7 +65,7 @@ export default function ClientForm() {
 		<motion.div
 			className="w-1/2 p-4 border-l border-slate-300 bg-white"
 			initial={"hidden"}
-			variants={formVariants}
+			variants={appAnimations.general}
 			animate={"visible"}
 			exit={"exit"}
 		>
