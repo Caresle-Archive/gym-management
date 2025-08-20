@@ -10,6 +10,7 @@ export class ApiEquipmentRepository implements EquipmentRepository {
 	async getAll(): Promise<Equipment[]> {
 		try {
 			const response = await axiosInstance.get(url)
+
 			const apiResponse: ApiResponse<Equipment[]> = response.data
 
 			if (apiResponse.status !== ResponseStatus.OK) {
