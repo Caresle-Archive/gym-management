@@ -1,5 +1,6 @@
 import { Equipment } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
+import { ApiEquipmentRepository } from "@/infrastructure/repository/equipment/api-equipment.repository"
 import { InMemoryEquipmentRepository } from "@/infrastructure/repository/equipment/in-memory-equipment.repository"
 
 class EquipmentService {
@@ -28,4 +29,8 @@ class EquipmentService {
 
 export const equipmentService = new EquipmentService(
 	new InMemoryEquipmentRepository(),
+)
+
+export const equipmentConsumer = new EquipmentService(
+	new ApiEquipmentRepository(),
 )

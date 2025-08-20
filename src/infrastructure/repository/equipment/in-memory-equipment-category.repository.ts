@@ -1,7 +1,12 @@
 import { EquipmentCategory } from "@/domain/entities/equipment"
 import { EquipmentCategoryRepository } from "@/domain/repositories/equipment.repository"
 
-let equipmentCategoryList: EquipmentCategory[] = []
+let equipmentCategoryList: EquipmentCategory[] = [
+	{
+		id: "1",
+		name: "Category 1",
+	},
+]
 
 export class InMemoryEquipmentCategoryRepository
 	implements EquipmentCategoryRepository

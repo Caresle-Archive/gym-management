@@ -4,6 +4,7 @@
 	"save": "Save",
 	"cancel": "Cancel",
 	"delete": "Delete",
+	"validationError": "Validation Error",
 	"Navigation": {
 		"dashboard": "Dashboard",
 		"clients": "Clients",
@@ -90,25 +91,44 @@
 		"title": "Equipment Management",
 		"description": "Track and maintain your gym equipment",
 		"add": "Add equipment",
+		"addCategory": "Add Category",
 		"noData": "No Invoices found",
 		"formTitle": "Add a new equipment",
+		"formTitleEdit": "Edit Equipment",
+		"formCategoryTitle": "Add a new category",
+		"formCategoryTitleEdit": "Edit Category",
 		"formDelete": "Delete Equipment",
 		"formDeleteMsg": "Are you sure you want to delete this equipment?",
+		"formCategoryDelete": "Delete Category",
+		"formCategoryDeleteMsg": "Are you sure you want to delete this category?",
+		"operational": "Operational",
+		"underMaintenance": "Under Maintenance",
+		"outOfService": "Out of Service",
+		"tooltip": {
+			"maintenance": "Maintenance",
+			"edit": "Edit Equipment",
+			"delete": "Delete Equipment"
+		},
 		"table": {
-			"invoiceId": "Invoice ID",
-			"client": "Client",
-			"description": "Description",
-			"amount": "Amount",
+			"name": "Name",
+			"category": "Category",
+			"location": "Location",
 			"status": "Status",
-			"issueDate": "Issue Date",
-			"dueDate": "Due Date"
+			"lastMaintenance": "Last Maintenance",
+			"nextMaintenance": "Next Maintenance",
+			"warrantyActive": "Warranty",
+			"active": "Active",
+			"expired": "Expired"
 		},
 		"form": {
-			"client": "Client",
-			"amount": "Amount",
-			"dueDate": "Due Date",
+			"name": "Name",
+			"category": "Category",
+			"location": "Location",
 			"status": "Status",
-			"description": "Description"
+			"warrantyActive": "Warranty Active"
+		},
+		"formCategory": {
+			"name": "Name"
 		}
 	},
 	"Settings": {

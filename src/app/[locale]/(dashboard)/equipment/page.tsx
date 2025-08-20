@@ -9,17 +9,17 @@ import EquipmentActions from "./_components/equipment-actions"
 import EquipmentSummary from "./_components/equipment-summary"
 import EquipmentTable from "./_components/equipment-table"
 import EquipmentDeleteModal from "./_components/_modal/equipment-delete-modal"
-import { useEquipmentStore } from "./_states/equipment.state"
-import { AnimatePresence } from "framer-motion"
-import EquipmentForm from "./_components/equipment-form"
+import EquipmentCategoryDeleteModal from "./_components/_modal/equipment-category-delete-modal"
+import EquipmentFormSection from "./_components/equipment-form-section"
 
 export default function EquipmentPage() {
 	const t = useTranslations(langNamespace.equipment)
-	const { show } = useEquipmentStore(state => state)
 
 	return (
 		<div className="flex h-full">
 			<EquipmentDeleteModal />
+			<EquipmentCategoryDeleteModal />
+
 			<GeneralDashboardLayout>
 				<GeneralHeaderSection
 					title={t("title")}
@@ -34,7 +34,7 @@ export default function EquipmentPage() {
 				</div>
 			</GeneralDashboardLayout>
 
-			<AnimatePresence>{show && <EquipmentForm />}</AnimatePresence>
+			<EquipmentFormSection />
 		</div>
 	)
 }

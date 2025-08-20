@@ -2,72 +2,102 @@
 
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
-import { Button } from "@heroui/react"
+import { Button, Chip, Tooltip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 import { useEquipmentStore } from "./_states/equipment.state"
 import { useEquipmentDeleteStore } from "./_states/equipment-delete.state"
+import { Equipment } from "@/domain/entities/equipment"
+import { useEquipmentMaintenanceStore } from "./_states/equipment-maintenance.state"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsEquipment = () => {
-	const t = useTranslations(langNamespace.invoices)
-	const { update: udpateEdit } = useEquipmentStore.getState()
-	const { update: udpateDelete } = useEquipmentDeleteStore.getState()
+	const t = useTranslations(langNamespace.equipment)
+	const { openModal: openEdit } = useEquipmentStore.getState()
+	const { update: updateDelete } = useEquipmentDeleteStore.getState()
+	const { update: updateMaintenance } = useEquipmentMaintenanceStore.getState()
 
 	return [
-		columnHelper.accessor("id", {
-			header: () => <span>{t("table.invoiceId")}</span>,
+		columnHelper.accessor("name", {
+			header: () => <span>{t("table.name")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("client", {
-			header: () => <span>{t("table.client")}</span>,
-			cell: info => info.getValue(),
+		columnHelper.accessor("category", {
+			header: () => <span>{t("table.category")}</span>,
+			cell: ({ row }) => {
+				const original = row.original as Equipment
+
+				return <Chip>{original.category?.name}</Chip>
+			},
 		}),
-		columnHelper.accessor("description", {
-			header: () => <span>{t("table.description")}</span>,
-			cell: info => info.getValue(),
-		}),
-		columnHelper.accessor("amount", {
-			header: () => <span>{t("table.amount")}</span>,
+		columnHelper.accessor("location", {
+			header: () => <span>{t("table.location")}</span>,
 			cell: info => info.getValue(),
 		}),
 		columnHelper.accessor("status", {
 			header: () => <span>{t("table.status")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("issueDate", {
-			header: () => <span>{t("table.issueDate")}</span>,
+		columnHelper.accessor("lastMaintenance", {
+			header: () => <span>{t("table.lastMaintenance")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("dueDate", {
-			header: () => <span>{t("table.dueDate")}</span>,
+		columnHelper.accessor("nextMaintenance", {
+			header: () => <span>{t("table.nextMaintenance")}</span>,
 			cell: info => info.getValue(),
+		}),
+		columnHelper.accessor("warrantyActive", {
+			header: () => <span>{t("table.warrantyActive")}</span>,
+			cell: ({ row }) => {
+				const warrantyActive = (row.original as Equipment).warrantyActive
+
+				return (
+					<Chip color={warrantyActive ? "primary" : "danger"}>
+						{warrantyActive ? t("table.active") : t("table.expired")}
+					</Chip>
+				)
+			},
 		}),
 		columnHelper.accessor("actions", {
 			header: "Actions",
-			cell: () => {
+			cell: ({ row }) => {
+				const equipment = row.original as Equipment
+
 				return (
 					<div className="flex items-center gap-2">
-						<Button isIconOnly variant="flat" color="default">
-							<Icons.Navbar.Settings />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="secondary"
-							onPress={() => udpateEdit({ show: true })}
-						>
-							<Icons.Actions.Edit />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="danger"
-							onPress={() => udpateDelete({ show: true })}
-						>
-							<Icons.Actions.Delete />
-						</Button>
+						<Tooltip content={t("tooltip.maintenance")}>
+							<Button
+								isIconOnly
+								variant="flat"
+								color="default"
+								onPress={() =>
+									updateMaintenance({ show: true, item: equipment })
+								}
+							>
+								<Icons.Navbar.Settings />
+							</Button>
+						</Tooltip>
+						<Tooltip content={t("tooltip.edit")} color="secondary">
+							<Button
+								isIconOnly
+								variant="flat"
+								color="secondary"
+								onPress={() => openEdit(equipment)}
+							>
+								<Icons.Actions.Edit />
+							</Button>
+						</Tooltip>
+						<Tooltip content={t("tooltip.delete")} color="danger">
+							<Button
+								isIconOnly
+								variant="flat"
+								color="danger"
+								onPress={() => updateDelete({ show: true, item: equipment })}
+							>
+								<Icons.Actions.Delete />
+							</Button>
+						</Tooltip>
 					</div>
 				)
 			},

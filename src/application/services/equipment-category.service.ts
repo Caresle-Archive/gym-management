@@ -1,5 +1,6 @@
 import { EquipmentCategory } from "@/domain/entities/equipment"
 import { EquipmentCategoryRepository } from "@/domain/repositories/equipment.repository"
+import { ApiEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/api-equipment-category.repository"
 import { InMemoryEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/in-memory-equipment-category.repository"
 
 class EquipmentCategoryService {
@@ -32,4 +33,8 @@ class EquipmentCategoryService {
 
 export const equipmentCategoryService = new EquipmentCategoryService(
 	new InMemoryEquipmentCategoryRepository(),
+)
+
+export const equipmentCategoryConsumer = new EquipmentCategoryService(
+	new ApiEquipmentCategoryRepository(),
 )
