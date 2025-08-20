@@ -3,6 +3,7 @@ import { Equipment } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
 import { ApiResponse } from "@/helpers/api-response"
 import { axiosInstance } from "@/lib/axios"
+import { AxiosError } from "axios"
 
 const url = "/v1/equipment"
 
@@ -82,6 +83,11 @@ export class ApiEquipmentRepository implements EquipmentRepository {
 			return apiResponse.data
 		} catch (error) {
 			console.error(error)
+
+			if (error instanceof AxiosError) {
+				const response = error.response?.data as ApiResponse<null>
+				console.log(response)
+			}
 			return null
 		}
 	}

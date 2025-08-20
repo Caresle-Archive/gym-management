@@ -1,7 +1,21 @@
 import { Equipment } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
 
-let equipmentList: Equipment[] = []
+let equipmentList: Equipment[] = [
+	{
+		id: "1",
+		name: "Equipment 1",
+		category: {
+			id: "1",
+			name: "Category 1",
+		},
+		location: null,
+		status: null,
+		lastMaintenance: null,
+		nextMaintenance: null,
+		warrantyActive: true,
+	},
+]
 
 export class InMemoryEquipmentRepository implements EquipmentRepository {
 	getAll(): Promise<Equipment[]> {
@@ -28,6 +42,7 @@ export class InMemoryEquipmentRepository implements EquipmentRepository {
 	create(equipment: Equipment): Promise<Equipment> {
 		return new Promise(resolve => {
 			setTimeout(() => {
+				equipment.id = `new-${Date.now()}`
 				equipmentList.push(equipment)
 				resolve(equipment)
 			}, 1000)

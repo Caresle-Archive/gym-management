@@ -14,7 +14,7 @@ const columnHelper = createColumnHelper()
 
 export const useColumnsEquipment = () => {
 	const t = useTranslations(langNamespace.equipment)
-	const { update: updateEdit } = useEquipmentStore.getState()
+	const { openModal: openEdit } = useEquipmentStore.getState()
 	const { update: updateDelete } = useEquipmentDeleteStore.getState()
 	const { update: updateMaintenance } = useEquipmentMaintenanceStore.getState()
 
@@ -83,7 +83,7 @@ export const useColumnsEquipment = () => {
 								isIconOnly
 								variant="flat"
 								color="secondary"
-								onPress={() => updateEdit({ show: true })}
+								onPress={() => openEdit(equipment)}
 							>
 								<Icons.Actions.Edit />
 							</Button>

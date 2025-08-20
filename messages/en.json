@@ -94,6 +94,7 @@
 		"addCategory": "Add Category",
 		"noData": "No Invoices found",
 		"formTitle": "Add a new equipment",
+		"formTitleEdit": "Edit Equipment",
 		"formCategoryTitle": "Add a new category",
 		"formCategoryTitleEdit": "Edit Category",
 		"formDelete": "Delete Equipment",
