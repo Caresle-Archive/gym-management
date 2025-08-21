@@ -2,4 +2,6 @@ export const queryKeys = {
 	equipment: "equipment",
 	equipmentCategory: "equipmentCategory",
 	clients: "clients",
+	subscriptions: "subscriptions",
+	memberships: "memberships",
 }
