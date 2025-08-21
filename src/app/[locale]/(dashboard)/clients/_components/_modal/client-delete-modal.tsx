@@ -1,6 +1,8 @@
 "use client"
+import { clientConsumer } from "@/application/services/client.service"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
+import { queryKeys } from "@/constants/queryKeys"
 import { useClientDeleteStore } from "@/states/client-delete.state"
 import {
 	Button,
@@ -10,13 +12,25 @@ import {
 	ModalFooter,
 	ModalHeader,
 } from "@heroui/react"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import React from "react"
 
 export default function ClientDeleteModal() {
-	const { update, show } = useClientDeleteStore(state => state)
+	const { update, show, item } = useClientDeleteStore(state => state)
 	const tClient = useTranslations(langNamespace.clients)
 	const t = useTranslations()
+	const queryClient = useQueryClient()
+
+	const mut = useMutation({
+		mutationFn: async () => item?.id && clientConsumer.delete(item.id),
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: [queryKeys.clients],
+			})
+			update({ show: false })
+		},
+	})
 
 	return (
 		<Modal
@@ -29,12 +43,19 @@ export default function ClientDeleteModal() {
 					<Icons.Misc.Users />
 					{tClient("formDelete")}
 				</ModalHeader>
-				<ModalBody>{tClient("formDeleteMsg")}</ModalBody>
+				<ModalBody>
+					<p>{tClient("formDeleteMsg")}</p>
+					<div className="bg-slate-100 p-2 rounded-lg">
+						<div className="bg-white rounded-lg p-2">{item?.name}</div>
+					</div>
+				</ModalBody>
 				<ModalFooter>
 					<Button variant="ghost" onPress={() => update({ show: false })}>
 						{t("cancel")}
 					</Button>
-					<Button color="danger">{t("delete")}</Button>
+					<Button color="danger" onPress={() => mut.mutate()}>
+						{t("delete")}
+					</Button>
 				</ModalFooter>
 			</ModalContent>
 		</Modal>
