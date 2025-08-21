@@ -5,7 +5,7 @@ import { queryKeys } from "@/constants/queryKeys"
 import { EquipmentCategory } from "@/domain/entities/equipment"
 import { Button, Input } from "@heroui/react"
 import { useQuery } from "@tanstack/react-query"
-import React, { useMemo } from "react"
+import React, { useMemo, useState } from "react"
 import { useEquipmentCategoryStore } from "../../_states/equipment-category.state"
 import { useEquipmentCategoryDeleteStore } from "../../_states/equipment-category-delete.state"
 
@@ -41,20 +41,32 @@ const CategoryItem = ({ category }: { category: EquipmentCategory }) => {
 }
 
 export default function CategoryFormList() {
+	const [search, setSearch] = useState("")
 	const QCategories = useQuery({
 		queryKey: [queryKeys.equipmentCategory],
 		queryFn: () => equipmentCategoryConsumer.getAll(),
 	})
 
 	const data = useMemo(() => QCategories.data ?? [], [QCategories.data])
+	const dataToDisplay = useMemo(() => {
+		if (!search) return data
+		return data.filter(item =>
+			item.name.toLowerCase().includes(search.toLowerCase()),
+		)
+	}, [data, search])
 
 	return (
 		<div className="flex-1 flex overflow-y-auto flex-col gap-4">
 			<div>
-				<Input startContent={<Icons.Actions.Search />} placeholder="Search" />
+				<Input
+					startContent={<Icons.Actions.Search />}
+					placeholder="Search"
+					value={search}
+					onChange={e => setSearch(e.target.value)}
+				/>
 			</div>
 			<div className="flex-1 overflow-y-auto flex flex-col gap-2">
-				{data.map(item => (
+				{dataToDisplay.map(item => (
 					<CategoryItem key={item.id} category={item} />
 				))}
 			</div>

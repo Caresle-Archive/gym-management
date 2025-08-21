@@ -1,6 +1,12 @@
 "use client"
 
-import { Button } from "@heroui/react"
+import {
+	Button,
+	Dropdown,
+	DropdownItem,
+	DropdownMenu,
+	DropdownTrigger,
+} from "@heroui/react"
 import React from "react"
 import Icons from "@/components/icons"
 
@@ -12,9 +18,31 @@ export default function TopBar() {
 				<Button isIconOnly variant="light">
 					<Icons.Actions.Notification />
 				</Button>
-				<Button isIconOnly variant="light">
-					<Icons.Misc.Users />
-				</Button>
+				<Dropdown>
+					<DropdownTrigger>
+						<Button isIconOnly variant="light">
+							<Icons.Misc.User />
+						</Button>
+					</DropdownTrigger>
+					<DropdownMenu aria-label="user menu">
+						<DropdownItem
+							key={"profile"}
+							variant="flat"
+							startContent={<Icons.Misc.User />}
+						>
+							Profile
+						</DropdownItem>
+						<DropdownItem
+							key={"logout"}
+							color="danger"
+							variant="flat"
+							className="text-danger"
+							startContent={<Icons.Misc.Logout />}
+						>
+							Logout
+						</DropdownItem>
+					</DropdownMenu>
+				</Dropdown>
 			</div>
 		</div>
 	)
