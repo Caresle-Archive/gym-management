@@ -34,6 +34,17 @@ export async function POST(req: NextRequest) {
 				errors: errors.fieldErrors,
 			})
 		}
+
+		const client = await clientService.create({
+			...validated.data,
+			id: `temp-${Date.now()}`,
+		})
+
+		return apiResponse({
+			data: client,
+			status: ResponseStatus.OK,
+			message: "Client created successfully",
+		})
 	} catch (error) {
 		console.log(error)
 
