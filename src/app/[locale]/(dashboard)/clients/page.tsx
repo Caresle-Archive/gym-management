@@ -6,15 +6,12 @@ import { useTranslations } from "next-intl"
 import React from "react"
 import ClientActions from "./_components/client-actions"
 import NoDataFound from "@/components/shared/no-data-found"
-import ClientForm from "./_components/client-form"
-import { useClientStore } from "@/states/client.state"
 import ClientTable from "./_components/client-table"
 import ClientDeleteModal from "./_components/_modal/client-delete-modal"
-import { AnimatePresence } from "framer-motion"
+import ClientFormSection from "./_components/client-form-section"
 
 export default function ClientsPage() {
 	const t = useTranslations(langNamespace.clients)
-	const { show } = useClientStore(state => state)
 
 	return (
 		<div className="flex h-full">
@@ -31,7 +28,7 @@ export default function ClientsPage() {
 					<ClientTable />
 				</div>
 			</GeneralDashboardLayout>
-			<AnimatePresence>{show && <ClientForm />}</AnimatePresence>
+			<ClientFormSection />
 		</div>
 	)
 }

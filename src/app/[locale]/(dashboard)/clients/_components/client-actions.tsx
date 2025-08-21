@@ -8,14 +8,10 @@ import React from "react"
 
 export default function ClientActions() {
 	const t = useTranslations(langNamespace.clients)
-	const { update } = useClientStore.getState()
+	const { openModal } = useClientStore.getState()
 
 	return (
-		<Button
-			color="primary"
-			variant="flat"
-			onPress={() => update({ show: true })}
-		>
+		<Button color="primary" variant="flat" onPress={() => openModal()}>
 			<Icons.Actions.Add />
 			{t("add")}
 		</Button>

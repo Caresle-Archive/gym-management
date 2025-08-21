@@ -19,6 +19,7 @@
 		"add": "Add Client",
 		"noData": "No Clients found",
 		"formTitle": "Add a new client",
+		"formTitleEdit": "Edit client",
 		"contactInformation": "Contact Information",
 		"membershipInformation": "Membership Information",
 		"formDelete": "Delete Client",
@@ -30,6 +31,10 @@
 			"membership": "Membership",
 			"status": "Status",
 			"joinDate": "Join Date"
+		},
+		"table": {
+			"active": "Active",
+			"expired": "Expired"
 		}
 	},
 	"Subscriptions": {

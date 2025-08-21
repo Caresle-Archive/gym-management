@@ -9,7 +9,10 @@ let clients: Client[] = [
 		phone: "123456789",
 		joinDate: new Date(),
 		status: "active",
-		membership: "premium",
+		membership: {
+			id: "1",
+			name: "Basic",
+		},
 	},
 ]
 
