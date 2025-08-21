@@ -1,9 +1,10 @@
 "use client"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
+import { Client } from "@/domain/entities/client"
 import { useClientDeleteStore } from "@/states/client-delete.state"
 import { useClientStore } from "@/states/client.state"
-import { Button } from "@heroui/react"
+import { Button, Chip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 
@@ -11,17 +12,20 @@ const columnHelper = createColumnHelper()
 
 export const useColumnsClient = () => {
 	const t = useTranslations(langNamespace.clients)
-	const { update: udpateEdit } = useClientStore.getState()
-	const { update: udpateDelete } = useClientDeleteStore.getState()
+	const { openModal: openEdit } = useClientStore.getState()
+	const { update: updateDelete } = useClientDeleteStore.getState()
 
 	return [
 		columnHelper.accessor("name", {
 			header: () => <span>{t("form.name")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("membership", {
+		columnHelper.accessor("membership.name", {
 			header: () => <span>{t("form.membership")}</span>,
-			cell: info => info.getValue(),
+			cell: ({ row }) => {
+				const client = row.original as Client
+				return <Chip>{client.membership?.name ?? "No Membership"}</Chip>
+			},
 		}),
 		columnHelper.accessor("status", {
 			header: () => <span>{t("form.status")}</span>,
@@ -33,14 +37,16 @@ export const useColumnsClient = () => {
 		}),
 		columnHelper.accessor("actions", {
 			header: "Actions",
-			cell: () => {
+			cell: ({ row }) => {
+				const client = row.original as Client
+
 				return (
 					<div className="flex items-center gap-2">
 						<Button
 							isIconOnly
 							variant="flat"
 							color="secondary"
-							onPress={() => udpateEdit({ show: true })}
+							onPress={() => openEdit(client)}
 						>
 							<Icons.Actions.Edit />
 						</Button>
@@ -48,7 +54,7 @@ export const useColumnsClient = () => {
 							isIconOnly
 							variant="flat"
 							color="danger"
-							onPress={() => udpateDelete({ show: true })}
+							onPress={() => updateDelete({ show: true, item: client })}
 						>
 							<Icons.Actions.Delete />
 						</Button>
