@@ -1,5 +1,6 @@
 import { Subscription } from "@/domain/entities/subscription"
 import { SubscriptionRepository } from "@/domain/repositories/subscription.repository"
+import { ApiSubscriptionRepository } from "@/infrastructure/repository/subscription/api-subscription.repository"
 import { InMemorySubscriptionRepository } from "@/infrastructure/repository/subscription/in-memory-subscription.repository"
 
 class SubscriptionService {
@@ -28,4 +29,8 @@ class SubscriptionService {
 
 export const subscriptionService = new SubscriptionService(
 	new InMemorySubscriptionRepository(),
+)
+
+export const subscriptionConsumer = new SubscriptionService(
+	new ApiSubscriptionRepository(),
 )
