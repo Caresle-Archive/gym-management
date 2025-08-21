@@ -31,6 +31,7 @@ export class InMemoryEquipmentCategoryRepository
 	create(equipmentCategory: EquipmentCategory): Promise<EquipmentCategory> {
 		return new Promise(resolve => {
 			setTimeout(() => {
+				equipmentCategory.id = `new-${Date.now()}`
 				equipmentCategoryList.push(equipmentCategory)
 				resolve(equipmentCategory)
 			}, 1000)
