@@ -1,4 +1,3 @@
-"use client"
 import GeneralDashboardLayout from "@/components/layout/general-dashboard-layout"
 import GeneralHeaderSection from "@/components/shared/general-header-section"
 import NoDataFound from "@/components/shared/no-data-found"
@@ -8,19 +7,11 @@ import React from "react"
 import SubscriptionActions from "./_component/subscription-actions"
 import SubscriptionList from "./_component/subscription-list"
 import SubscriptionsTable from "./_component/subscriptions-table"
-import { useSubscriptionsStore } from "./_states/subscriptions.state"
-import SubscriptionForm from "./_component/subscription-form"
-import { AnimatePresence } from "framer-motion"
 import SubscriptionDeleteModal from "./_component/_modal/subscription-delete-modal"
-import { useSubscriptionsMembershipStore } from "./_states/subscriptions-membership.state"
-import SubscriptionMembershipForm from "./_component/subscription-membership-form"
+import SubscriptionFormSection from "./_component/subscription-form-section"
 
 export default function SubscriptionsPage() {
 	const t = useTranslations(langNamespace.subscriptions)
-	const { show } = useSubscriptionsStore(state => state)
-	const { show: showMembership } = useSubscriptionsMembershipStore(
-		state => state,
-	)
 
 	return (
 		<div className="flex h-full">
@@ -38,10 +29,7 @@ export default function SubscriptionsPage() {
 					<SubscriptionsTable />
 				</div>
 			</GeneralDashboardLayout>
-			<AnimatePresence>{show && <SubscriptionForm />}</AnimatePresence>
-			<AnimatePresence>
-				{showMembership && <SubscriptionMembershipForm />}
-			</AnimatePresence>
+			<SubscriptionFormSection />
 		</div>
 	)
 }
