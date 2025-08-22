@@ -9,6 +9,7 @@ import SubscriptionList from "./_component/subscription-list"
 import SubscriptionsTable from "./_component/subscriptions-table"
 import SubscriptionDeleteModal from "./_component/_modal/subscription-delete-modal"
 import SubscriptionFormSection from "./_component/subscription-form-section"
+import MembershipDeleteModal from "./_component/_modal/membership-delete-modal"
 
 export default function SubscriptionsPage() {
 	const t = useTranslations(langNamespace.subscriptions)
@@ -16,6 +17,7 @@ export default function SubscriptionsPage() {
 	return (
 		<div className="flex h-full">
 			<SubscriptionDeleteModal />
+			<MembershipDeleteModal />
 
 			<GeneralDashboardLayout>
 				<GeneralHeaderSection

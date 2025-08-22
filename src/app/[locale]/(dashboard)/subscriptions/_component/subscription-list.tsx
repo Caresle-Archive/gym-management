@@ -8,9 +8,11 @@ import { useQuery } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import React, { useMemo } from "react"
 import { useSubscriptionsMembershipStore } from "../_states/subscriptions-membership.state"
+import { useMembershipDeleteStore } from "../_states/membership-delete.state"
 
 const MembershipCard = ({ membership }: { membership: Membership }) => {
 	const { openModal } = useSubscriptionsMembershipStore.getState()
+	const { update: updateDelete } = useMembershipDeleteStore.getState()
 
 	return (
 		<Card>
@@ -26,7 +28,13 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 						>
 							<Icons.Actions.Edit />
 						</Button>
-						<Button size="sm" isIconOnly variant="light" color="danger">
+						<Button
+							size="sm"
+							isIconOnly
+							variant="light"
+							color="danger"
+							onPress={() => updateDelete({ item: membership, show: true })}
+						>
 							<Icons.Actions.Delete />
 						</Button>
 					</div>
