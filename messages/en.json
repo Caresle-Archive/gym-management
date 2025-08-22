@@ -5,6 +5,7 @@
 	"cancel": "Cancel",
 	"delete": "Delete",
 	"validationError": "Validation Error",
+	"showAll": "Show All",
 	"Navigation": {
 		"dashboard": "Dashboard",
 		"clients": "Clients",
@@ -44,9 +45,13 @@
 		"addMembership": "Add Membership",
 		"noData": "No Subscriptions found",
 		"formTitle": "Add a new subscription",
+		"formTitleEdit": "Edit subscription",
 		"formTitleMembership": "Add a new membership",
+		"formTitleMembershipEdit": "Edit membership",
 		"formDelete": "Delete Subscription",
 		"formDeleteMsg": "Are you sure you want to delete this subscription?",
+		"formMembershipDelete": "Delete membership",
+		"formMembershipDeleteMsg": "Are you sure you want to delete this membership?",
 		"table": {
 			"client": "Client",
 			"plan": "Plan",
@@ -54,17 +59,20 @@
 			"status": "Status",
 			"startDate": "Start Date",
 			"endDate": "End Date",
-			"autoRenew": "Auto Renew"
+			"autoRenew": "Auto Renew",
+			"yes": "Yes",
+			"no": "No"
 		},
 		"form": {
 			"client": "Client",
 			"plan": "Plan",
-			"autoRenew": "Auto Renew"
+			"autoRenew": "Auto Renew",
+			"status": "Status",
+			"startDate": "Start Date",
+			"price": "Price"
 		},
 		"formMembership": {
-			"client": "Client",
-			"plan": "Plan",
-			"autoRenew": "Auto Renew"
+			"name": "Name"
 		}
 	},
 	"Invoices": {
