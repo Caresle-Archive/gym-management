@@ -45,6 +45,7 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
 	create(subscription: Subscription): Promise<Subscription> {
 		return new Promise(resolve => {
 			setTimeout(() => {
+				subscription.id = `${subscriptionList.length + 1}`
 				subscriptionList.push(subscription)
 				resolve(subscription)
 			}, 1000)

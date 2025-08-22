@@ -32,6 +32,7 @@ export async function POST(req: NextRequest) {
 
 		if (!validated.success) {
 			const errors = z.flattenError(validated.error)
+			console.error(errors)
 			return apiResponse({
 				data: null,
 				status: ResponseStatus.BAD_REQUEST,
