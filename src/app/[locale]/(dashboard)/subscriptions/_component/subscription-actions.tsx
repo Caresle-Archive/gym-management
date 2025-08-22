@@ -9,8 +9,8 @@ import { useSubscriptionsMembershipStore } from "../_states/subscriptions-member
 
 export default function SubscriptionActions() {
 	const t = useTranslations(langNamespace.subscriptions)
-	const { update } = useSubscriptionsStore.getState()
-	const { update: udpateMembership } =
+	const { openModal: openModalSubscription } = useSubscriptionsStore.getState()
+	const { openModal: openModalMembership } =
 		useSubscriptionsMembershipStore.getState()
 
 	return (
@@ -18,7 +18,7 @@ export default function SubscriptionActions() {
 			<Button
 				color="secondary"
 				variant="flat"
-				onPress={() => udpateMembership({ show: true })}
+				onPress={() => openModalMembership()}
 			>
 				<Icons.Actions.Add />
 				{t("addMembership")}
@@ -26,7 +26,7 @@ export default function SubscriptionActions() {
 			<Button
 				color="primary"
 				variant="flat"
-				onPress={() => update({ show: true })}
+				onPress={() => openModalSubscription()}
 			>
 				<Icons.Actions.Add />
 				{t("add")}

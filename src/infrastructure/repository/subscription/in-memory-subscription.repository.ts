@@ -1,7 +1,28 @@
 import { Subscription } from "@/domain/entities/subscription"
 import { SubscriptionRepository } from "@/domain/repositories/subscription.repository"
 
-let subscriptionList: Subscription[] = []
+let subscriptionList: Subscription[] = [
+	{
+		id: "1",
+		clientId: "1",
+		price: 100,
+		status: "active",
+		endDate: new Date(),
+		autoRenew: false,
+		planId: "1",
+		startDate: new Date(),
+	},
+	{
+		id: "2",
+		clientId: "1",
+		price: 100,
+		status: "expired",
+		endDate: new Date(),
+		autoRenew: true,
+		planId: "1",
+		startDate: new Date(),
+	},
+]
 
 export class InMemorySubscriptionRepository implements SubscriptionRepository {
 	getAll(): Promise<Subscription[]> {
@@ -24,6 +45,7 @@ export class InMemorySubscriptionRepository implements SubscriptionRepository {
 	create(subscription: Subscription): Promise<Subscription> {
 		return new Promise(resolve => {
 			setTimeout(() => {
+				subscription.id = `${subscriptionList.length + 1}`
 				subscriptionList.push(subscription)
 				resolve(subscription)
 			}, 1000)

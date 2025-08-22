@@ -5,8 +5,8 @@ export const subscriptionValidator = z.object({
 	planId: z.string(),
 	price: z.coerce.number().min(0),
 	status: z.string().default("active"),
-	startDate: z.date().default(new Date()),
-	endDate: z.date().default(new Date()),
+	startDate: z.coerce.date().default(new Date()),
+	endDate: z.coerce.date().default(new Date()),
 	autoRenew: z.boolean().default(true),
 })
 
