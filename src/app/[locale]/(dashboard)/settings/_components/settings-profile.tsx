@@ -13,9 +13,47 @@ import {
 } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import React from "react"
+import { useSettings } from "../_hooks/use-settings"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { queryKeys } from "@/constants/queryKeys"
+import { SettingsProfile as SettingsProfileEntity } from "@/domain/entities/settings"
+import { settingsConsumer } from "@/application/services/settings.service"
 
 export default function SettingsProfile() {
 	const t = useTranslations(langNamespace.settings)
+	const queryClient = useQueryClient()
+	const { settings } = useSettings()
+
+	const mut = useMutation({
+		mutationFn: async (settingsProfile: SettingsProfileEntity) => {
+			return settingsConsumer.updateProfile(settingsProfile)
+		},
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: [queryKeys.settings],
+			})
+		},
+	})
+
+	const onChangeProperty = (key: string, value: string) => {
+		if (!settings) return
+
+		queryClient.setQueryData([queryKeys.settings], () => ({
+			...settings,
+			[key]: value,
+		}))
+	}
+
+	const onSavePreferences = () => {
+		if (!settings) return
+		const { name, email, phone }: SettingsProfileEntity = settings
+
+		mut.mutate({
+			name,
+			email,
+			phone,
+		})
+	}
 
 	return (
 		<Card>
@@ -33,13 +71,37 @@ export default function SettingsProfile() {
 				</div>
 				<Divider className="my-4" />
 				<div className="grid grid-cols-2 gap-2">
-					<Input label={"Name"} startContent={<Icons.Misc.Dollar />} />
-					<Input label={"Email"} startContent={<Icons.Misc.Dollar />} />
-					<Input label={"Phone"} startContent={<Icons.Misc.Dollar />} />
+					<Input
+						label={"Name"}
+						placeholder="John Doe"
+						startContent={<Icons.Misc.User />}
+						value={settings?.name ?? ""}
+						onChange={e => onChangeProperty("name", e.target.value)}
+					/>
+					<Input
+						label={"Email"}
+						placeholder="test@example.com"
+						startContent={<Icons.Misc.Inbox />}
+						value={settings?.email ?? ""}
+						onChange={e => onChangeProperty("email", e.target.value)}
+					/>
+					<Input
+						label={"Phone"}
+						placeholder="(555) 555-5555"
+						startContent={<Icons.Misc.Phone />}
+						value={settings?.phone ?? ""}
+						onChange={e => onChangeProperty("phone", e.target.value)}
+					/>
 				</div>
 			</CardBody>
 			<CardFooter>
-				<Button color="primary">{t("savePreferences")}</Button>
+				<Button
+					color="primary"
+					onPress={onSavePreferences}
+					disabled={mut.isPending}
+				>
+					{t("savePreferences")}
+				</Button>
 			</CardFooter>
 		</Card>
 	)

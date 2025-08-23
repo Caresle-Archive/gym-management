@@ -55,11 +55,17 @@ export default function SettingsSecurity() {
 				/>
 				<Divider className="my-2" />
 
-				<SecurityCard
-					title={t("security.deleteAccount")}
-					description={t("security.deleteAccountDescription")}
-					actionText={t("security.deleteAccount")}
-				/>
+				<div className="flex flex-col gap-2">
+					<div>
+						<h3 className="font-semibold">{t("security.deleteAccount")}</h3>
+						<p className="text-slate-500">
+							{t("security.deleteAccountDescription")}
+						</p>
+					</div>
+					<Button className="w-fit" color="danger">
+						{t("security.deleteAccount")}
+					</Button>
+				</div>
 			</CardBody>
 		</Card>
 	)
