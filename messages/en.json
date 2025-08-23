@@ -179,13 +179,23 @@
 			"deleteAccount": "Delete Account",
 			"deleteAccountDescription": "Permanently delete your account and all associated data."
 		},
+		"language": {
+			"title": "Language",
+			"en": "English",
+			"es": "Spanish"
+		},
+		"currency": {
+			"title": "Currency",
+			"usd": "US Dollar",
+			"mxn": "Mexican Peso"
+		},
 		"savePreferences": "Save Preferences",
 		"systemPreferences": "System Preferences",
 		"systemPreferencesDescription": "Configure your system settings and regional preferences.",
 		"notificationsTitle": "Notifications",
 		"notificationsDescription": "Choose how you want to be notified about updates and activities.",
-		"secuirtyTitle": "Security Settings",
-		"secuirtyDescription": "Configure your system settings and regional preferences."
+		"securityTitle": "Security Settings",
+		"securityDescription": "Configure your system settings and regional preferences."
 	},
 	"Dashboard": {
 		"title": "Dashboard",
