@@ -146,7 +146,46 @@
 	},
 	"Settings": {
 		"title": "Settings",
-		"description": "Manage your account settings and preferences."
+		"description": "Manage your account settings and preferences.",
+		"profile": {
+			"title": "Profile",
+			"description": "Update your personal information and profile details.",
+			"changePhoto": "Change photo"
+		},
+		"notifications": {
+			"email": "Email",
+			"emailDescription": "Receive email notifications about important updates",
+			"push": "Push Notifications",
+			"pushDescription": "Receive push notifications on your devices",
+			"weeklyReport": "Weekly Report",
+			"weeklyReportDescription": "Get weekly summary reports via email",
+			"paymentAlerts": "Payment Alerts",
+			"paymentAlertsDescription": "Get notified about payment issues and updates"
+		},
+		"preferences": {
+			"title": "System Preferences",
+			"description": "Configure your system settings and regional preferences."
+		},
+		"security": {
+			"password": "Password",
+			"passwordDescription": "Change your password to keep your account secure.",
+			"passwordChange": "Change Password",
+			"2fa": "Two-Factor Authentication",
+			"2faDescription": "Add an extra layer of security to your account.",
+			"2faEnable": "Enable 2FA",
+			"login": "Login Sessions",
+			"loginDescription": "Manage your active login sessions.",
+			"loginAction": "View Sessions",
+			"deleteAccount": "Delete Account",
+			"deleteAccountDescription": "Permanently delete your account and all associated data."
+		},
+		"savePreferences": "Save Preferences",
+		"systemPreferences": "System Preferences",
+		"systemPreferencesDescription": "Configure your system settings and regional preferences.",
+		"notificationsTitle": "Notifications",
+		"notificationsDescription": "Choose how you want to be notified about updates and activities.",
+		"secuirtyTitle": "Security Settings",
+		"secuirtyDescription": "Configure your system settings and regional preferences."
 	},
 	"Dashboard": {
 		"title": "Dashboard",

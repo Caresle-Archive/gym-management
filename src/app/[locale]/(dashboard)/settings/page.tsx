@@ -15,10 +15,7 @@ export default function SettingsPage() {
 					description={t("description")}
 					actions={<></>}
 				/>
-
-				{/* <div className="bg-slate-100 flex-1 rounded-lg flex flex-col p-2"> */}
 				<SettingsContent />
-				{/* </div> */}
 			</GeneralDashboardLayout>
 		</div>
 	)

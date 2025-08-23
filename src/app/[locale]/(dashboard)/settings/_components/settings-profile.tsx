@@ -1,5 +1,6 @@
 "use client"
 import Icons from "@/components/icons"
+import { langNamespace } from "@/constants/langNamespace"
 import {
 	Avatar,
 	Button,
@@ -10,22 +11,23 @@ import {
 	Divider,
 	Input,
 } from "@heroui/react"
+import { useTranslations } from "next-intl"
 import React from "react"
 
 export default function SettingsProfile() {
+	const t = useTranslations(langNamespace.settings)
+
 	return (
 		<Card>
 			<CardHeader className="flex flex-col items-start">
-				<h3 className="font-semibold">Profile</h3>
-				<p className="text-slate-500">
-					Update your personal information and profile details.
-				</p>
+				<h3 className="font-semibold">{t("profile.title")}</h3>
+				<p className="text-slate-500">{t("profile.description")}</p>
 			</CardHeader>
 			<CardBody>
 				<div className="flex items-center gap-2">
 					<Avatar showFallback size="lg" />
 					<div>
-						<Button variant="bordered">Change photo</Button>
+						<Button variant="bordered">{t("profile.changePhoto")}</Button>
 						<p className="text-slate-500 text-sm">JPG, GIF or PNG. 1MB max.</p>
 					</div>
 				</div>
@@ -37,7 +39,7 @@ export default function SettingsProfile() {
 				</div>
 			</CardBody>
 			<CardFooter>
-				<Button color="primary">Save</Button>
+				<Button color="primary">{t("savePreferences")}</Button>
 			</CardFooter>
 		</Card>
 	)

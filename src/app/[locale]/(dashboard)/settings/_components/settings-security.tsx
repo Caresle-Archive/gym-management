@@ -1,63 +1,65 @@
+import { langNamespace } from "@/constants/langNamespace"
 import { Button, Card, CardBody, CardHeader, Divider } from "@heroui/react"
-import React from "react"
+import { useTranslations } from "next-intl"
+
+const SecurityCard = ({
+	title,
+	description,
+	actionText,
+}: {
+	title: string
+	description: string
+	actionText: string
+}) => {
+	return (
+		<div className="flex flex-col gap-2">
+			<div>
+				<h3 className="font-semibold">{title}</h3>
+				<p className="text-slate-500">{description}</p>
+			</div>
+			<Button className="w-fit" variant="bordered">
+				{actionText}
+			</Button>
+		</div>
+	)
+}
 
 export default function SettingsSecurity() {
+	const t = useTranslations(langNamespace.settings)
+
 	return (
 		<Card>
 			<CardHeader className="flex flex-col items-start">
-				<h3 className="font-semibold">System Preferences</h3>
-				<p className="text-slate-500">
-					Configure your system settings and regional preferences.
-				</p>
+				<h3 className="font-semibold">{t("securityTitle")}</h3>
+				<p className="text-slate-500">{t("securityDescription")}</p>
 			</CardHeader>
 			<CardBody>
-				<div className="flex flex-col gap-2">
-					<div>
-						<h3 className="font-semibold">Password</h3>
-						<p className="text-slate-500">
-							Change your password to keep your account secure.
-						</p>
-					</div>
-					<Button className="w-fit" variant="bordered">
-						Change Password
-					</Button>
-				</div>
+				<SecurityCard
+					title={t("security.password")}
+					description={t("security.passwordDescription")}
+					actionText={t("security.passwordChange")}
+				/>
+
 				<Divider className="my-2" />
-				<div className="flex flex-col gap-2">
-					<div>
-						<h3 className="font-semibold">Two-Factor Authentication</h3>
-						<p className="text-slate-500">
-							Add an extra layer of security to your account.
-						</p>
-					</div>
-					<Button className="w-fit" variant="bordered">
-						Enable 2FA
-					</Button>
-				</div>
+				<SecurityCard
+					title={t("security.2fa")}
+					description={t("security.2faDescription")}
+					actionText={t("security.2faEnable")}
+				/>
+
 				<Divider className="my-2" />
-				<div className="flex flex-col gap-2">
-					<div>
-						<h3 className="font-semibold">Login Sessions</h3>
-						<p className="text-slate-500">
-							Manage and review your active login sessions.
-						</p>
-					</div>
-					<Button className="w-fit" variant="bordered">
-						View Sessions
-					</Button>
-				</div>
+				<SecurityCard
+					title={t("security.login")}
+					description={t("security.loginDescription")}
+					actionText={t("security.loginAction")}
+				/>
 				<Divider className="my-2" />
-				<div className="flex flex-col gap-2">
-					<div>
-						<h3 className="font-semibold">Delete Account</h3>
-						<p className="text-slate-500">
-							Permanently delete your account and all associated data
-						</p>
-					</div>
-					<Button color="danger" className="w-fit">
-						Delete Account
-					</Button>
-				</div>
+
+				<SecurityCard
+					title={t("security.deleteAccount")}
+					description={t("security.deleteAccountDescription")}
+					actionText={t("security.deleteAccount")}
+				/>
 			</CardBody>
 		</Card>
 	)
