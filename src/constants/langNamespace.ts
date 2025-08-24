@@ -6,4 +6,5 @@ export const langNamespace = Object.freeze({
 	settings: "Settings",
 	navigation: "Navigation",
 	dashboard: "Dashboard",
+	login: "Login",
 })

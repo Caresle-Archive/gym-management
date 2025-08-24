@@ -1,11 +1,20 @@
 {
 	"hello": "Hello",
-	"app_name": "Gym Management",
+	"appName": "Gym Management",
+	"appDescription": "Simple gym management app for owners of gyms.",
 	"save": "Save",
+	"getStarted": "Get Started",
 	"cancel": "Cancel",
 	"delete": "Delete",
 	"validationError": "Validation Error",
 	"showAll": "Show All",
+	"Login": {
+		"title": "Login",
+		"description": "Login to your account",
+		"username": "Username",
+		"password": "Password",
+		"login": "Login"
+	},
 	"Navigation": {
 		"dashboard": "Dashboard",
 		"clients": "Clients",
