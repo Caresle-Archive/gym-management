@@ -19,6 +19,24 @@ export class EquipmentMapper {
 
 		return equipment
 	}
+
+	static fromRecord(record: Record<string, any>): Equipment {
+		const category: EquipmentCategory = EquipmentCategoryMapper.fromRecord({
+			equipment_category_id: record.equipment_category_id,
+			name: record.equipment_category_name,
+		})
+
+		return {
+			id: `${record.equipment_id}`,
+			name: record.name,
+			category,
+			location: record.location,
+			status: record.status,
+			lastMaintenance: record.last_maintenance,
+			nextMaintenance: record.next_maintenance,
+			warrantyActive: record.warranty_active,
+		}
+	}
 }
 
 export class EquipmentCategoryMapper {

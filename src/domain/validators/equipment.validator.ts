@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 export const equipmentCategoryValidator = z.object({
-	id: z.string().default(`new-${Date.now()}`),
+	id: z.coerce.string().default(`new-${Date.now()}`),
 	name: z.string().min(1),
 })
 
