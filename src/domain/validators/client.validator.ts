@@ -17,5 +17,5 @@ export const clientValidator = z.object({
 })
 
 export const clientUpdateValidator = clientValidator.extend({
-	id: z.string().min(3).max(50),
+	id: z.string().min(1),
 })
