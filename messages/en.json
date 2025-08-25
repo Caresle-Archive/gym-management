@@ -208,6 +208,12 @@
 	},
 	"Dashboard": {
 		"title": "Dashboard",
-		"description": "Welcome back! Here's what's happening at "
+		"description": "Welcome back! Here's what's happening at ",
+		"recentActivity": "Recent Activity",
+		"upcomingPayments": "Upcoming Payments",
+		"totalMembers": "Total Members",
+		"activeSubscriptions": "Active Subscriptions",
+		"monthlyRevenue": "Monthly Revenue",
+		"equipmentStatus": "Equipment Status"
 	}
 }
