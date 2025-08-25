@@ -1,7 +1,7 @@
 import { Client } from "@/domain/entities/client"
 import { ClientRepository } from "@/domain/repositories/client.repository"
 import { ApiClientRepository } from "@/infrastructure/repository/client/api-client.repository"
-import { InMemoryClientRepository } from "@/infrastructure/repository/client/in-memory-client.repository"
+import { PostgreClientRepository } from "@/infrastructure/repository/client/postgre-client.repository"
 
 class ClientService {
 	constructor(private clientRepository: ClientRepository) {}
@@ -27,5 +27,5 @@ class ClientService {
 	}
 }
 
-export const clientService = new ClientService(new InMemoryClientRepository())
+export const clientService = new ClientService(new PostgreClientRepository())
 export const clientConsumer = new ClientService(new ApiClientRepository())

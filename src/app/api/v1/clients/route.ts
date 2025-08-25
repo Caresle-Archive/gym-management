@@ -1,7 +1,7 @@
 import { clientService } from "@/application/services/client.service"
 import { ResponseStatus } from "@/constants/response-status"
 import { clientValidator } from "@/domain/validators/client.validator"
-import { apiResponse } from "@/helpers/api-response"
+import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
 import { z } from "zod"
 
@@ -16,6 +16,7 @@ export async function GET() {
 		})
 	} catch (error) {
 		console.error(error)
+		return generalErrorHandler(error)
 	}
 }
 
@@ -48,10 +49,6 @@ export async function POST(req: NextRequest) {
 	} catch (error) {
 		console.log(error)
 
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
