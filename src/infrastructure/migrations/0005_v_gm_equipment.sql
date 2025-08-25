@@ -9,6 +9,7 @@ create or replace view v_gm_equipment as (
         left join category ec using(equipment_category_id)
     )
     select
+        equipment_id,
         row_to_json(equipment_ds) equipment
     from equipment_ds
 );
