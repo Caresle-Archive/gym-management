@@ -5,6 +5,6 @@ export interface Subscription {
 	price: number
 	status: string
 	startDate: Date
-	endDate: Date
+	endDate: Date | null
 	autoRenew: boolean
 }
