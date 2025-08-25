@@ -1,3 +1,5 @@
+import { ResponseStatus } from "@/constants/response-status"
+
 export interface ApiResponse<T> {
 	data: T
 	status: number
@@ -19,4 +21,20 @@ export function apiResponse<T>({
 	}
 
 	return Response.json(body, { status: body.status })
+}
+
+export function generalErrorHandler(error: any) {
+	if (error instanceof SyntaxError) {
+		return apiResponse({
+			data: null,
+			status: ResponseStatus.BAD_REQUEST,
+			message: "Invalid data",
+		})
+	}
+
+	return apiResponse({
+		data: null,
+		status: ResponseStatus.INTERNAL_SERVER_ERROR,
+		message: "Server error",
+	})
 }
