@@ -14,4 +14,19 @@ export class ClientMapper {
 
 		return client
 	}
+
+	static fromRecord(record: Record<string, any>): Client {
+		const joinDate = new Date(record.join_date)
+
+		const client: Client = {
+			id: `${record.client_id}`,
+			name: record.name,
+			email: record.email,
+			phone: record.phone,
+			joinDate,
+			status: record.status,
+		}
+
+		return client
+	}
 }

@@ -17,6 +17,7 @@ pool.on("error", (err: any, client: any) => {
 
 export const pgQuery = async (query: string, params: any[] = []) => {
 	const client = await pool.connect()
+
 	try {
 		const res = await client.query(query, params)
 		return res.rows

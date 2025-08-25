@@ -1,7 +1,7 @@
 import { clientService } from "@/application/services/client.service"
 import { ResponseStatus } from "@/constants/response-status"
 import { clientUpdateValidator } from "@/domain/validators/client.validator"
-import { apiResponse } from "@/helpers/api-response"
+import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { ClientMapper } from "@/infrastructure/mappers/client.mapper"
 import { NextRequest } from "next/server"
 import z from "zod"
@@ -22,11 +22,7 @@ export async function GET(_: NextRequest, { params }: ClientParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -64,11 +60,7 @@ export async function PUT(req: NextRequest, { params }: ClientParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -84,10 +76,6 @@ export async function DELETE(_: NextRequest, { params }: ClientParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
