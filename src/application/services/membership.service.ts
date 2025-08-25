@@ -1,7 +1,7 @@
 import { Membership } from "@/domain/entities/membership"
 import { MemebershipRepository } from "@/domain/repositories/membership.repository"
 import { ApiMembershipRepository } from "@/infrastructure/repository/membership/api-membership.repository"
-import { InMemoryMembershipRepository } from "@/infrastructure/repository/membership/in-memory-membership.repository"
+import { PostgreMembershipRepository } from "@/infrastructure/repository/membership/postgre-membership.repository"
 
 class MembershipService {
 	constructor(private membershipRepository: MemebershipRepository) {}
@@ -28,7 +28,7 @@ class MembershipService {
 }
 
 export const membershipService = new MembershipService(
-	new InMemoryMembershipRepository(),
+	new PostgreMembershipRepository(),
 )
 export const membershipConsumer = new MembershipService(
 	new ApiMembershipRepository(),

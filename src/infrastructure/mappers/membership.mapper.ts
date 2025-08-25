@@ -7,4 +7,11 @@ export class MembershipMapper {
 			name: json.name,
 		}
 	}
+
+	static fromRecord(record: Record<string, any>): Membership {
+		return {
+			id: `${record.membership_id}`,
+			name: record.name,
+		}
+	}
 }
