@@ -28,4 +28,11 @@ export class EquipmentCategoryMapper {
 			name: json.name,
 		}
 	}
+
+	static fromRecord(record: Record<string, any>): EquipmentCategory {
+		return {
+			id: `${record.equipment_category_id}`,
+			name: record.name,
+		}
+	}
 }
