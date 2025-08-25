@@ -1,7 +1,7 @@
 import { Equipment } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
 import { ApiEquipmentRepository } from "@/infrastructure/repository/equipment/api-equipment.repository"
-import { InMemoryEquipmentRepository } from "@/infrastructure/repository/equipment/in-memory-equipment.repository"
+import { PostgreEquipmentRepository } from "@/infrastructure/repository/equipment/postgre-equipment.repository"
 
 class EquipmentService {
 	constructor(private equipmentRepository: EquipmentRepository) {}
@@ -28,7 +28,7 @@ class EquipmentService {
 }
 
 export const equipmentService = new EquipmentService(
-	new InMemoryEquipmentRepository(),
+	new PostgreEquipmentRepository(),
 )
 
 export const equipmentConsumer = new EquipmentService(

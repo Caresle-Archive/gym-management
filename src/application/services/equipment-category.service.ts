@@ -1,7 +1,7 @@
 import { EquipmentCategory } from "@/domain/entities/equipment"
 import { EquipmentCategoryRepository } from "@/domain/repositories/equipment.repository"
 import { ApiEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/api-equipment-category.repository"
-import { InMemoryEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/in-memory-equipment-category.repository"
+import { PostgreEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/postgre-equipment-category.repository"
 
 class EquipmentCategoryService {
 	constructor(
@@ -32,7 +32,7 @@ class EquipmentCategoryService {
 }
 
 export const equipmentCategoryService = new EquipmentCategoryService(
-	new InMemoryEquipmentCategoryRepository(),
+	new PostgreEquipmentCategoryRepository(),
 )
 
 export const equipmentCategoryConsumer = new EquipmentCategoryService(

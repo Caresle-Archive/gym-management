@@ -2,7 +2,7 @@ import { equipmentService } from "@/application/services/equipment.service"
 import { ResponseStatus } from "@/constants/response-status"
 import { Equipment } from "@/domain/entities/equipment"
 import { equipmentValidator } from "@/domain/validators/equipment.validator"
-import { apiResponse } from "@/helpers/api-response"
+import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
 import z from "zod"
 
@@ -17,11 +17,7 @@ export async function GET() {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -41,7 +37,7 @@ export async function POST(req: NextRequest) {
 			})
 		}
 
-		const equipment = equipmentService.create(validated.data as Equipment)
+		const equipment = await equipmentService.create(validated.data as Equipment)
 
 		return apiResponse({
 			data: equipment,
@@ -50,10 +46,6 @@ export async function POST(req: NextRequest) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }

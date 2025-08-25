@@ -1,7 +1,7 @@
 import { equipmentCategoryService } from "@/application/services/equipment-category.service"
 import { ResponseStatus } from "@/constants/response-status"
 import { equipmentCategoryValidator } from "@/domain/validators/equipment.validator"
-import { apiResponse } from "@/helpers/api-response"
+import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
 import z from "zod"
 
@@ -21,11 +21,7 @@ export async function GET(_: NextRequest, { params }: EquipmentCategoryParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -67,11 +63,7 @@ export async function PUT(
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -90,10 +82,6 @@ export async function DELETE(
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
