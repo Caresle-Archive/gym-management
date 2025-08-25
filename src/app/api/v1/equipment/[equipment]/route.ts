@@ -1,7 +1,7 @@
 import { equipmentService } from "@/application/services/equipment.service"
 import { ResponseStatus } from "@/constants/response-status"
 import { equipmentUpdateValidator } from "@/domain/validators/equipment.validator"
-import { apiResponse } from "@/helpers/api-response"
+import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
 import z from "zod"
 
@@ -21,11 +21,7 @@ export async function GET(_: NextRequest, { params }: EquipmentParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -60,11 +56,7 @@ export async function PUT(req: NextRequest, { params }: EquipmentParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
 
@@ -80,10 +72,6 @@ export async function DELETE(_: NextRequest, { params }: EquipmentParams) {
 		})
 	} catch (error) {
 		console.error(error)
-		return apiResponse({
-			data: null,
-			status: ResponseStatus.INTERNAL_SERVER_ERROR,
-			message: "Server error",
-		})
+		return generalErrorHandler(error)
 	}
 }
