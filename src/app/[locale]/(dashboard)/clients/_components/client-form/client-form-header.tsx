@@ -28,7 +28,6 @@ export default function ClientFormHeader() {
 
 	const mut = useMutation({
 		mutationFn: async (item: Client) => {
-			console.log(item)
 			if (item.id?.includes("temp")) {
 				return clientConsumer.create(item)
 			}

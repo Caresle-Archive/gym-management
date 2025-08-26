@@ -7,6 +7,7 @@ import { useClientStore } from "@/states/client.state"
 import { Button, Chip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
+import { useClientShowStore } from "./_states/client-show.state"
 
 const columnHelper = createColumnHelper()
 
@@ -14,6 +15,7 @@ export const useColumnsClient = () => {
 	const t = useTranslations(langNamespace.clients)
 	const { openModal: openEdit } = useClientStore.getState()
 	const { update: updateDelete } = useClientDeleteStore.getState()
+	const { openModal: openShow } = useClientShowStore.getState()
 
 	return [
 		columnHelper.accessor("name", {
@@ -42,6 +44,9 @@ export const useColumnsClient = () => {
 
 				return (
 					<div className="flex items-center gap-2">
+						<Button isIconOnly variant="flat" onPress={() => openShow(client)}>
+							<Icons.Actions.Show />
+						</Button>
 						<Button
 							isIconOnly
 							variant="flat"
