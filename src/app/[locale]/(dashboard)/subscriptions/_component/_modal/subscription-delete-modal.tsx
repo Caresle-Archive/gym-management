@@ -13,8 +13,8 @@ import { useTranslations } from "next-intl"
 import React from "react"
 import { useSubscriptionsDeleteStore } from "../../_states/subscriptions-delete.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { subscriptionConsumer } from "@/application/services/subscription.service"
 import { queryKeys } from "@/constants/queryKeys"
+import { subscriptionConsumer } from "@/application/client/subscription.service"
 
 export default function SubscriptionDeleteModal() {
 	const { update, show, item } = useSubscriptionsDeleteStore(state => state)

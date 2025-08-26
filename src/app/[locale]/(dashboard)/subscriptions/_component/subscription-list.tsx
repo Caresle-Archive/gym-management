@@ -1,5 +1,4 @@
 "use client"
-import { membershipConsumer } from "@/application/services/membership.service"
 import Icons from "@/components/icons"
 import { queryKeys } from "@/constants/queryKeys"
 import { Membership } from "@/domain/entities/membership"
@@ -9,6 +8,7 @@ import { useTranslations } from "next-intl"
 import React, { useMemo } from "react"
 import { useSubscriptionsMembershipStore } from "../_states/subscriptions-membership.state"
 import { useMembershipDeleteStore } from "../_states/membership-delete.state"
+import { membershipConsumer } from "@/application/client/membership.client"
 
 const MembershipCard = ({ membership }: { membership: Membership }) => {
 	const { openModal } = useSubscriptionsMembershipStore.getState()

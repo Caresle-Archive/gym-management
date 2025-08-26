@@ -4,7 +4,7 @@ import { useColumnsEquipment } from "../columns"
 import DataTable from "@/components/table/data-table"
 import { useQuery } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
-import { equipmentConsumer } from "@/application/services/equipment.service"
+import { equipmentConsumer } from "@/application/client/equipment.client"
 
 export default function EquipmentTable() {
 	const QEquipment = useQuery({

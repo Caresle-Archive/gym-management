@@ -13,8 +13,8 @@ import { useTranslations } from "next-intl"
 import React from "react"
 import { useMembershipDeleteStore } from "../../_states/membership-delete.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { membershipConsumer } from "@/application/services/membership.service"
 import { queryKeys } from "@/constants/queryKeys"
+import { membershipConsumer } from "@/application/client/membership.client"
 
 export default function MembershipDeleteModal() {
 	const { update, show, item } = useMembershipDeleteStore(state => state)

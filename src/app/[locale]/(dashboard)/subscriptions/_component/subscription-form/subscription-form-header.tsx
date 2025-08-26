@@ -7,10 +7,10 @@ import { addToast, Button } from "@heroui/react"
 import Icons from "@/components/icons"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Subscription } from "@/domain/entities/subscription"
-import { subscriptionConsumer } from "@/application/services/subscription.service"
 import { queryKeys } from "@/constants/queryKeys"
 import { subscriptionValidator } from "@/domain/validators/subscription.validator"
 import z from "zod"
+import { subscriptionConsumer } from "@/application/client/subscription.service"
 
 const Title = () => {
 	const tSubscription = useTranslations(langNamespace.subscriptions)

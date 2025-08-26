@@ -1,4 +1,4 @@
-import { subscriptionService } from "@/application/services/subscription.service"
+import { subscriptionService } from "@/application/serve/subscription.server"
 import { ResponseStatus } from "@/constants/response-status"
 import { subscriptionUpdateValidator } from "@/domain/validators/subscription.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"

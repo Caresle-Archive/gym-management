@@ -1,5 +1,4 @@
 "use client"
-import { equipmentCategoryConsumer } from "@/application/services/equipment-category.service"
 import Icons from "@/components/icons"
 import { queryKeys } from "@/constants/queryKeys"
 import { EquipmentCategory } from "@/domain/entities/equipment"
@@ -8,6 +7,7 @@ import { useQuery } from "@tanstack/react-query"
 import React, { useMemo, useState } from "react"
 import { useEquipmentCategoryStore } from "../../_states/equipment-category.state"
 import { useEquipmentCategoryDeleteStore } from "../../_states/equipment-category-delete.state"
+import { equipmentCategoryConsumer } from "@/application/client/equipment-category.client"
 
 const CategoryItem = ({ category }: { category: EquipmentCategory }) => {
 	const { setItem } = useEquipmentCategoryStore.getState()

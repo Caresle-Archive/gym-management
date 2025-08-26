@@ -4,7 +4,7 @@ import React, { useMemo } from "react"
 import { useColumnsClient } from "../columns"
 import { useQuery } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
-import { clientConsumer } from "@/application/services/client.service"
+import { clientConsumer } from "@/application/client/client.client"
 
 export default function ClientTable() {
 	const columns = useColumnsClient()

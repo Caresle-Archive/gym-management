@@ -1,5 +1,5 @@
 "use client"
-import { clientConsumer } from "@/application/services/client.service"
+import { clientConsumer } from "@/application/client/client.client"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import { queryKeys } from "@/constants/queryKeys"

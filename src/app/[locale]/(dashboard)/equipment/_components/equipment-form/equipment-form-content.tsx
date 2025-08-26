@@ -1,4 +1,3 @@
-import { equipmentCategoryConsumer } from "@/application/services/equipment-category.service"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import { queryKeys } from "@/constants/queryKeys"
@@ -15,6 +14,7 @@ import React, { useMemo } from "react"
 import { useEquipmentStore } from "../../_states/equipment.state"
 import { Equipment } from "@/domain/entities/equipment"
 import { equipmentStatus } from "@/constants/equipmentStatus"
+import { equipmentCategoryConsumer } from "@/application/client/equipment-category.client"
 
 export default function EquipmentFormContent() {
 	const t = useTranslations(langNamespace.equipment)

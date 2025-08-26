@@ -13,8 +13,8 @@ import { useTranslations } from "next-intl"
 import React from "react"
 import { useEquipmentDeleteStore } from "../../_states/equipment-delete.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { equipmentConsumer } from "@/application/services/equipment.service"
 import { queryKeys } from "@/constants/queryKeys"
+import { equipmentConsumer } from "@/application/client/equipment.client"
 
 export default function EquipmentDeleteModal() {
 	const { update, show, item } = useEquipmentDeleteStore(state => state)

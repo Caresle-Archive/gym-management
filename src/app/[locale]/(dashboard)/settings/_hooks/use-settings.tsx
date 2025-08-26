@@ -1,6 +1,6 @@
 "use client"
 
-import { settingsConsumer } from "@/application/services/settings.service"
+import { settingsConsumer } from "@/application/client/settings.client"
 import { queryKeys } from "@/constants/queryKeys"
 import { Settings } from "@/domain/entities/settings"
 import { useQuery, UseQueryResult } from "@tanstack/react-query"

@@ -1,5 +1,4 @@
 "use client"
-import { settingsConsumer } from "@/application/services/settings.service"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import { queryKeys } from "@/constants/queryKeys"
@@ -17,6 +16,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import { useSettings } from "../_hooks/use-settings"
 import { SettingsPreferences as SettingsPreferencesEntity } from "@/domain/entities/settings"
+import { settingsConsumer } from "@/application/client/settings.client"
 
 export default function SettingsPreferences() {
 	const t = useTranslations(langNamespace.settings)

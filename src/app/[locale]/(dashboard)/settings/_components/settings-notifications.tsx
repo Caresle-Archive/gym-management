@@ -1,5 +1,4 @@
 "use client"
-import { settingsConsumer } from "@/application/services/settings.service"
 import { langNamespace } from "@/constants/langNamespace"
 import { queryKeys } from "@/constants/queryKeys"
 import { SettingsNotifications as SettingsNotificationsEntity } from "@/domain/entities/settings"
@@ -15,6 +14,7 @@ import {
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import { useSettings } from "../_hooks/use-settings"
+import { settingsConsumer } from "@/application/client/settings.client"
 
 const OptionCard = ({
 	title,

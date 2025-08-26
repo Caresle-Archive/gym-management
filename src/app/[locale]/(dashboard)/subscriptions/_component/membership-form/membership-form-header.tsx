@@ -9,8 +9,8 @@ import { membershipValidator } from "@/domain/validators/membership.validator"
 import z from "zod"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Membership } from "@/domain/entities/membership"
-import { membershipConsumer } from "@/application/services/membership.service"
 import { queryKeys } from "@/constants/queryKeys"
+import { membershipConsumer } from "@/application/client/membership.client"
 
 const Title = () => {
 	const tSubscription = useTranslations(langNamespace.subscriptions)

@@ -1,5 +1,4 @@
 "use client"
-import { equipmentCategoryConsumer } from "@/application/services/equipment-category.service"
 import { queryKeys } from "@/constants/queryKeys"
 import { EquipmentCategory } from "@/domain/entities/equipment"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -10,6 +9,7 @@ import { equipmentCategoryValidator } from "@/domain/validators/equipment.valida
 import z from "zod"
 import { addToast, Button } from "@heroui/react"
 import Icons from "@/components/icons"
+import { equipmentCategoryConsumer } from "@/application/client/equipment-category.client"
 
 const Title = () => {
 	const tEquipment = useTranslations(langNamespace.equipment)

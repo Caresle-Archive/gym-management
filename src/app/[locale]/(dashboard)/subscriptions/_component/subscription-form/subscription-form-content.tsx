@@ -1,5 +1,4 @@
 "use client"
-import { clientConsumer } from "@/application/services/client.service"
 import Icons from "@/components/icons"
 import { queryKeys } from "@/constants/queryKeys"
 import { Subscription } from "@/domain/entities/subscription"
@@ -17,7 +16,8 @@ import React, { useMemo } from "react"
 import { useSubscriptionsStore } from "../../_states/subscriptions.state"
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
-import { membershipConsumer } from "@/application/services/membership.service"
+import { membershipConsumer } from "@/application/client/membership.client"
+import { clientConsumer } from "@/application/client/client.client"
 
 export default function SubscriptionFormContent() {
 	const t = useTranslations(langNamespace.subscriptions)

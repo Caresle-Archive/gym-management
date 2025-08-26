@@ -17,7 +17,7 @@ import { useSettings } from "../_hooks/use-settings"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
 import { SettingsProfile as SettingsProfileEntity } from "@/domain/entities/settings"
-import { settingsConsumer } from "@/application/services/settings.service"
+import { settingsConsumer } from "@/application/client/settings.client"
 
 export default function SettingsProfile() {
 	const t = useTranslations(langNamespace.settings)

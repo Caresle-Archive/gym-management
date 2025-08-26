@@ -5,12 +5,12 @@ import React from "react"
 import { useEquipmentStore } from "../../_states/equipment.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Equipment } from "@/domain/entities/equipment"
-import { equipmentConsumer } from "@/application/services/equipment.service"
 import { queryKeys } from "@/constants/queryKeys"
 import { equipmentValidator } from "@/domain/validators/equipment.validator"
 import { addToast, Button } from "@heroui/react"
 import z from "zod"
 import Icons from "@/components/icons"
+import { equipmentConsumer } from "@/application/client/equipment.client"
 
 const Title = () => {
 	const { item } = useEquipmentStore(state => state)
