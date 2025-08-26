@@ -14,7 +14,7 @@ export default function ClientsPage() {
 	const t = useTranslations(langNamespace.clients)
 
 	return (
-		<div className="flex h-full">
+		<div className="flex h-full overflow-y-auto">
 			<ClientDeleteModal />
 
 			<GeneralDashboardLayout>
