@@ -1,10 +1,7 @@
 import { Subscription } from "@/domain/entities/subscription"
 import { SubscriptionRepository } from "@/domain/repositories/subscription.repository"
-import { ApiSubscriptionRepository } from "@/infrastructure/repository/subscription/api-subscription.repository"
-import { InMemorySubscriptionRepository } from "@/infrastructure/repository/subscription/in-memory-subscription.repository"
-import { PostgreSubscriptionRepository } from "@/infrastructure/repository/subscription/postgre-subscription.repository"
 
-class SubscriptionService {
+export class SubscriptionService {
 	constructor(private subscriptionRepository: SubscriptionRepository) {}
 
 	getAll(): Promise<Subscription[]> {
@@ -27,11 +24,3 @@ class SubscriptionService {
 		return this.subscriptionRepository.delete(id)
 	}
 }
-
-export const subscriptionService = new SubscriptionService(
-	new PostgreSubscriptionRepository(),
-)
-
-export const subscriptionConsumer = new SubscriptionService(
-	new ApiSubscriptionRepository(),
-)

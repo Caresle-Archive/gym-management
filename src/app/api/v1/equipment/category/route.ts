@@ -1,4 +1,4 @@
-import { equipmentCategoryService } from "@/application/services/equipment-category.service"
+import { equipmentCategoryService } from "@/application/serve/equipment-category.server"
 import { ResponseStatus } from "@/constants/response-status"
 import { equipmentCategoryValidator } from "@/domain/validators/equipment.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"

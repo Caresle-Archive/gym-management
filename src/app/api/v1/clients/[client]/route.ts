@@ -1,4 +1,4 @@
-import { clientService } from "@/application/services/client.service"
+import { clientService } from "@/application/serve/client.server"
 import { ResponseStatus } from "@/constants/response-status"
 import { clientUpdateValidator } from "@/domain/validators/client.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"

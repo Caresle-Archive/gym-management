@@ -1,4 +1,4 @@
-import { membershipService } from "@/application/services/membership.service"
+import { membershipService } from "@/application/serve/membership.server"
 import { ResponseStatus } from "@/constants/response-status"
 import { membershipUpdateValidator } from "@/domain/validators/membership.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"

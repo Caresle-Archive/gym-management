@@ -1,4 +1,4 @@
-import { settingsService } from "@/application/services/settings.service"
+import { settingsService } from "@/application/serve/settings.server"
 import { ResponseStatus } from "@/constants/response-status"
 import { settingsPreferencesSchema } from "@/domain/validators/settings.validator"
 import { apiResponse } from "@/helpers/api-response"

@@ -1,4 +1,4 @@
-import { equipmentService } from "@/application/services/equipment.service"
+import { equipmentService } from "@/application/serve/equipment.server"
 import { ResponseStatus } from "@/constants/response-status"
 import { Equipment } from "@/domain/entities/equipment"
 import { equipmentValidator } from "@/domain/validators/equipment.validator"
