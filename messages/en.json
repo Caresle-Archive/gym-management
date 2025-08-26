@@ -40,7 +40,8 @@
 			"phone": "Phone",
 			"membership": "Membership",
 			"status": "Status",
-			"joinDate": "Join Date"
+			"joinDate": "Join Date",
+			"addFile": "Add file"
 		},
 		"table": {
 			"active": "Active",
