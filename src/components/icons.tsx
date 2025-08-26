@@ -1,4 +1,5 @@
 import {
+	LuAlarmClock,
 	LuAlignLeft,
 	LuArchive,
 	LuArrowDownUp,
@@ -70,6 +71,7 @@ const Icons = {
 		Private: LuGlobeLock,
 		Archive: LuArchive,
 		Chart: LuChartNoAxesCombined,
+		Clock: LuAlarmClock,
 		Books: LuBookText,
 		Dumbbell: LuDumbbell,
 		Error: LuCircleX,

@@ -16,7 +16,7 @@ export default function EquipmentPage() {
 	const t = useTranslations(langNamespace.equipment)
 
 	return (
-		<div className="flex h-full">
+		<div className="flex h-full overflow-y-auto">
 			<EquipmentDeleteModal />
 			<EquipmentCategoryDeleteModal />
 
