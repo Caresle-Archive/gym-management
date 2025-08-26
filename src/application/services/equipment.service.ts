@@ -1,9 +1,7 @@
 import { Equipment } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
-import { ApiEquipmentRepository } from "@/infrastructure/repository/equipment/api-equipment.repository"
-import { PostgreEquipmentRepository } from "@/infrastructure/repository/equipment/postgre-equipment.repository"
 
-class EquipmentService {
+export class EquipmentService {
 	constructor(private equipmentRepository: EquipmentRepository) {}
 
 	getAll(): Promise<Equipment[]> {
@@ -26,11 +24,3 @@ class EquipmentService {
 		return this.equipmentRepository.delete(id)
 	}
 }
-
-export const equipmentService = new EquipmentService(
-	new PostgreEquipmentRepository(),
-)
-
-export const equipmentConsumer = new EquipmentService(
-	new ApiEquipmentRepository(),
-)

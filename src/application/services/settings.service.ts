@@ -5,10 +5,8 @@ import {
 	SettingsProfile,
 } from "@/domain/entities/settings"
 import { SettingsRepository } from "@/domain/repositories/settings.repository"
-import { ApiSettingsRepository } from "@/infrastructure/repository/settings/api-settings.repository"
-import { InMemorySettingsRepository } from "@/infrastructure/repository/settings/in-memory-settings.repository"
 
-class SettingsService {
+export class SettingsService {
 	constructor(private settingsRepository: SettingsRepository) {}
 
 	getAll(): Promise<Settings> {
@@ -34,9 +32,3 @@ class SettingsService {
 		return this.settingsRepository.deleteAccount()
 	}
 }
-
-export const settingsService = new SettingsService(
-	new InMemorySettingsRepository(),
-)
-
-export const settingsConsumer = new SettingsService(new ApiSettingsRepository())

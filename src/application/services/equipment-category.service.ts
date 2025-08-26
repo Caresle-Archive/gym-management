@@ -1,9 +1,7 @@
 import { EquipmentCategory } from "@/domain/entities/equipment"
 import { EquipmentCategoryRepository } from "@/domain/repositories/equipment.repository"
-import { ApiEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/api-equipment-category.repository"
-import { PostgreEquipmentCategoryRepository } from "@/infrastructure/repository/equipment/postgre-equipment-category.repository"
 
-class EquipmentCategoryService {
+export class EquipmentCategoryService {
 	constructor(
 		private equipmentCategoryRepository: EquipmentCategoryRepository,
 	) {}
@@ -30,11 +28,3 @@ class EquipmentCategoryService {
 		return this.equipmentCategoryRepository.delete(id)
 	}
 }
-
-export const equipmentCategoryService = new EquipmentCategoryService(
-	new PostgreEquipmentCategoryRepository(),
-)
-
-export const equipmentCategoryConsumer = new EquipmentCategoryService(
-	new ApiEquipmentCategoryRepository(),
-)
