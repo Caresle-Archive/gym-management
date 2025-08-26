@@ -12,6 +12,7 @@ import Icons from "@/components/icons"
 import { equipmentCategoryConsumer } from "@/application/client/equipment-category.client"
 
 const Title = () => {
+	const t = useTranslations()
 	const tEquipment = useTranslations(langNamespace.equipment)
 	const { item, setItem } = useEquipmentCategoryStore(state => state)
 
@@ -24,7 +25,9 @@ const Title = () => {
 		<div className="flex items-center gap-2">
 			<h2 className="text-xl font-semibold">{title}</h2>
 			{isEdit && (
-				<Button onPress={() => setItem({ id: "", name: "" })}>Cancel</Button>
+				<Button onPress={() => setItem({ id: "", name: "" })}>
+					{t("cancel")}
+				</Button>
 			)}
 		</div>
 	)
@@ -42,7 +45,8 @@ export default function CategoryFormHeader() {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.equipmentCategory],
 			})
-			closeModal()
+			update({ item: { id: "", name: "" } })
+			// closeModal()
 		},
 	})
 

@@ -37,7 +37,7 @@ export const useColumnsEquipment = () => {
 		}),
 		columnHelper.accessor("status", {
 			header: () => <span>{t("table.status")}</span>,
-			cell: info => info.getValue(),
+			cell: info => <Chip className="capitalize">{info.getValue()}</Chip>,
 		}),
 		columnHelper.accessor("lastMaintenance", {
 			header: () => <span>{t("table.lastMaintenance")}</span>,
