@@ -10,7 +10,7 @@ import { Subscription } from "@/domain/entities/subscription"
 import { queryKeys } from "@/constants/queryKeys"
 import { subscriptionValidator } from "@/domain/validators/subscription.validator"
 import z from "zod"
-import { subscriptionConsumer } from "@/application/client/subscription.service"
+import { subscriptionConsumer } from "@/application/client/subscription.client"
 
 const Title = () => {
 	const tSubscription = useTranslations(langNamespace.subscriptions)

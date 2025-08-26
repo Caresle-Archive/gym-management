@@ -14,7 +14,7 @@ import React from "react"
 import { useSubscriptionsDeleteStore } from "../../_states/subscriptions-delete.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
-import { subscriptionConsumer } from "@/application/client/subscription.service"
+import { subscriptionConsumer } from "@/application/client/subscription.client"
 
 export default function SubscriptionDeleteModal() {
 	const { update, show, item } = useSubscriptionsDeleteStore(state => state)

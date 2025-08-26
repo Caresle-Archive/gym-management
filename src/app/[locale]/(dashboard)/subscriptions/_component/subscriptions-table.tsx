@@ -4,7 +4,7 @@ import React, { useMemo } from "react"
 import { useColumnsSubscriptions } from "../columns"
 import { useQuery } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
-import { subscriptionConsumer } from "@/application/client/subscription.service"
+import { subscriptionConsumer } from "@/application/client/subscription.client"
 
 export default function SubscriptionsTable() {
 	const columns = useColumnsSubscriptions()
