@@ -126,6 +126,11 @@
 		"operational": "Operational",
 		"underMaintenance": "Under Maintenance",
 		"outOfService": "Out of Service",
+		"scheduleMaintenance": "Schedule Maintenance",
+		"quickLog": "Quick Log",
+		"reportIssue": "Report Issue",
+		"viewHistory": "View History",
+		"formTitleMaintenance": "Maintenance",
 		"tooltip": {
 			"maintenance": "Maintenance",
 			"edit": "Edit Equipment",
@@ -147,7 +152,17 @@
 			"category": "Category",
 			"location": "Location",
 			"status": "Status",
-			"warrantyActive": "Warranty Active"
+			"warrantyActive": "Warranty Active",
+			"notes": "Notes",
+			"notesDescription": "Add special indications or instructions",
+			"startDate": "Start Date",
+			"timeSpent": "Time Spent (hours)",
+			"nextMaintenanceDue": "Next Maintenance Due",
+			"workPerformed": "Work Performed",
+			"issuePriority": "Issue Priority",
+			"issueType": "Issue Type",
+			"description": "Description",
+			"descriptionPlaceholder": "Describe the issue in detail"
 		},
 		"formCategory": {
 			"name": "Name"
