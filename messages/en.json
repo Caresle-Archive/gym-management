@@ -230,6 +230,10 @@
 		"totalMembers": "Total Members",
 		"activeSubscriptions": "Active Subscriptions",
 		"monthlyRevenue": "Monthly Revenue",
-		"equipmentStatus": "Equipment Status"
+		"equipmentStatus": "Equipment Status",
+		"noRecentActivity": "No recent activity found",
+		"noUpcomingPayments": "No upcoming payments found",
+		"loadingUpcomingPayments": "Loading upcoming payments...",
+		"loadingRecentActivity": "Loading recent activity..."
 	}
 }
