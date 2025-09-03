@@ -6,4 +6,5 @@ export const queryKeys = {
 	memberships: "memberships",
 	settings: "settings",
 	dashboardRecentActivity: "dashboardRecentActivity",
+	dashboardUpcomingPayments: "dashboardUpcomingPayments",
 }
