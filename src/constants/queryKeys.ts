@@ -5,4 +5,5 @@ export const queryKeys = {
 	subscriptions: "subscriptions",
 	memberships: "memberships",
 	settings: "settings",
+	dashboardRecentActivity: "dashboardRecentActivity",
 }

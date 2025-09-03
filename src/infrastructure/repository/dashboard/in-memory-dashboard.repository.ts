@@ -3,6 +3,29 @@ import { DashboardRepository } from "@/domain/repositories/dashboard.repository"
 
 export class InMemoryDashboardRepository implements DashboardRepository {
 	getRecentActivity(): Promise<RecentActivity[]> {
-		throw new Error("Method not implemented.")
+		return new Promise(resolve => {
+			setTimeout(() => {
+				resolve([
+					{
+						id: "1",
+						title: "New client added",
+						value: "John Doe",
+						createdAt: new Date(),
+					},
+					{
+						id: "2",
+						title: "New client added",
+						value: "John Doe",
+						createdAt: new Date(),
+					},
+					{
+						id: "3",
+						title: "New client added",
+						value: "John Doe",
+						createdAt: new Date(),
+					},
+				])
+			}, 1000)
+		})
 	}
 }
