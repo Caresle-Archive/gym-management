@@ -9,6 +9,7 @@ import { useEquipmentStore } from "./_states/equipment.state"
 import { useEquipmentDeleteStore } from "./_states/equipment-delete.state"
 import { Equipment } from "@/domain/entities/equipment"
 import { useEquipmentMaintenanceStore } from "./_states/equipment-maintenance.state"
+import { equipmentStatusItems } from "@/constants/equipmentStatus"
 
 const columnHelper = createColumnHelper()
 
@@ -27,6 +28,7 @@ export const useColumnsEquipment = () => {
 			header: () => <span>{t("table.category")}</span>,
 			cell: ({ row }) => {
 				const original = row.original as Equipment
+				if (!original.category?.name) return null
 
 				return <Chip>{original.category?.name}</Chip>
 			},
@@ -37,7 +39,12 @@ export const useColumnsEquipment = () => {
 		}),
 		columnHelper.accessor("status", {
 			header: () => <span>{t("table.status")}</span>,
-			cell: info => <Chip className="capitalize">{info.getValue()}</Chip>,
+			cell: info => {
+				const status = equipmentStatusItems[info.getValue()]
+
+				if (!status) return null
+				return <Chip>{status.label}</Chip>
+			},
 		}),
 		columnHelper.accessor("lastMaintenance", {
 			header: () => <span>{t("table.lastMaintenance")}</span>,

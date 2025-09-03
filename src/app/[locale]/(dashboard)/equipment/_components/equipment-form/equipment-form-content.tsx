@@ -24,13 +24,14 @@ export default function EquipmentFormContent() {
 	})
 
 	const categories = useMemo(() => QCategories.data ?? [], [QCategories.data])
+
 	const { item, setItem, errors } = useEquipmentStore(state => state)
 	const isInvalid = Object.keys(errors).length > 0
 
 	return (
 		<div className="flex flex-col gap-2">
 			<Input
-				isInvalid={isInvalid}
+				isInvalid={isInvalid && !!errors.name?.length}
 				errorMessage={errors.name?.[0]}
 				label={t("form.name")}
 				startContent={<Icons.Misc.Users />}
@@ -42,7 +43,8 @@ export default function EquipmentFormContent() {
 			/>
 			<Autocomplete
 				errorMessage={errors.category?.[0]}
-				isInvalid={isInvalid}
+				isInvalid={isInvalid && !!errors.category?.length}
+				isDisabled={categories.length === 0}
 				items={categories}
 				aria-label="Category Selector"
 				label={t("form.category")}
@@ -60,7 +62,7 @@ export default function EquipmentFormContent() {
 				)}
 			</Autocomplete>
 			<Input
-				isInvalid={isInvalid}
+				isInvalid={isInvalid && !!errors.location?.length}
 				errorMessage={errors.location?.[0]}
 				label={t("form.location")}
 				startContent={<Icons.Misc.Location />}
@@ -71,9 +73,10 @@ export default function EquipmentFormContent() {
 				}
 			/>
 			<Select
-				isInvalid={isInvalid}
+				isInvalid={isInvalid && !!errors.status?.length}
 				errorMessage={errors.status?.[0]}
 				label={t("form.status")}
+				placeholder="Select Status"
 				startContent={<Icons.Misc.HelpCircle />}
 				selectedKeys={[item?.status ?? ""]}
 				onSelectionChange={e => {
@@ -92,7 +95,7 @@ export default function EquipmentFormContent() {
 				</SelectItem>
 			</Select>
 			<Select
-				isInvalid={isInvalid}
+				isInvalid={isInvalid && !!errors.warrantyActive?.length}
 				errorMessage={errors.warrantyActive?.[0]}
 				selectedKeys={[item?.warrantyActive ? "active" : "expired"]}
 				onSelectionChange={e => {
