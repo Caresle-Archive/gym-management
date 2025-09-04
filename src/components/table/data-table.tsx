@@ -1,5 +1,8 @@
 "use client"
 import {
+	Button,
+	Select,
+	SelectItem,
 	Table,
 	TableBody,
 	TableCell,
@@ -11,9 +14,12 @@ import {
 	ColumnDef,
 	flexRender,
 	getCoreRowModel,
+	getPaginationRowModel,
+	PaginationState,
 	useReactTable,
 } from "@tanstack/react-table"
-import React from "react"
+import React, { useState } from "react"
+import Icons from "../icons"
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[]
@@ -24,34 +30,71 @@ export default function DataTable<TData, TValue>({
 	columns,
 	data,
 }: DataTableProps<TData, TValue>) {
+	const [pagination, setPagination] = useState<PaginationState>({
+		pageIndex: 0,
+		pageSize: 10,
+	})
+
 	const table = useReactTable({
 		data,
 		columns,
 		getCoreRowModel: getCoreRowModel(),
+		getPaginationRowModel: getPaginationRowModel(),
+		onPaginationChange: setPagination,
+		state: {
+			pagination,
+		},
 	})
 
-	const pages = table.getPageCount()
-
 	return (
-		<Table aria-label="Table">
-			<TableHeader columns={table.getHeaderGroups()[0].headers}>
-				{header => (
-					<TableColumn key={header.id}>
-						{flexRender(header.column.columnDef.header, header.getContext())}
-					</TableColumn>
-				)}
-			</TableHeader>
-			<TableBody items={table.getRowModel().rows} emptyContent="No data">
-				{row => (
-					<TableRow key={row.id}>
-						{row.getVisibleCells().map(cell => (
-							<TableCell key={cell.id}>
-								{flexRender(cell.column.columnDef.cell, cell.getContext())}
-							</TableCell>
-						))}
-					</TableRow>
-				)}
-			</TableBody>
-		</Table>
+		<div>
+			<Table aria-label="Table">
+				<TableHeader columns={table.getHeaderGroups()[0].headers}>
+					{header => (
+						<TableColumn key={header.id}>
+							{flexRender(header.column.columnDef.header, header.getContext())}
+						</TableColumn>
+					)}
+				</TableHeader>
+				<TableBody items={table.getRowModel().rows} emptyContent="No data">
+					{row => (
+						<TableRow key={row.id}>
+							{row.getVisibleCells().map(cell => (
+								<TableCell key={cell.id}>
+									{flexRender(cell.column.columnDef.cell, cell.getContext())}
+								</TableCell>
+							))}
+						</TableRow>
+					)}
+				</TableBody>
+			</Table>
+			{/* Pagination */}
+			<div className="p-2 flex items-center gap-2 justify-end">
+				<Button isIconOnly>
+					<Icons.Actions.FirstPage />
+				</Button>
+				<Button isIconOnly>
+					<Icons.Actions.PaginationLeft />
+				</Button>
+				<Button isIconOnly>1</Button>
+				<Button isIconOnly>
+					<Icons.Actions.PaginationRight />
+				</Button>
+				<Button isIconOnly>
+					<Icons.Actions.LastPage />
+				</Button>
+				<Select
+					aria-label="Select page size"
+					placeholder="10"
+					selectedKeys={[pagination.pageSize.toString()]}
+					className="w-[128px]"
+				>
+					<SelectItem key={"10"}>10</SelectItem>
+					<SelectItem key={"20"}>20</SelectItem>
+					<SelectItem key={"30"}>30</SelectItem>
+					<SelectItem key={"40"}>40</SelectItem>
+				</Select>
+			</div>
+		</div>
 	)
 }

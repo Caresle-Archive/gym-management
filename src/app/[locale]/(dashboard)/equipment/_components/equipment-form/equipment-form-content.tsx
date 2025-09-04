@@ -46,6 +46,7 @@ export default function EquipmentFormContent() {
 				isInvalid={isInvalid && !!errors.category?.length}
 				isDisabled={categories.length === 0}
 				items={categories}
+				placeholder="Select a category"
 				aria-label="Category Selector"
 				label={t("form.category")}
 				startContent={<Icons.Misc.Order />}
