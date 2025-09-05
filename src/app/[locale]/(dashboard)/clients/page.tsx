@@ -9,6 +9,7 @@ import NoDataFound from "@/components/shared/no-data-found"
 import ClientTable from "./_components/client-table"
 import ClientDeleteModal from "./_components/_modal/client-delete-modal"
 import ClientFormSection from "./_components/client-form-section"
+import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 
 export default function ClientsPage() {
 	const t = useTranslations(langNamespace.clients)
@@ -23,10 +24,10 @@ export default function ClientsPage() {
 					description={t("description")}
 					actions={<ClientActions />}
 				/>
-				<div className="bg-slate-100 flex-1 rounded-lg flex flex-col p-2">
+				<GeneralContentWrapper>
 					{/* <NoDataFound msg={t("noData")} /> */}
 					<ClientTable />
-				</div>
+				</GeneralContentWrapper>
 			</GeneralDashboardLayout>
 			<ClientFormSection />
 		</div>

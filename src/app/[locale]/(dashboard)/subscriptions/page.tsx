@@ -10,6 +10,7 @@ import SubscriptionsTable from "./_component/subscriptions-table"
 import SubscriptionDeleteModal from "./_component/_modal/subscription-delete-modal"
 import SubscriptionFormSection from "./_component/subscription-form-section"
 import MembershipDeleteModal from "./_component/_modal/membership-delete-modal"
+import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 
 export default function SubscriptionsPage() {
 	const t = useTranslations(langNamespace.subscriptions)
@@ -26,10 +27,10 @@ export default function SubscriptionsPage() {
 					actions={<SubscriptionActions />}
 				/>
 				<SubscriptionList />
-				<div className="bg-slate-100 flex-1 rounded-lg flex flex-col p-2">
+				<GeneralContentWrapper>
 					{/* <NoDataFound msg={t("noData")} /> */}
 					<SubscriptionsTable />
-				</div>
+				</GeneralContentWrapper>
 			</GeneralDashboardLayout>
 			<SubscriptionFormSection />
 		</div>

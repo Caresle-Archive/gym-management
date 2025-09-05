@@ -12,6 +12,7 @@ import EquipmentDeleteModal from "./_components/_modal/equipment-delete-modal"
 import EquipmentCategoryDeleteModal from "./_components/_modal/equipment-category-delete-modal"
 import EquipmentFormSection from "./_components/equipment-form-section"
 import { EquipmentProvider } from "./_hooks/use-equipment"
+import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 
 export default function EquipmentPage() {
 	const t = useTranslations(langNamespace.equipment)
@@ -30,10 +31,10 @@ export default function EquipmentPage() {
 					/>
 					<EquipmentSummary />
 
-					<div className="bg-slate-100 flex-1 rounded-lg flex flex-col p-2">
-						{/* <NoDataFound msg={t("noData")} /> */}
+					{/* <NoDataFound msg={t("noData")} /> */}
+					<GeneralContentWrapper>
 						<EquipmentTable />
-					</div>
+					</GeneralContentWrapper>
 				</GeneralDashboardLayout>
 
 				<EquipmentFormSection />

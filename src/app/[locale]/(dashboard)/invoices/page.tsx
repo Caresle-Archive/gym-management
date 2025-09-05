@@ -12,6 +12,7 @@ import InvoicesSummary from "./_components/invoices-summary"
 import InvoiceTable from "./_components/invoice-table"
 import NoDataFound from "@/components/shared/no-data-found"
 import InvoiceDeleteModal from "./_components/_modal/invoice-delete-modal"
+import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 
 export default function InvoicePage() {
 	const t = useTranslations(langNamespace.invoices)
@@ -28,10 +29,10 @@ export default function InvoicePage() {
 					actions={<InvoicesActions />}
 				/>
 				<InvoicesSummary />
-				<div className="bg-slate-100 flex-1 rounded-lg flex flex-col p-2">
+				<GeneralContentWrapper>
 					{/* <NoDataFound msg={t("noData")} /> */}
 					<InvoiceTable />
-				</div>
+				</GeneralContentWrapper>
 			</GeneralDashboardLayout>
 			<AnimatePresence>{show && <InvoiceForm />}</AnimatePresence>
 		</div>
