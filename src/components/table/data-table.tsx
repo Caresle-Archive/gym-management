@@ -47,27 +47,33 @@ export default function DataTable<TData, TValue>({
 	})
 
 	return (
-		<div>
-			<Table aria-label="Table">
-				<TableHeader columns={table.getHeaderGroups()[0].headers}>
-					{header => (
-						<TableColumn key={header.id}>
-							{flexRender(header.column.columnDef.header, header.getContext())}
-						</TableColumn>
-					)}
-				</TableHeader>
-				<TableBody items={table.getRowModel().rows} emptyContent="No data">
-					{row => (
-						<TableRow key={row.id}>
-							{row.getVisibleCells().map(cell => (
-								<TableCell key={cell.id}>
-									{flexRender(cell.column.columnDef.cell, cell.getContext())}
-								</TableCell>
-							))}
-						</TableRow>
-					)}
-				</TableBody>
-			</Table>
+		<div className="flex flex-col h-full">
+			<div className="flex-1 overflow-y-auto">
+				<Table aria-label="Table">
+					<TableHeader columns={table.getHeaderGroups()[0].headers}>
+						{header => (
+							<TableColumn key={header.id}>
+								{flexRender(
+									header.column.columnDef.header,
+									header.getContext(),
+								)}
+							</TableColumn>
+						)}
+					</TableHeader>
+					<TableBody items={table.getRowModel().rows} emptyContent="No data">
+						{row => (
+							<TableRow key={row.id}>
+								{row.getVisibleCells().map(cell => (
+									<TableCell key={cell.id}>
+										{flexRender(cell.column.columnDef.cell, cell.getContext())}
+									</TableCell>
+								))}
+							</TableRow>
+						)}
+					</TableBody>
+				</Table>
+			</div>
+
 			{/* Pagination */}
 			<div className="p-2 flex items-center gap-2 justify-end">
 				<Button isIconOnly>
