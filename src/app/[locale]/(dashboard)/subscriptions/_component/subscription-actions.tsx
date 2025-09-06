@@ -9,16 +9,29 @@ import { useSubscriptionsMembershipStore } from "../_states/subscriptions-member
 
 export default function SubscriptionActions() {
 	const t = useTranslations(langNamespace.subscriptions)
-	const { openModal: openModalSubscription } = useSubscriptionsStore.getState()
-	const { openModal: openModalMembership } =
+	const {
+		openModal: openModalSubscription,
+		closeModal: closeModalSubscription,
+	} = useSubscriptionsStore.getState()
+	const { openModal: openModalMembership, closeModal: closeModalMembership } =
 		useSubscriptionsMembershipStore.getState()
+
+	const onAddSubscription = () => {
+		closeModalMembership()
+		openModalSubscription()
+	}
+
+	const onAddMembership = () => {
+		closeModalSubscription()
+		openModalMembership()
+	}
 
 	return (
 		<div className="flex items-center gap-2">
 			<Button
 				color="secondary"
 				variant="flat"
-				onPress={() => openModalMembership()}
+				onPress={() => onAddMembership()}
 			>
 				<Icons.Actions.Add />
 				{t("addMembership")}
@@ -26,7 +39,7 @@ export default function SubscriptionActions() {
 			<Button
 				color="primary"
 				variant="flat"
-				onPress={() => openModalSubscription()}
+				onPress={() => onAddSubscription()}
 			>
 				<Icons.Actions.Add />
 				{t("add")}
