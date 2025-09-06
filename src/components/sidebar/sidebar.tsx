@@ -1,6 +1,7 @@
 "use client"
 import { useTranslations } from "next-intl"
 import React, { useState } from "react"
+import { motion } from "framer-motion"
 import { routes } from "@/constants/routes"
 import SidebarItem from "./sidebar-item"
 import Icons from "../icons"
@@ -12,7 +13,12 @@ export default function Sidebar() {
 	const [isCollapsed, setIsCollapsed] = useState(false)
 
 	return (
-		<div className={twMerge("w-1/6 p-2 bg-blue-500", isCollapsed && "w-fit")}>
+		<motion.div
+			className={twMerge("p-2 bg-blue-500", isCollapsed ? "w-fit" : "w-1/6")}
+			initial={false}
+			animate={{ width: isCollapsed ? "64px" : "16.6667%" }}
+			transition={{ type: "spring", stiffness: 300, damping: 30 }}
+		>
 			<div>
 				<Button
 					variant="light"
@@ -38,6 +44,6 @@ export default function Sidebar() {
 					))}
 				</ul>
 			</nav>
-		</div>
+		</motion.div>
 	)
 }
