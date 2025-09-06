@@ -76,17 +76,35 @@ export default function DataTable<TData, TValue>({
 
 			{/* Pagination */}
 			<div className="p-2 flex items-center gap-2 justify-end">
-				<Button isIconOnly>
+				<Button
+					isIconOnly
+					onPress={() => table.setPageIndex(0)}
+					isDisabled={!table.getCanPreviousPage()}
+				>
 					<Icons.Actions.FirstPage />
 				</Button>
-				<Button isIconOnly>
+				<Button
+					isIconOnly
+					onPress={() => table.previousPage()}
+					isDisabled={!table.getCanPreviousPage()}
+				>
 					<Icons.Actions.PaginationLeft />
 				</Button>
-				<Button isIconOnly>1</Button>
-				<Button isIconOnly>
+				<Button isIconOnly disabled>
+					{table.getState().pagination.pageIndex + 1}
+				</Button>
+				<Button
+					isIconOnly
+					onPress={() => table.nextPage()}
+					isDisabled={!table.getCanNextPage()}
+				>
 					<Icons.Actions.PaginationRight />
 				</Button>
-				<Button isIconOnly>
+				<Button
+					isIconOnly
+					onPress={() => table.setPageIndex(table.getPageCount() - 1)}
+					isDisabled={!table.getCanNextPage()}
+				>
 					<Icons.Actions.LastPage />
 				</Button>
 				<Select
@@ -94,6 +112,10 @@ export default function DataTable<TData, TValue>({
 					placeholder="10"
 					selectedKeys={[pagination.pageSize.toString()]}
 					className="w-[128px]"
+					onSelectionChange={keys => {
+						const selected = Array.from(keys)[0]
+						if (selected) table.setPageSize(Number(selected))
+					}}
 				>
 					<SelectItem key={"10"}>10</SelectItem>
 					<SelectItem key={"20"}>20</SelectItem>
