@@ -7,4 +7,5 @@ export const queryKeys = {
 	settings: "settings",
 	dashboardRecentActivity: "dashboardRecentActivity",
 	dashboardUpcomingPayments: "dashboardUpcomingPayments",
+	dashboardTopCards: "dashboardTopCards",
 }
