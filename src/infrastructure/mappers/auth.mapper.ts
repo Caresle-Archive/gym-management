@@ -1,0 +1,25 @@
+import { User } from "@/domain/entities/auth"
+
+export class AuthMapper {
+	static fromJson(json: Record<string, any>): User {
+		const user: User = {
+			id: json.id,
+			username: json.username,
+			role: json.role,
+			createdAt: new Date(json.createdAt),
+			updatedAt: new Date(json.updatedAt),
+		}
+
+		return user
+	}
+
+	static fromRecord(record: Record<string, any>): User {
+		return {
+			id: `${record.user_id}`,
+			username: record.username,
+			role: record.role,
+			createdAt: record.created_at ? new Date(record.created_at) : null,
+			updatedAt: record.updated_at ? new Date(record.updated_at) : null,
+		}
+	}
+}
