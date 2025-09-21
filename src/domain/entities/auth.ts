@@ -1,0 +1,20 @@
+export interface LoginCredentials {
+	username: string
+	password: string
+}
+
+export interface TokenPayload {
+	id: string
+	username: string
+	role: string
+	exp: number
+	iat: number
+}
+
+export interface User {
+	id: string
+	username: string
+	role: string
+	createdAt: Date | null
+	updatedAt: Date | null
+}
