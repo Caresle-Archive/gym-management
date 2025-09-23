@@ -11,6 +11,8 @@ export interface TokenPayload {
 	iat: number
 }
 
+export interface TokenPayloadParams extends Omit<TokenPayload, "exp" | "iat"> {}
+
 export interface User {
 	id: string
 	username: string
