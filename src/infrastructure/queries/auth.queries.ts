@@ -1,5 +1,5 @@
 export const queriesAuth = {
-	login: ``,
+	login: `select * from tbl_gm_users where username = $1`,
 	createUser: `
 		INSERT INTO tbl_gm_users(username, password, role)
 		values($1, $2, $3)

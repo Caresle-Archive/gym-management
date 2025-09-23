@@ -2,7 +2,8 @@ import { LoginCredentials, TokenPayload, User } from "@/domain/entities/auth"
 import { AuthRepository } from "@/domain/repositories/auth.repository"
 import { AuthMapper } from "@/infrastructure/mappers/auth.mapper"
 import { queriesAuth } from "@/infrastructure/queries/auth.queries"
-import { encrypt } from "@/lib/encrypt"
+import { compare, encrypt } from "@/lib/encrypt"
+import { signToken } from "@/lib/jwt"
 import { pgQuery } from "@/lib/pg"
 
 export class PostgreAuthRepository implements AuthRepository {
@@ -27,13 +28,19 @@ export class PostgreAuthRepository implements AuthRepository {
 
 	async login(credentials: LoginCredentials): Promise<string> {
 		try {
-			// TODO: implement conversion of password to hash and compare with db value
-			const rows = (await pgQuery(queriesAuth.login, [])) ?? []
+			const rows =
+				(await pgQuery(queriesAuth.login, [credentials.username])) ?? []
 			const user = AuthMapper.fromRecord(rows?.[0] ?? {})
 
-			// TODO: generate token here
+			if (!compare(credentials.password, rows?.[0]?.password ?? "")) return ""
 
-			return ""
+			const token = await signToken({
+				id: user.id,
+				username: user.username,
+				role: user.role,
+			})
+
+			return token
 		} catch (error) {
 			console.error(error)
 			return ""
