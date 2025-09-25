@@ -177,6 +177,10 @@
 			"description": "Update your personal information and profile details.",
 			"changePhoto": "Change photo"
 		},
+		"invoicing": {
+			"title": "Invoice Settings",
+			"description": "Customize your PDF invoice templates with your branding and company information."
+		},
 		"notifications": {
 			"email": "Email",
 			"emailDescription": "Receive email notifications about important updates",
