@@ -6,6 +6,7 @@ import Icons from "@/components/icons"
 import SettingsNotifications from "./settings-notifications"
 import SettingsPreferences from "./settings-preferences"
 import SettingsSecurity from "./settings-security"
+import SettingsInvoicing from "./settings-invoicing"
 
 const tabs = [
 	{
@@ -47,6 +48,16 @@ const tabs = [
 			</div>
 		),
 		content: <SettingsSecurity />,
+	},
+	{
+		key: "Invoicing",
+		title: (
+			<div className="flex items-center gap-2">
+				<Icons.Misc.File />
+				Invoicing
+			</div>
+		),
+		content: <SettingsInvoicing />,
 	},
 ]
 
