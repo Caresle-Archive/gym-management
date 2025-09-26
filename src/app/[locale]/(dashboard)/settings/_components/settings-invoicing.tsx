@@ -1,18 +1,23 @@
-import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import {
-	Button,
-	ButtonGroup,
 	Card,
 	CardBody,
 	CardHeader,
 	Divider,
 	Input,
-	Switch,
 	Textarea,
 } from "@heroui/react"
 import { useTranslations } from "next-intl"
-import React from "react"
+import NewTemplateButton from "./invoicing/new-template-button"
+import SharingOptions from "./invoicing/sharing-options"
+
+const InvoicingActions = () => {
+	return (
+		<div>
+			<NewTemplateButton />
+		</div>
+	)
+}
 
 export default function SettingsInvoicing() {
 	const t = useTranslations(langNamespace.settings)
@@ -25,15 +30,7 @@ export default function SettingsInvoicing() {
 			</CardHeader>
 			<CardBody>
 				Invoicing settings
-				<div>
-					<Button
-						color="primary"
-						startContent={<Icons.Actions.Add />}
-						variant="flat"
-					>
-						New Template
-					</Button>
-				</div>
+				<InvoicingActions />
 				<div className="flex gap-2 p-2 flex-col">
 					<div className="flex items-center gap-2">
 						<Input placeholder="Company Name" label="Company Name" />
@@ -43,41 +40,7 @@ export default function SettingsInvoicing() {
 				</div>
 				<Divider />
 				<h3>Sharing Options</h3>
-				<div className="p-2 flex items-center gap-4">
-					<ButtonGroup variant="flat">
-						<Button startContent={<Icons.Misc.Box />}>Whatsapp</Button>
-						<Button
-							startContent={<Icons.Actions.Settings />}
-							isIconOnly
-						></Button>
-						<Button
-							startContent={<Icons.Actions.DropdownOpen />}
-							isIconOnly
-						></Button>
-					</ButtonGroup>
-					<ButtonGroup variant="flat">
-						<Button startContent={<Icons.Misc.Box />}>Email</Button>
-						<Button
-							startContent={<Icons.Actions.Settings />}
-							isIconOnly
-						></Button>
-						<Button
-							startContent={<Icons.Actions.DropdownOpen />}
-							isIconOnly
-						></Button>
-					</ButtonGroup>
-					<ButtonGroup variant="flat">
-						<Button startContent={<Icons.Misc.Box />}>Telegram</Button>
-						<Button
-							startContent={<Icons.Actions.Settings />}
-							isIconOnly
-						></Button>
-						<Button
-							startContent={<Icons.Actions.DropdownOpen />}
-							isIconOnly
-						></Button>
-					</ButtonGroup>
-				</div>
+				<SharingOptions />
 				<Divider />
 				<h3>Branding & Appearance</h3>
 				<div className="grid grid-cols-2 gap-2 p-2">
