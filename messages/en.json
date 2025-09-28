@@ -179,7 +179,22 @@
 		},
 		"invoicing": {
 			"title": "Invoice Settings",
-			"description": "Customize your PDF invoice templates with your branding and company information."
+			"description": "Customize your PDF invoice templates with your branding and company information.",
+			"sharingOptions": "Sharing Options",
+			"brandingAppearance": "Branding & Appearance",
+			"preview": "Preview",
+			"templateModal": {
+				"title": "Invoice Template",
+				"primaryColor": "Primary Color",
+				"secondaryColor": "Secondary Color",
+				"companyLogoUrl": "Company Logo URL",
+				"companyName": "Company Name",
+				"companyAddress": "Company Address",
+				"companyEmail": "Company Email",
+				"companyPhone": "Company Phone",
+				"fontFamily": "Font Family",
+				"fontSize": "Font Size"
+			}
 		},
 		"notifications": {
 			"email": "Email",
