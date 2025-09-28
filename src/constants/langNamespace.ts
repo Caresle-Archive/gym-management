@@ -4,6 +4,7 @@ export const langNamespace = Object.freeze({
 	invoices: "Invoices",
 	equipment: "Equipment",
 	settings: "Settings",
+	settingsTemplate: "Settings.invoicing.templateModal",
 	navigation: "Navigation",
 	dashboard: "Dashboard",
 	login: "Login",
