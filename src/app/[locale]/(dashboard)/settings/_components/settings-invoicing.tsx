@@ -10,10 +10,13 @@ import {
 import { useTranslations } from "next-intl"
 import NewTemplateButton from "./invoicing/new-template-button"
 import SharingOptions from "./invoicing/sharing-options"
+import TemplateInvoicingModal from "./invoicing/modals/template-invoicing-modal"
+import TemplateSelect from "./invoicing/template-select"
 
 const InvoicingActions = () => {
 	return (
-		<div>
+		<div className="flex items-center gap-2 px-2">
+			<TemplateSelect />
 			<NewTemplateButton />
 		</div>
 	)
@@ -21,39 +24,58 @@ const InvoicingActions = () => {
 
 export default function SettingsInvoicing() {
 	const t = useTranslations(langNamespace.settings)
+	const tTemplate = useTranslations(langNamespace.settingsTemplate)
 
 	return (
 		<Card>
+			{/* Modals */}
+			<TemplateInvoicingModal />
+
 			<CardHeader className="flex flex-col items-start">
 				<h3 className="font-semibold">{t("invoicing.title")}</h3>
 				<p className="text-slate-500">{t("invoicing.description")}</p>
 			</CardHeader>
 			<CardBody>
-				Invoicing settings
 				<InvoicingActions />
 				<div className="flex gap-2 p-2 flex-col">
-					<div className="flex items-center gap-2">
-						<Input placeholder="Company Name" label="Company Name" />
-						<Input placeholder="Company Name" label="Select Template" />
-					</div>
-					<Textarea placeholder="Company Address" label="Company Address" />
+					<Input
+						placeholder={tTemplate("companyName")}
+						label={tTemplate("companyName")}
+					/>
+					<Textarea
+						placeholder={tTemplate("companyAddress")}
+						label={tTemplate("companyAddress")}
+					/>
 				</div>
 				<Divider />
-				<h3>Sharing Options</h3>
+				<h3>{t("invoicing.sharingOptions")}</h3>
 				<SharingOptions />
 				<Divider />
-				<h3>Branding & Appearance</h3>
-				<div className="grid grid-cols-2 gap-2 p-2">
+				<h3>{t("invoicing.brandingAppearance")}</h3>
+				<div className="grid grid-cols-3 gap-2 p-2">
 					<div className="flex items-center gap-2">
 						<Input type="color" className="w-40" />
-						<Input placeholder="Primary Color" label="Primary Color" />
+						<Input
+							placeholder={tTemplate("primaryColor")}
+							label={tTemplate("primaryColor")}
+						/>
+					</div>
+					<div className="flex items-center gap-2">
+						<Input type="color" className="w-40" />
+						<Input
+							placeholder={tTemplate("secondaryColor")}
+							label={tTemplate("secondaryColor")}
+						/>
 					</div>
 					<div>
-						<Input placeholder="Company Logo Url" label="Company Logo Url" />
+						<Input
+							placeholder={tTemplate("companyLogoUrl")}
+							label={tTemplate("companyLogoUrl")}
+						/>
 					</div>
 				</div>
 				<Divider />
-				<div>Preview</div>
+				<div>{t("invoicing.preview")}</div>
 			</CardBody>
 		</Card>
 	)
