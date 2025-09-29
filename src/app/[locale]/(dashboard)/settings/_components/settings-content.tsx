@@ -63,7 +63,7 @@ const tabs = [
 
 export default function SettingsContent() {
 	return (
-		<div className="flex-1 flex flex-col">
+		<div className="flex-1 flex flex-col overflow-y-auto">
 			<Tabs aria-label="Settings">
 				{tabs.map(tab => (
 					// <Tab key={tab.key} title={tab.title} className="flex-1 flex flex-col">

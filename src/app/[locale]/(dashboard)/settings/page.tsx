@@ -12,7 +12,7 @@ export default function SettingsPage() {
 
 	return (
 		<SettingsProvider>
-			<div className="flex h-full">
+			<div className="flex h-full overflow-y-auto">
 				<GeneralDashboardLayout>
 					<GeneralHeaderSection
 						title={t("title")}
