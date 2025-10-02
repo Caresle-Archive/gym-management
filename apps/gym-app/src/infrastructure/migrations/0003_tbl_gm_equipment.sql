@@ -17,3 +17,25 @@ create table tbl_gm_equipment(
         references tbl_gm_equipment_categories(equipment_category_id)
         on delete no action
 );
+
+create table tbl_gm_equipment_history(
+    equipment_history_id serial primary key,
+    equipment_id int,
+    equipment_name varchar(255),
+    equipment_status varchar(255),
+    action_type varchar(50),
+    change_description text,
+    changed_at timestamp default current_timestamp
+    -- foreign key (equipment_id)
+    --     references tbl_gm_equipment(equipment_id)
+    --     on delete cascade
+);
+
+create table tbl_gm_equipment_maintenance(
+    equipment_maintenance_id serial primary key,
+    equipment_id int,
+    foreign key (equipment_id)
+        references tbl_gm_equipment(equipment_id)
+        on delete cascade
+);
+
