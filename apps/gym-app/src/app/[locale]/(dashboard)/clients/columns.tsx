@@ -2,7 +2,7 @@
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import { Client } from "@/domain/entities/client"
-import { useClientDeleteStore } from "@/states/client-delete.state"
+import { useClientDeleteStore } from "@/app/[locale]/(dashboard)/clients/_states/client-delete.state"
 import { useClientStore } from "@/states/client.state"
 import { Button, Chip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"

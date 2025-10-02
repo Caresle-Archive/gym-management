@@ -3,7 +3,7 @@ import { clientConsumer } from "@/application/client/client.client"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import { queryKeys } from "@/constants/queryKeys"
-import { useClientDeleteStore } from "@/states/client-delete.state"
+import { useClientDeleteStore } from "@/app/[locale]/(dashboard)/clients/_states/client-delete.state"
 import {
 	Button,
 	Modal,
