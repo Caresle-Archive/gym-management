@@ -2,7 +2,7 @@
 
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
-import { useClientStore } from "@/states/client.state"
+import { useClientStore } from "@/app/[locale]/(dashboard)/clients/_states/client.state"
 import {
 	Autocomplete,
 	AutocompleteItem,

@@ -1,7 +1,7 @@
 "use client"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
-import { useClientStore } from "@/states/client.state"
+import { useClientStore } from "@/app/[locale]/(dashboard)/clients/_states/client.state"
 import { Button } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import React from "react"

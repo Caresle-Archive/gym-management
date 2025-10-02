@@ -1,5 +1,5 @@
 "use client"
-import { useClientStore } from "@/states/client.state"
+import { useClientStore } from "@/app/[locale]/(dashboard)/clients/_states/client.state"
 import { AnimatePresence } from "framer-motion"
 import React from "react"
 import ClientForm from "./client-form"
