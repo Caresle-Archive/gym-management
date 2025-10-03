@@ -4,14 +4,14 @@ import { EquipmentHistoryRepository } from "@/domain/repositories/equipment.repo
 import { ApiResponse } from "@/helpers/api-response"
 import { axiosInstance } from "@/lib/axios"
 
-const url = "/v1/equipment/history"
+const url = "/v1/equipment/"
 
 export class ApiEquipmentHistoryRepository
 	implements EquipmentHistoryRepository
 {
 	async getHistoryByEquipmentName(name: string): Promise<EquipmentHistory[]> {
 		try {
-			const response = await axiosInstance.get(url)
+			const response = await axiosInstance.get(`${url}/${name}/history`)
 
 			const apiResponse: ApiResponse<EquipmentHistory[]> = response.data
 
@@ -30,7 +30,10 @@ export class ApiEquipmentHistoryRepository
 
 	async createHistory(history: EquipmentHistory): Promise<EquipmentHistory> {
 		try {
-			const response = await axiosInstance.post(url, history)
+			const response = await axiosInstance.post(
+				`${url}/${history.equipmentId}/history`,
+				history,
+			)
 			const apiResponse: ApiResponse<EquipmentHistory> = response.data
 
 			if (
@@ -51,7 +54,7 @@ export class ApiEquipmentHistoryRepository
 
 	async deleteHistory(id: string): Promise<void> {
 		try {
-			const response = await axiosInstance.delete(`${url}/${id}`)
+			const response = await axiosInstance.delete(`${url}/0/history/${id}`)
 			const apiResponse: ApiResponse<void> = response.data
 
 			if (apiResponse.status !== ResponseStatus.OK) {
