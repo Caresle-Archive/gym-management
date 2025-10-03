@@ -13,3 +13,13 @@ export interface EquipmentCategory {
 	id: string
 	name: string
 }
+
+export interface EquipmentHistory {
+	id: string
+	equipmentId: string
+	equipmentName: string
+	status: string
+	actionType: string
+	changeDescription: string
+	changeAt: Date | null
+}
