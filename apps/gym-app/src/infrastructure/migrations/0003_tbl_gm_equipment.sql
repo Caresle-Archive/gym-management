@@ -25,6 +25,7 @@ create table tbl_gm_equipment_history(
     equipment_status varchar(255),
     action_type varchar(50),
     change_description text,
+    meta jsonb default null,
     changed_at timestamp default current_timestamp
     -- foreign key (equipment_id)
     --     references tbl_gm_equipment(equipment_id)
