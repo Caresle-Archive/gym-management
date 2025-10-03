@@ -5,7 +5,7 @@ export const queriesEquipmentHistory = {
         from tbl_gm_equipment_history
         where equipment_name = $1
             and action_type <> 'DELETED'
-        order by change_at desc
+        order by changed_at desc
     `,
 	create: `
         insert into tbl_gm_equipment_history (
@@ -14,7 +14,7 @@ export const queriesEquipmentHistory = {
             equipment_status,
             action_type,
             change_description,
-            change_at
+            changed_at
         )
         values (
             $1, $2, $3, $4, $5, CURRENT_TIMESTAMP
