@@ -13,11 +13,15 @@ export enum MaintenanceView {
 interface MaintenanceContextProps {
 	view: MaintenanceView
 	setView: (view: MaintenanceView) => void
+	equipmentId: string
+	setEquipmentId: (id: string) => void
 }
 
 const MaintenanceContext = createContext<MaintenanceContextProps>({
 	view: MaintenanceView.none,
 	setView: () => {},
+	equipmentId: "",
+	setEquipmentId: () => {},
 })
 
 export const useMaintenance = () => useContext(MaintenanceContext)
@@ -33,8 +37,14 @@ export const MaintenanceProvider = ({
 	children: React.ReactNode
 }) => {
 	const [view, setView] = useState<MaintenanceView>(MaintenanceView.none)
+	const [equipmentId, setEquipmentId] = useState<string>("")
 
-	const value: MaintenanceContextProps = { view, setView }
+	const value: MaintenanceContextProps = {
+		view,
+		setView,
+		equipmentId,
+		setEquipmentId,
+	}
 
 	return <MaintenanceContext value={value}>{children}</MaintenanceContext>
 }

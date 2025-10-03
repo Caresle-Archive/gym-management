@@ -8,4 +8,5 @@ export const queryKeys = {
 	dashboardRecentActivity: "dashboardRecentActivity",
 	dashboardUpcomingPayments: "dashboardUpcomingPayments",
 	dashboardTopCards: "dashboardTopCards",
+	maintenanceHistory: "maintenanceHistory",
 }
