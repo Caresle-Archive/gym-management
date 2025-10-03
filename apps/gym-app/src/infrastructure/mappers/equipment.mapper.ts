@@ -1,4 +1,8 @@
-import { Equipment, EquipmentCategory } from "@/domain/entities/equipment"
+import {
+	Equipment,
+	EquipmentCategory,
+	EquipmentHistory,
+} from "@/domain/entities/equipment"
 
 export class EquipmentMapper {
 	static fromJson(json: Record<string, any>): Equipment {
@@ -51,6 +55,32 @@ export class EquipmentCategoryMapper {
 		return {
 			id: `${record.equipment_category_id}`,
 			name: record.name,
+		}
+	}
+}
+
+export class EquipmentHistoryMapper {
+	static fromJson(json: Record<string, any>): EquipmentHistory {
+		return {
+			id: json.id,
+			equipmentId: json.equipmentId,
+			equipmentName: json.equipmentName,
+			status: json.status,
+			actionType: json.actionType,
+			changeDescription: json.changeDescription,
+			changeAt: json.changeAt,
+		}
+	}
+
+	static fromRecord(record: Record<string, any>): EquipmentHistory {
+		return {
+			id: record.id,
+			equipmentId: record.equipment_id,
+			equipmentName: record.equipment_name,
+			status: record.equipment_status,
+			actionType: record.action_type,
+			changeDescription: record.change_description,
+			changeAt: record.change_at,
 		}
 	}
 }
