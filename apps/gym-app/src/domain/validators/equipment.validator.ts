@@ -6,7 +6,7 @@ export const equipmentCategoryValidator = z.object({
 })
 
 export const equipmentValidator = z.object({
-	name: z.string(),
+	name: z.string().min(1, "Name is required").max(255),
 	category: equipmentCategoryValidator.optional(),
 	location: z.nullable(z.string().optional()).default(null),
 	status: z.nullable(z.string().default("operational")),
