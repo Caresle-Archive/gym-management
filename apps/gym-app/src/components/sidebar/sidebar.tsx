@@ -14,26 +14,29 @@ export default function Sidebar() {
 
 	return (
 		<motion.div
-			className={twMerge("p-2 bg-blue-500", isCollapsed ? "w-fit" : "w-1/6")}
+			className={twMerge(
+				"p-2 bg-white border-r border-slate-300",
+				isCollapsed ? "w-fit" : "w-1/6",
+			)}
 			initial={false}
 			animate={{ width: isCollapsed ? "64px" : "16.6667%" }}
 			transition={{ type: "spring", stiffness: 300, damping: 30 }}
 		>
-			<div>
+			<div className="flex items-center justify-center">
 				<Button
 					variant="light"
 					onPress={() => setIsCollapsed(!isCollapsed)}
 					startContent={
 						isCollapsed ? (
-							<Icons.Actions.LastPage className="text-white size-5" />
+							<Icons.Actions.LastPage className="text-black size-5" />
 						) : (
-							<Icons.Actions.FirstPage className="text-white size-5" />
+							<Icons.Actions.FirstPage className="text-black size-5" />
 						)
 					}
 					isIconOnly={isCollapsed}
 				>
 					{!isCollapsed && (
-						<h1 className="text-xl font-bold text-white">{t("appName")}</h1>
+						<h1 className="text-xl font-bold text-black">{t("appName")}</h1>
 					)}
 				</Button>
 			</div>
