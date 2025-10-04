@@ -47,8 +47,7 @@ export async function POST(req: NextRequest) {
 			message: "Client created successfully",
 		})
 	} catch (error) {
-		console.log(error)
-
+		console.error(error)
 		return generalErrorHandler(error)
 	}
 }

@@ -24,3 +24,41 @@ export const maintenanceStatus = {
 		label: "Quick Log",
 	},
 } as const
+
+export const maintenancePriorities = {
+	critical: {
+		key: "CRITICAL",
+		label: "critical",
+	},
+	high: {
+		key: "HIGH",
+		label: "high",
+	},
+	medium: {
+		key: "MEDIUM",
+		label: "medium",
+	},
+	low: {
+		key: "LOW",
+		label: "low",
+	},
+} as const
+
+export const maintenanceIssueTypes = {
+	mechanical: {
+		key: "MECHANICAL",
+		label: "Mechanical Issue",
+	},
+	electrical: {
+		key: "ELECTRICAL",
+		label: "Electrical Issue",
+	},
+	safety: {
+		key: "SAFETY",
+		label: "Safety Concern",
+	},
+	other: {
+		key: "OTHER",
+		label: "Other Issue",
+	},
+} as const
