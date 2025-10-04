@@ -1,7 +1,12 @@
+import { maintenanceStatus } from "@/constants/maintenanceActions"
 import {
 	Equipment,
 	EquipmentCategory,
 	EquipmentHistory,
+	EquipmentHistoryMeta,
+	EquipmentHistoryQuickLog,
+	EquipmentHistoryReportIssue,
+	EquipmentHistorySchedule,
 } from "@/domain/entities/equipment"
 
 export class EquipmentMapper {
@@ -69,6 +74,7 @@ export class EquipmentHistoryMapper {
 			actionType: json.actionType,
 			changeDescription: json.changeDescription,
 			changeAt: json.changeAt,
+			meta: json.meta,
 		}
 	}
 
@@ -81,6 +87,39 @@ export class EquipmentHistoryMapper {
 			actionType: record.action_type,
 			changeDescription: record.change_description,
 			changeAt: record.change_at,
+			meta: EquipmentHistoryMetaMapper.fromRecord(record.meta),
+		}
+	}
+}
+
+class EquipmentHistoryMetaMapper {
+	static fromRecord(record: Record<string, any>): EquipmentHistoryMeta | null {
+		switch (record.type) {
+			case maintenanceStatus.scheduled:
+				return {
+					type: record.type,
+					startDate: new Date(record.start_date),
+					notes: record.notes,
+				} as EquipmentHistorySchedule
+			case maintenanceStatus.quickLog:
+				return {
+					type: record.type,
+					workPerformed: record.work_performed,
+					timeSpent: record.time_spent,
+					notes: record.notes,
+					nextMaintenanceDue: record.next_maintenance_due
+						? new Date(record.next_maintenance_due)
+						: null,
+				} as EquipmentHistoryQuickLog
+			case maintenanceStatus.issue:
+				return {
+					type: record.type,
+					issueType: record.issue_type,
+					priority: record.priority,
+					notes: record.notes,
+				} as EquipmentHistoryReportIssue
+			default:
+				return null
 		}
 	}
 }

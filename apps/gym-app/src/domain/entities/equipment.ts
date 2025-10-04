@@ -14,6 +14,31 @@ export interface EquipmentCategory {
 	name: string
 }
 
+export type EquipmentHistorySchedule = {
+	type: string
+	startDate: Date
+	notes?: string
+}
+
+export type EquipmentHistoryQuickLog = {
+	type: string
+	workPerformed: string
+	timeSpent: number
+	notes?: string
+	nextMaintenanceDue?: Date | null
+}
+
+export type EquipmentHistoryReportIssue = {
+	type: string
+	priority: string
+	issueType: string
+}
+
+export type EquipmentHistoryMeta =
+	| EquipmentHistorySchedule
+	| EquipmentHistoryQuickLog
+	| EquipmentHistoryReportIssue
+
 export interface EquipmentHistory {
 	id: string
 	equipmentId: string
@@ -22,4 +47,5 @@ export interface EquipmentHistory {
 	actionType: string
 	changeDescription: string
 	changeAt: Date | null
+	meta: EquipmentHistoryMeta | null
 }
