@@ -13,8 +13,7 @@ import {
 	EquipmentHistorySchedule,
 } from "@/domain/entities/equipment"
 import { maintenanceStatus } from "@/constants/maintenanceActions"
-import { useMutation } from "@tanstack/react-query"
-import { equipmentHistoryConsumer } from "@/application/client/equipment-history.client"
+import { useMaintenanceMutation } from "../../_hooks/use-maintenance-mutation"
 
 const EquipmentTitle = () => {
 	const { item } = useEquipmentMaintenanceStore(state => state)
@@ -25,17 +24,10 @@ const EquipmentTitle = () => {
 export default function MaintenanceScheduleForm() {
 	const t = useTranslations()
 	const tEquipment = useTranslations(langNamespace.equipment)
-	const { update } = useEquipmentMaintenanceStore.getState()
 	const [startDate, setStartDate] = useState("")
 	const [notes, setNotes] = useState("")
 
-	const mut = useMutation({
-		mutationFn: (history: EquipmentHistory) =>
-			equipmentHistoryConsumer.createHistory(history),
-		onSuccess: () => {
-			update({ show: false, item: null })
-		},
-	})
+	const mut = useMaintenanceMutation()
 
 	const onSubmit = () => {
 		const { item } = useEquipmentMaintenanceStore.getState()
