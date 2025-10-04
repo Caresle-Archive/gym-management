@@ -32,6 +32,7 @@ export type EquipmentHistoryReportIssue = {
 	type: string
 	priority: string
 	issueType: string
+	description?: string
 }
 
 export type EquipmentHistoryMeta =

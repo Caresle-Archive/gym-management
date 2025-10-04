@@ -117,7 +117,7 @@ class EquipmentHistoryMetaMapper {
 					type: record.type,
 					issueType: record.issue_type,
 					priority: record.priority,
-					notes: record.notes,
+					description: record.description,
 				} as EquipmentHistoryReportIssue
 			default:
 				return null
