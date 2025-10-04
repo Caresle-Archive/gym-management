@@ -62,3 +62,30 @@ export const maintenanceIssueTypes = {
 		label: "Other Issue",
 	},
 } as const
+
+export const maintenanceWorkPerformed = {
+	inspection: {
+		key: "INSPECTION",
+		label: "Inspection",
+	},
+	cleaning: {
+		key: "CLEANING",
+		label: "Cleaning",
+	},
+	repair: {
+		key: "REPAIR",
+		label: "Repair",
+	},
+	replacement: {
+		key: "REPLACEMENT",
+		label: "Part Replacement",
+	},
+	adjustment: {
+		key: "ADJUSTMENT",
+		label: "Adjustment",
+	},
+	other: {
+		key: "OTHER",
+		label: "Other Work",
+	},
+} as const
