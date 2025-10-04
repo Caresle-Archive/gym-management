@@ -14,10 +14,11 @@ export const queriesEquipmentHistory = {
             equipment_status,
             action_type,
             change_description,
+            meta,
             changed_at
         )
         values (
-            $1, $2, $3, $4, $5, CURRENT_TIMESTAMP
+            $1, $2, $3, $4, $5, $6, CURRENT_TIMESTAMP
         )
         returning *
     `,

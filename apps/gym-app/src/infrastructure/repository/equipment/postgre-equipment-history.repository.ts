@@ -30,6 +30,7 @@ export class PostgreEquipmentHistoryRepository
 					history.status,
 					history.actionType,
 					history.changeDescription,
+					history.meta ? JSON.stringify(history.meta) : null,
 				])
 			)?.[0]
 

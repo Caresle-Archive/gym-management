@@ -94,6 +94,7 @@ export class EquipmentHistoryMapper {
 
 class EquipmentHistoryMetaMapper {
 	static fromRecord(record: Record<string, any>): EquipmentHistoryMeta | null {
+		if (!record || !record.type) return null
 		switch (record.type) {
 			case maintenanceStatus.scheduled:
 				return {

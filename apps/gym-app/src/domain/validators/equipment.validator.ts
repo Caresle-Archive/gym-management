@@ -26,4 +26,5 @@ export const equipmentHistoryValidator = z.object({
 	actionType: z.string().min(1),
 	changeDescription: z.string().min(1),
 	changeAt: z.nullable(z.date().optional()).default(null),
+	meta: z.any().optional().nullable().default(null),
 })
