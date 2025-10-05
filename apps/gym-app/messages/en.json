@@ -167,6 +167,15 @@
 		},
 		"formCategory": {
 			"name": "Name"
+		},
+		"maintenance": {
+			"history": {
+				"empty": "No maintenance history available"
+			},
+			"issue": {
+				"title": "Report Equipment Issue",
+				"description": "Report a problem or safety concern with equipment"
+			}
 		}
 	},
 	"Settings": {

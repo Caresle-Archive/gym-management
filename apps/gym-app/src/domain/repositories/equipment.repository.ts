@@ -1,4 +1,8 @@
-import { Equipment, EquipmentCategory } from "../entities/equipment"
+import {
+	Equipment,
+	EquipmentCategory,
+	EquipmentHistory,
+} from "../entities/equipment"
 
 export interface EquipmentRepository {
 	getAll(): Promise<Equipment[]>
@@ -16,4 +20,10 @@ export interface EquipmentCategoryRepository {
 		equipmentCategory: EquipmentCategory,
 	): Promise<EquipmentCategory | null>
 	delete(id: string): Promise<void>
+}
+
+export interface EquipmentHistoryRepository {
+	getHistoryByEquipmentName(name: string): Promise<EquipmentHistory[]>
+	createHistory(history: EquipmentHistory): Promise<EquipmentHistory>
+	deleteHistory(id: string): Promise<void>
 }

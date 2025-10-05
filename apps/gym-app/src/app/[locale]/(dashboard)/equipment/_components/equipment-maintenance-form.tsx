@@ -20,13 +20,18 @@ const FormHeader = () => {
 	const t = useTranslations()
 	const tEquipment = useTranslations(langNamespace.equipment)
 	const { update } = useEquipmentMaintenanceStore.getState()
-	const { setView, view } = useMaintenance()
+	const { setView, view, setEquipmentId } = useMaintenance()
 
 	const onCloseForm = () => {
+		if (view === MaintenanceView.history) {
+			setEquipmentId("")
+		}
+
 		if (view !== MaintenanceView.none) {
 			setView(MaintenanceView.none)
 			return
 		}
+
 		update({ show: false })
 	}
 
@@ -62,10 +67,14 @@ const CardMaintenanceItem = ({
 	view,
 	onChangeView,
 	children,
+	title,
+	icon,
 }: {
 	view: MaintenanceView
 	onChangeView: (view: MaintenanceView) => void
-	children: React.ReactNode
+	children?: React.ReactNode
+	icon?: React.ReactNode
+	title: string
 }) => {
 	return (
 		<Card
@@ -76,6 +85,8 @@ const CardMaintenanceItem = ({
 				className="flex items-center justify-center flex-col gap-2"
 				onClick={() => onChangeView(view)}
 			>
+				{icon}
+				<h2 className="text-xl font-semibold">{title}</h2>
 				{children}
 			</CardBody>
 		</Card>
@@ -84,9 +95,13 @@ const CardMaintenanceItem = ({
 
 const FormContent = () => {
 	const t = useTranslations(langNamespace.equipment)
-	const { view, setView } = useMaintenance()
+	const { view, setView, setEquipmentId } = useMaintenance()
 
 	const onChangeView = (view: MaintenanceView) => {
+		if (view === MaintenanceView.history) {
+			const { item } = useEquipmentMaintenanceStore.getState()
+			setEquipmentId(item?.id ?? "")
+		}
 		setView(view)
 	}
 
@@ -110,33 +125,27 @@ const FormContent = () => {
 					<CardMaintenanceItem
 						onChangeView={onChangeView}
 						view={MaintenanceView.schedule}
-					>
-						<Icons.Misc.Calendar className="size-8" />
-						<h2 className="text-xl font-semibold">
-							{t("scheduleMaintenance")}
-						</h2>
-					</CardMaintenanceItem>
+						title={t("scheduleMaintenance")}
+						icon={<Icons.Misc.Calendar className="size-8" />}
+					/>
 					<CardMaintenanceItem
 						onChangeView={onChangeView}
 						view={MaintenanceView.log}
-					>
-						<Icons.Actions.Settings className="size-8" />
-						<h2 className="text-xl font-semibold">{t("quickLog")}</h2>
-					</CardMaintenanceItem>
+						title={t("quickLog")}
+						icon={<Icons.Actions.Settings className="size-8" />}
+					/>
 					<CardMaintenanceItem
 						onChangeView={onChangeView}
 						view={MaintenanceView.report}
-					>
-						<Icons.Misc.Warning className="size-8" />
-						<h2 className="text-xl font-semibold">{t("reportIssue")}</h2>
-					</CardMaintenanceItem>
+						title={t("reportIssue")}
+						icon={<Icons.Misc.Warning className="size-8" />}
+					/>
 					<CardMaintenanceItem
 						onChangeView={onChangeView}
 						view={MaintenanceView.history}
-					>
-						<Icons.Actions.Search className="size-8" />
-						<h2 className="text-xl font-semibold">{t("viewHistory")}</h2>
-					</CardMaintenanceItem>
+						icon={<Icons.Actions.Search className="size-8" />}
+						title={t("viewHistory")}
+					/>
 				</motion.div>
 			)}
 		</AnimatePresence>

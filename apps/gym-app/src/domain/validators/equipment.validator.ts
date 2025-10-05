@@ -18,3 +18,13 @@ export const equipmentValidator = z.object({
 export const equipmentUpdateValidator = equipmentValidator.extend({
 	id: z.string(),
 })
+
+export const equipmentHistoryValidator = z.object({
+	equipmentId: z.string().min(1),
+	equipmentName: z.string().min(1),
+	status: z.string().min(1),
+	actionType: z.string().min(1),
+	changeDescription: z.string().min(1),
+	changeAt: z.nullable(z.date().optional()).default(null),
+	meta: z.any().optional().nullable().default(null),
+})
