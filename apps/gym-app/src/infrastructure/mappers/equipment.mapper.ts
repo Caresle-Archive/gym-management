@@ -96,26 +96,26 @@ class EquipmentHistoryMetaMapper {
 	static fromRecord(record: Record<string, any>): EquipmentHistoryMeta | null {
 		if (!record || !record.type) return null
 		switch (record.type) {
-			case maintenanceStatus.scheduled:
+			case maintenanceStatus.scheduled.key:
 				return {
 					type: record.type,
-					startDate: new Date(record.start_date),
+					startDate: new Date(record.startDate),
 					notes: record.notes,
 				} as EquipmentHistorySchedule
-			case maintenanceStatus.quickLog:
+			case maintenanceStatus.quickLog.key:
 				return {
 					type: record.type,
-					workPerformed: record.work_performed,
-					timeSpent: record.time_spent,
+					workPerformed: record.workPerformed,
+					timeSpent: record.timeSpent,
 					notes: record.notes,
-					nextMaintenanceDue: record.next_maintenance_due
-						? new Date(record.next_maintenance_due)
+					nextMaintenanceDue: record.nextMaintenanceDue
+						? new Date(record.nextMaintenanceDue)
 						: null,
 				} as EquipmentHistoryQuickLog
-			case maintenanceStatus.issue:
+			case maintenanceStatus.issue.key:
 				return {
 					type: record.type,
-					issueType: record.issue_type,
+					issueType: record.issueType,
 					priority: record.priority,
 					description: record.description,
 				} as EquipmentHistoryReportIssue

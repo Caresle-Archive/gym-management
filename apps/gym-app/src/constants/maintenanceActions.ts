@@ -23,6 +23,10 @@ export const maintenanceStatus = {
 		key: "QUICK_LOG",
 		label: "Quick Log",
 	},
+	unknown: {
+		key: "UNKNOWN",
+		label: "Unknown",
+	},
 } as const
 
 export const maintenancePriorities = {
