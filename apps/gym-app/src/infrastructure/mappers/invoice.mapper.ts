@@ -4,6 +4,7 @@ export class InvoiceMapper {
 	static fromJson(json: Record<string, any>): Invoice {
 		return {
 			id: json.id,
+			clientId: json.clientId,
 			clientName: json.clientName,
 			amount: json.amount,
 			currency: json.currency,
@@ -18,6 +19,7 @@ export class InvoiceMapper {
 	static fromRecord(record: Record<string, any>): Invoice {
 		return {
 			id: `${record.translog_invoice_id}`,
+			clientId: record.client_id,
 			clientName: record.client_name,
 			amount: record.amount,
 			currency: record.currency,

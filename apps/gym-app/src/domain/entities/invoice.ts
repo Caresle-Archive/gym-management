@@ -1,5 +1,6 @@
 export interface Invoice {
 	id: string
+	clientId: string
 	clientName: string
 	amount: number
 	currency: string
