@@ -53,6 +53,7 @@ create table tbl_gm_translog_subscriptions(
 
 create table tbl_gm_translog_invoices(
     translog_invoice_id serial primary key,
+    client_id int not null,
     client_name varchar(255) not null,
     amount float not null,
     currency varchar(255) not null,
@@ -60,5 +61,6 @@ create table tbl_gm_translog_invoices(
     subscription_start_date timestamp not null,
     subscription_end_date timestamp not null,
     membership varchar(255) not null,
-    file_path varchar(255)
+    file_path varchar(255),
+    enabled boolean default true
 );
