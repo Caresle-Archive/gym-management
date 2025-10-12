@@ -9,4 +9,5 @@ export const queryKeys = {
 	dashboardUpcomingPayments: "dashboardUpcomingPayments",
 	dashboardTopCards: "dashboardTopCards",
 	maintenanceHistory: "maintenanceHistory",
+	invoices: "invoices",
 }

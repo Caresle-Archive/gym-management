@@ -1,7 +1,7 @@
 export const queriesInvoice = {
 	getAll: `
 		select * from tbl_gm_translog_invoices
-		and enabled = true
+		where enabled = true
 	`,
 	getById: `select * from tbl_gm_translog_invoices where translog_invoice_id = $1`,
 	create: `
