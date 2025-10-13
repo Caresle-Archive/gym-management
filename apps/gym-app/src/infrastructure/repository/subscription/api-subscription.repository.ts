@@ -8,6 +8,27 @@ import { AxiosError } from "axios"
 const url = "/v1/subscription"
 
 export class ApiSubscriptionRepository implements SubscriptionRepository {
+	async getAllByClientId(clientId: string): Promise<Subscription[]> {
+		try {
+			const response = await axiosInstance.get(url, {
+				params: { clientId },
+			})
+
+			const apiResponse: ApiResponse<Subscription[]> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
 	async getAll(): Promise<Subscription[]> {
 		try {
 			const response = await axiosInstance.get(url)

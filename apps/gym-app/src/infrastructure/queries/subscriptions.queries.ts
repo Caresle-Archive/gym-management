@@ -1,5 +1,6 @@
 export const queriesSubscriptions = {
 	getAll: `SELECT * FROM tbl_gm_subscriptions order by subscription_id`,
+	getAllByClientId: `SELECT * FROM tbl_gm_subscriptions WHERE client_id = $1 order by subscription_id`,
 	getById: `SELECT * FROM tbl_gm_subscriptions WHERE subscription_id = $1`,
 	create: `
         insert into tbl_gm_subscriptions (

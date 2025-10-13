@@ -16,6 +16,18 @@ export class PostgreSubscriptionRepository implements SubscriptionRepository {
 		}
 	}
 
+	async getAllByClientId(clientId: string): Promise<Subscription[]> {
+		try {
+			const rows =
+				(await pgQuery(queriesSubscriptions.getAllByClientId, [clientId])) ?? []
+			const subscriptions = rows.map(row => SubscriptionMapper.fromRecord(row))
+			return subscriptions
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
 	async getById(id: string): Promise<Subscription | null> {
 		try {
 			const row = (await pgQuery(queriesSubscriptions.getById, [id]))?.[0]
