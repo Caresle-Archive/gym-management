@@ -1,12 +1,12 @@
 import ClientSelector from "./client-selector"
-import MembershipSelector from "./membership-selector"
 import AmountSection from "./amount-section"
+import SubscriptionSelector from "./subscription-selector"
 
 export default function InvoiceFormContent() {
 	return (
 		<div className="flex flex-col gap-4">
 			<ClientSelector />
-			<MembershipSelector />
+			<SubscriptionSelector />
 			<AmountSection />
 		</div>
 	)

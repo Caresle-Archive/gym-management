@@ -6,8 +6,19 @@ import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
 import z from "zod"
 
-export async function GET() {
+export async function GET(req: NextRequest) {
 	try {
+		const { clientId } = Object.fromEntries(req.nextUrl.searchParams)
+
+		if (clientId) {
+			const subscriptions = await subscriptionService.getAllByClientId(clientId)
+			return apiResponse({
+				data: subscriptions,
+				status: ResponseStatus.OK,
+				message: "Subscriptions by client retrieved successfully",
+			})
+		}
+
 		const subscriptions = await subscriptionService.getAll()
 		return apiResponse({
 			data: subscriptions,
