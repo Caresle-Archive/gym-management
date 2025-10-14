@@ -4,7 +4,8 @@ create table tbl_gm_memberships(
     membership_id serial primary key,
     name varchar(255) not null,
     price float default 0,
-    currency currency_options default 'USD'
+    currency currency_options default 'USD',
+    description jsonb
 );
 
 create table tbl_gm_subscriptions(

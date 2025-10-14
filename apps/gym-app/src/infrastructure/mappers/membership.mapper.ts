@@ -5,6 +5,9 @@ export class MembershipMapper {
 		return {
 			id: json.id,
 			name: json.name,
+			price: json.price,
+			description: json.description,
+			currency: json.currency,
 		}
 	}
 
@@ -12,6 +15,9 @@ export class MembershipMapper {
 		return {
 			id: `${record.membership_id}`,
 			name: record.name,
+			price: record.price,
+			currency: record.currency,
+			description: record.description,
 		}
 	}
 }
