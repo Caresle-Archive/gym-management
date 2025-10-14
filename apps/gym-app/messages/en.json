@@ -108,7 +108,13 @@
 			"dueDate": "Due Date",
 			"status": "Status",
 			"description": "Description"
-		}
+		},
+		"pending": "Pending",
+		"totalPaid": "Total Paid",
+		"overdue": "Overdue",
+		"noSubscriptionFoundForClient": "No subscription found for this client.",
+		"clientSubscriptions": "Client Subscriptions",
+		"loadingSubscriptions": "Loading subscriptions..."
 	},
 	"Equipment": {
 		"title": "Equipment Management",

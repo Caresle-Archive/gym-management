@@ -1,11 +1,11 @@
-import React from "react"
 import { motion } from "framer-motion"
 import { appAnimations } from "@/constants/animations"
-import { Button, Input } from "@heroui/react"
+import { Button } from "@heroui/react"
 import Icons from "@/components/icons"
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { useInvoiceStore } from "../_states/invoice.state"
+import InvoiceFormContent from "./invoice-form/invoice-form-content"
 
 const FormHeader = () => {
 	const t = useTranslations()
@@ -35,26 +35,6 @@ const FormHeader = () => {
 	)
 }
 
-const FormContent = () => {
-	const t = useTranslations(langNamespace.invoices)
-
-	return (
-		<form className="flex flex-col gap-2">
-			<Input label={t("form.client")} startContent={<Icons.Misc.Users />} />
-			<Input
-				label={t("form.description")}
-				startContent={<Icons.Misc.Description />}
-			/>
-			<Input label={t("form.amount")} startContent={<Icons.Misc.Dollar />} />
-			<Input label={t("form.dueDate")} startContent={<Icons.Misc.Calendar />} />
-			<Input
-				label={t("form.status")}
-				startContent={<Icons.Misc.HelpCircle />}
-			/>
-		</form>
-	)
-}
-
 export default function InvoiceForm() {
 	return (
 		<motion.div
@@ -65,7 +45,7 @@ export default function InvoiceForm() {
 			exit="exit"
 		>
 			<FormHeader />
-			<FormContent />
+			<InvoiceFormContent />
 		</motion.div>
 	)
 }

@@ -8,6 +8,10 @@ export class SubscriptionService {
 		return this.subscriptionRepository.getAll()
 	}
 
+	getAllByClientId(clientId: string): Promise<Subscription[]> {
+		return this.subscriptionRepository.getAllByClientId(clientId)
+	}
+
 	getById(id: string): Promise<Subscription | null> {
 		return this.subscriptionRepository.getById(id)
 	}

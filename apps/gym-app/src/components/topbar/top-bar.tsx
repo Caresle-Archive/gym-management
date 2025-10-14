@@ -9,19 +9,50 @@ import {
 } from "@heroui/react"
 import React from "react"
 import Icons from "@/components/icons"
+import { useRouter } from "next/navigation"
+
+const NotificationButton = () => {
+	return (
+		<Dropdown>
+			<DropdownTrigger>
+				<Button isIconOnly variant="light">
+					<Icons.Actions.Notification />
+				</Button>
+			</DropdownTrigger>
+			<DropdownMenu aria-label="Notifications">
+				<DropdownItem
+					key="alert1"
+					endContent={
+						<Button isIconOnly color="danger" size="sm" variant="light">
+							<Icons.Actions.Close />
+						</Button>
+					}
+				>
+					New member registered
+				</DropdownItem>
+				<DropdownItem key="alert2">Membership expiring soon</DropdownItem>
+				<DropdownItem key="alert3">Payment received</DropdownItem>
+			</DropdownMenu>
+		</Dropdown>
+	)
+}
 
 export default function TopBar() {
+	const router = useRouter()
+
+	const onProfile = () => {
+		router.push("/settings")
+	}
+
 	return (
 		<div className="p-2 border-b border-b-slate-300 flex items-center justify-between">
 			<h2 className="text-xl font-bold">Gym Management System</h2>
 			<div className="flex gap-2">
-				<Button isIconOnly variant="light">
-					<Icons.Actions.Notification />
-				</Button>
+				<NotificationButton />
 				<Dropdown>
 					<DropdownTrigger>
-						<Button isIconOnly variant="light">
-							<Icons.Misc.User />
+						<Button variant="light" startContent={<Icons.Misc.User />}>
+							Username
 						</Button>
 					</DropdownTrigger>
 					<DropdownMenu aria-label="user menu">
@@ -29,6 +60,7 @@ export default function TopBar() {
 							key={"profile"}
 							variant="flat"
 							startContent={<Icons.Misc.User />}
+							onPress={onProfile}
 						>
 							Profile
 						</DropdownItem>
