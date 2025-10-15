@@ -9,7 +9,6 @@ export class ClientMapper {
 			phone: json.phone,
 			joinDate: json.joinDate,
 			status: json.status,
-			membership: json.membership,
 		}
 
 		return client

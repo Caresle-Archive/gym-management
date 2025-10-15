@@ -62,7 +62,7 @@ export default function ClientFormHeader() {
 		}
 
 		const id = body!.id ?? `temp-${Date.now()}`
-		mut.mutate({ ...validated.data, id, membership: null })
+		mut.mutate({ ...validated.data, id })
 	}
 
 	return (

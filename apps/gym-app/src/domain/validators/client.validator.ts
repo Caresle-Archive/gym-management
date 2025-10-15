@@ -6,14 +6,6 @@ export const clientValidator = z.object({
 	phone: z.nullable(z.string().min(10).optional()),
 	joinDate: z.coerce.date().default(new Date()),
 	status: z.string().default("active"),
-	membership: z
-		.nullable(
-			z.object({
-				id: z.string().min(1),
-				name: z.string().default("premium"),
-			}),
-		)
-		.default(null),
 })
 
 export const clientUpdateValidator = clientValidator.extend({

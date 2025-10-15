@@ -39,7 +39,6 @@ export async function POST(req: NextRequest) {
 		const client = await clientService.create({
 			...validated.data,
 			id: `temp-${Date.now()}`,
-			membership: null,
 		})
 
 		return apiResponse({

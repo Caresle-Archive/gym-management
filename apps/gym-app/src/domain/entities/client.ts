@@ -7,5 +7,5 @@ export interface Client {
 	phone?: string | null
 	joinDate?: Date | null
 	status?: string | null
-	membership?: Membership | null
+	// membership?: Membership | null
 }
