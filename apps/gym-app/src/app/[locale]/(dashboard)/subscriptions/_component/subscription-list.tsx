@@ -14,6 +14,8 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 	const { openModal } = useSubscriptionsMembershipStore.getState()
 	const { update: updateDelete } = useMembershipDeleteStore.getState()
 
+	const description = membership.description || []
+
 	return (
 		<Card>
 			<CardHeader className="flex flex-col items-center gap-2">
@@ -38,18 +40,22 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 							<Icons.Actions.Delete />
 						</Button>
 					</div>
-					<h3 className="font-semibold w-full text-center">
+					<h3 className="font-semibold w-full text-center capitalize">
 						{membership.name}
 					</h3>
 				</div>
-				<h2 className="text-blue-500 font-bold text-2xl">$ 89.99</h2>
+				<h2 className="text-blue-500 font-bold text-2xl">
+					$ {membership.price}
+				</h2>
 				<p className="text-slate-500 text-sm">per 1 month</p>
 			</CardHeader>
 			<CardBody>
-				<ul className="p-2">
-					<li>Membership Plan: Basic</li>
-					<li>Status: Active</li>
-					<li>Expires: 2023-01-01</li>
+				<ul className="p-2 list-disc">
+					{description.map((desc, idx) => (
+						<li key={idx} className="list-item">
+							{desc.text}
+						</li>
+					))}
 				</ul>
 			</CardBody>
 		</Card>
@@ -64,7 +70,7 @@ export default function SubscriptionList() {
 	})
 
 	const data = useMemo(() => QMemberships.data ?? [], [QMemberships.data])
-	const memberships = data.slice(0, 2)
+	const memberships = data.slice(0, 3)
 
 	return (
 		<div className="flex flex-col gap-2 items-center">
