@@ -12,6 +12,8 @@ export default function Sidebar() {
 	const t = useTranslations()
 	const [isCollapsed, setIsCollapsed] = useState(false)
 
+	const filteredRoutes = routes.filter(route => route.show)
+
 	return (
 		<motion.div
 			className={twMerge(
@@ -42,7 +44,7 @@ export default function Sidebar() {
 			</div>
 			<nav className="mt-10">
 				<ul className="flex flex-col gap-2">
-					{routes.map((route, index) => (
+					{filteredRoutes.map((route, index) => (
 						<SidebarItem key={index} route={route} isCollapsed={isCollapsed} />
 					))}
 				</ul>
