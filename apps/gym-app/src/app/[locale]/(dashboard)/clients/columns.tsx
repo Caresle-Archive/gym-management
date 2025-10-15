@@ -22,13 +22,6 @@ export const useColumnsClient = () => {
 			header: () => <span>{t("form.name")}</span>,
 			cell: info => info.getValue(),
 		}),
-		columnHelper.accessor("membership.name", {
-			header: () => <span>{t("form.membership")}</span>,
-			cell: ({ row }) => {
-				const client = row.original as Client
-				return <Chip>{client.membership?.name ?? "No Plan"}</Chip>
-			},
-		}),
 		columnHelper.accessor("status", {
 			header: () => <span>{t("form.status")}</span>,
 			cell: info => info.getValue(),
