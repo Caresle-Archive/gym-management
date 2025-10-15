@@ -11,6 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Membership } from "@/domain/entities/membership"
 import { queryKeys } from "@/constants/queryKeys"
 import { membershipConsumer } from "@/application/client/membership.client"
+import { usePlanForm } from "../../_hooks/use-plan-form"
 
 const Title = () => {
 	const tSubscription = useTranslations(langNamespace.subscriptions)
@@ -27,6 +28,7 @@ const Title = () => {
 export default function MembershipFormHeader() {
 	const t = useTranslations()
 	const { update, closeModal } = useSubscriptionsMembershipStore.getState()
+	const { currencyHandler } = usePlanForm()
 	const queryClient = useQueryClient()
 
 	const mut = useMutation({
@@ -51,7 +53,10 @@ export default function MembershipFormHeader() {
 	const onSaveForm = () => {
 		const body = useSubscriptionsMembershipStore.getState().item
 
-		const validated = membershipValidator.safeParse({ ...body })
+		const validated = membershipValidator.safeParse({
+			...body,
+			currency: currencyHandler.currency,
+		})
 
 		if (!validated.success) {
 			const errors = z.flattenError(validated.error).fieldErrors
@@ -66,7 +71,7 @@ export default function MembershipFormHeader() {
 
 		const id = body?.id ?? `temp-${Date.now()}`
 
-		mut.mutate({ ...validated.data, id })
+		mut.mutate({ ...validated.data, id, description: null })
 	}
 
 	return (

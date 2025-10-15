@@ -16,7 +16,7 @@ export default function SubscriptionsPage() {
 	const t = useTranslations(langNamespace.subscriptions)
 
 	return (
-		<div className="flex h-full">
+		<div className="flex h-full overflow-y-auto">
 			<SubscriptionDeleteModal />
 			<MembershipDeleteModal />
 
