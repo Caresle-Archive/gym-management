@@ -6,4 +6,8 @@ export class FileService {
 	async uploadClientFile(clientId: string, file: File) {
 		return this.fileRepository.uploadClientFile(clientId, file)
 	}
+
+	async getFilesByClientId(clientId: string) {
+		return this.fileRepository.getFilesByClientId(clientId)
+	}
 }

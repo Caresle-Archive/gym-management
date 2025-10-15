@@ -36,4 +36,17 @@ export class PostgreFileRepository implements FileRepository {
 			return null
 		}
 	}
+
+	async getFilesByClientId(clientId: string): Promise<ClientFile[]> {
+		try {
+			const rows = await pgQuery(queriesFiles.getFilesByClientId, [clientId])
+			if (!rows) return []
+
+			const clientFiles = rows.map(FileMapper.fromRecordToClient)
+			return clientFiles
+		} catch (error) {
+			console.error("Error getting client files:", error)
+			return []
+		}
+	}
 }

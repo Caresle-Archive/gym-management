@@ -15,13 +15,30 @@ export class ApiFileRepository implements FileRepository {
 			formData.append("file", file)
 			formData.append("clientId", clientId)
 
-			const response: ApiResponse<ClientFile | null> =
-				await axiosInstanceFormData.post(`${url}/clients/files`, formData)
+			const res = await axiosInstanceFormData.post(
+				`${url}/clients/files`,
+				formData,
+			)
 
+			const response: ApiResponse<ClientFile> = res.data
 			return response.data
 		} catch (error) {
 			console.error("Error uploading client file via API:", error)
 			return null
+		}
+	}
+
+	async getFilesByClientId(clientId: string): Promise<ClientFile[]> {
+		try {
+			const res = await axiosInstanceFormData.get(
+				`${url}/clients/${clientId}/files`,
+			)
+
+			const response: ApiResponse<ClientFile[]> = res.data
+			return response.data || []
+		} catch (error) {
+			console.error("Error getting client files via API:", error)
+			return []
 		}
 	}
 }
