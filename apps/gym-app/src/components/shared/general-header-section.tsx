@@ -17,7 +17,7 @@ export default function GeneralHeaderSection({
 		<div className="flex items-center justify-between">
 			<div>
 				<h1 className="font-bold text-2xl">{title}</h1>
-				<p className="text-slate-600 font-semibold">{description}</p>
+				<p className="text-neutral-500 font-semibold">{description}</p>
 				{children}
 			</div>
 			<div>{actions}</div>
