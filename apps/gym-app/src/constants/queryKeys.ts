@@ -2,6 +2,7 @@ export const queryKeys = {
 	equipment: "equipment",
 	equipmentCategory: "equipmentCategory",
 	clients: "clients",
+	clientFiles: "clientFiles",
 	subscriptions: "subscriptions",
 	memberships: "memberships",
 	settings: "settings",

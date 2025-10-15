@@ -7,5 +7,13 @@ export interface Client {
 	phone?: string | null
 	joinDate?: Date | null
 	status?: string | null
-	// membership?: Membership | null
+}
+
+export interface ClientFile {
+	id: string
+	clientId: string
+	name: string
+	filePath: string
+	fileType: string
+	uploadDate: Date
 }
