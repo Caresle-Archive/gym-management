@@ -6,35 +6,64 @@ import { useClientStore } from "@/app/[locale]/(dashboard)/clients/_states/clien
 import {
 	Autocomplete,
 	AutocompleteItem,
-	Button,
 	Input,
 	Select,
 	SelectItem,
 } from "@heroui/react"
 import { useTranslations } from "next-intl"
-import React from "react"
+import React, { useMemo } from "react"
 import { motion } from "framer-motion"
 import { appAnimations } from "@/constants/animations"
 import moment from "moment"
-import { Membership } from "@/domain/entities/membership"
 import ClientFormHeader from "./client-form/client-form-header"
-
-const memberships: Membership[] = [
-	{
-		id: "1",
-		name: "Basic",
-	},
-	{
-		id: "2",
-		name: "Premium",
-	},
-]
+import { useQuery } from "@tanstack/react-query"
+import { queryKeys } from "@/constants/queryKeys"
+import { membershipConsumer } from "@/application/client/membership.client"
 
 const FormContent = () => {
 	const t = useTranslations(langNamespace.clients)
 	const { item, setItem, errors } = useClientStore(state => state)
 
 	const isInvalid = Object.keys(errors).length > 0
+
+	const QMemberships = useQuery({
+		queryKey: [queryKeys.memberships],
+		queryFn: () => membershipConsumer.getAll(),
+	})
+
+	const memberships = useMemo(() => QMemberships.data || [], [QMemberships])
+	const hasMembershipsAvailable = memberships.length > 0
+
+	const PlanInformation = () => {
+		return (
+			<>
+				<h4 className="font-semibold">{t("membershipInformation")}</h4>
+				<Autocomplete
+					errorMessage={errors.membership?.[0]}
+					isInvalid={isInvalid && !!errors.membership?.length}
+					placeholder="None"
+					isDisabled={!hasMembershipsAvailable}
+					items={memberships}
+					aria-label="Membership Selector"
+					label={t("form.membership")}
+					startContent={<Icons.Misc.Card />}
+					selectedKey={item?.membership?.id ?? ""}
+					onSelectionChange={e => {
+						setItem({
+							...item,
+							membership: memberships.find(item => item.id === e),
+						})
+					}}
+				>
+					{membership => (
+						<AutocompleteItem key={membership.id}>
+							{membership.name}
+						</AutocompleteItem>
+					)}
+				</Autocomplete>
+			</>
+		)
+	}
 
 	return (
 		<div className="flex flex-col gap-2">
@@ -48,7 +77,7 @@ const FormContent = () => {
 				value={item?.name ?? ""}
 				onChange={e => setItem({ ...item, name: e.target.value })}
 			/>
-			<h4>{t("contactInformation")}</h4>
+			<h4 className="font-semibold">{t("contactInformation")}</h4>
 			<Input
 				errorMessage={errors.email?.[0]}
 				isInvalid={isInvalid && !!errors.email?.length}
@@ -68,29 +97,7 @@ const FormContent = () => {
 				type="tel"
 				onChange={e => setItem({ ...item, phone: e.target.value })}
 			/>
-			<h4>{t("membershipInformation")}</h4>
-			<Autocomplete
-				errorMessage={errors.membership?.[0]}
-				isInvalid={isInvalid && !!errors.membership?.length}
-				placeholder="None"
-				items={memberships}
-				aria-label="Membership Selector"
-				label={t("form.membership")}
-				startContent={<Icons.Misc.Card />}
-				selectedKey={item?.membership?.id ?? ""}
-				onSelectionChange={e => {
-					setItem({
-						...item,
-						membership: memberships.find(item => item.id === e),
-					})
-				}}
-			>
-				{membership => (
-					<AutocompleteItem key={membership.id}>
-						{membership.name}
-					</AutocompleteItem>
-				)}
-			</Autocomplete>
+			<PlanInformation />
 			<Select
 				errorMessage={errors.status?.[0]}
 				isInvalid={isInvalid && !!errors.status?.length}

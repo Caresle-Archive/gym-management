@@ -26,7 +26,7 @@ export const useColumnsClient = () => {
 			header: () => <span>{t("form.membership")}</span>,
 			cell: ({ row }) => {
 				const client = row.original as Client
-				return <Chip>{client.membership?.name ?? "No Membership"}</Chip>
+				return <Chip>{client.membership?.name ?? "No Plan"}</Chip>
 			},
 		}),
 		columnHelper.accessor("status", {
