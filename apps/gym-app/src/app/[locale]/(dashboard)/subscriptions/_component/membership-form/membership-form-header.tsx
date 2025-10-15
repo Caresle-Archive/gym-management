@@ -71,7 +71,7 @@ export default function MembershipFormHeader() {
 
 		const id = body?.id ?? `temp-${Date.now()}`
 
-		mut.mutate({ ...validated.data, id, description: null })
+		mut.mutate({ ...validated.data, id })
 	}
 
 	return (

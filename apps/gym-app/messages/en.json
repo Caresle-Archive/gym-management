@@ -53,7 +53,9 @@
 		"description": "Manage membership plans and subscriptions.",
 		"add": "Add Subscription",
 		"addMembership": "Add Membership",
+		"planDescription": "Plan Description",
 		"noData": "No Subscriptions found",
+		"noDescriptionAdded": "No description added",
 		"formTitle": "Add a new subscription",
 		"formTitleEdit": "Edit subscription",
 		"formTitleMembership": "Add a new membership",
@@ -82,7 +84,9 @@
 			"price": "Price"
 		},
 		"formMembership": {
-			"name": "Name"
+			"name": "Name",
+			"price": "Price",
+			"currency": "Currency"
 		}
 	},
 	"Invoices": {

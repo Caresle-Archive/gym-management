@@ -32,8 +32,15 @@ export class PostgreMembershipRepository implements MemebershipRepository {
 
 	async create(membership: Membership): Promise<Membership> {
 		try {
+			const description = membership.description || []
+
 			const row = (
-				await pgQuery(queriesMemberships.create, [membership.name])
+				await pgQuery(queriesMemberships.create, [
+					membership.name,
+					membership.price,
+					membership.currency,
+					JSON.stringify(description),
+				])
 			)?.[0]
 
 			if (!row) return membership
@@ -51,6 +58,9 @@ export class PostgreMembershipRepository implements MemebershipRepository {
 			const row = (
 				await pgQuery(queriesMemberships.update, [
 					membership.name,
+					membership.price,
+					membership.currency,
+					JSON.stringify(membership.description || []),
 					membership.id,
 				])
 			)?.[0]
