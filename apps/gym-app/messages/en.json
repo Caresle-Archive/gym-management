@@ -5,6 +5,7 @@
 	"save": "Save",
 	"getStarted": "Get Started",
 	"cancel": "Cancel",
+	"upload": "Upload",
 	"delete": "Delete",
 	"validationError": "Validation Error",
 	"showAll": "Show All",
@@ -46,6 +47,10 @@
 		"table": {
 			"active": "Active",
 			"expired": "Expired"
+		},
+		"files": {
+			"title": "Files",
+			"uplaod": "Upload File"
 		}
 	},
 	"Subscriptions": {
