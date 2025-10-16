@@ -12,6 +12,7 @@ export class ApiFileRepository implements FileRepository {
 	): Promise<ClientFile | null> {
 		try {
 			const formData = new FormData()
+
 			formData.append("file", file)
 			formData.append("clientId", clientId)
 

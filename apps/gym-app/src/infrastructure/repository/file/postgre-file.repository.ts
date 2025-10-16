@@ -11,16 +11,13 @@ export class PostgreFileRepository implements FileRepository {
 		file: File,
 	): Promise<ClientFile | null> {
 		try {
-			const json = await storageService.uploadFile(
-				file,
-				`clients/${clientId}/${file.name}`,
-			)
+			const json = await storageService.uploadFile(file, `clients/${clientId}/`)
 
 			if (!json) return null
 
 			const row = (
 				await pgQuery(queriesFiles.createClientFile, [
-					clientId,
+					+clientId,
 					json.fileName,
 					json.filePath,
 					json.fileType,
