@@ -46,4 +46,24 @@ export class PostgreFileRepository implements FileRepository {
 			return []
 		}
 	}
+
+	async deleteClientFile(fileId: string): Promise<boolean> {
+		try {
+			const row = (await pgQuery(queriesFiles.getFileById, [fileId]))?.[0]
+			if (!row) return false
+
+			const clientFile = FileMapper.fromRecordToClient(row)
+
+			const deleted = await storageService.deleteFile(clientFile.filePath)
+
+			if (!deleted) return false
+
+			await pgQuery(queriesFiles.deleteClientFile, [fileId])
+
+			return true
+		} catch (error) {
+			console.error("Error deleting client file:", error)
+			return false
+		}
+	}
 }
