@@ -40,4 +40,17 @@ export class LocalStorageRepository implements StorageRepository {
 			return null
 		}
 	}
+
+	async deleteFile(filePath: string): Promise<boolean> {
+		try {
+			if (fs.existsSync(filePath)) {
+				fs.unlinkSync(filePath)
+				return true
+			}
+			return false
+		} catch (error) {
+			console.error("Error deleting file from local storage:", error)
+			return false
+		}
+	}
 }

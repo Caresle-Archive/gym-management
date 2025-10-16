@@ -9,4 +9,8 @@ export class StorageService {
 	async uploadFile(file: File, path: string): Promise<StorageResponse | null> {
 		return this.storageRepository.uploadFile(file, path)
 	}
+
+	async deleteFile(filePath: string): Promise<boolean> {
+		return this.storageRepository.deleteFile(filePath)
+	}
 }
