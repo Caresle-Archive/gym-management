@@ -11,6 +11,7 @@ import ClientDeleteModal from "./_components/_modal/client-delete-modal"
 import ClientFormSection from "./_components/client-form-section"
 import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 import ClientFileUploadModal from "./_components/_modal/client-file-upload-modal"
+import ClientFileDeleteModal from "./_components/_modal/client-file-delete-modal"
 
 export default function ClientsPage() {
 	const t = useTranslations(langNamespace.clients)
@@ -19,6 +20,7 @@ export default function ClientsPage() {
 		<div className="flex h-full overflow-y-auto">
 			<ClientDeleteModal />
 			<ClientFileUploadModal />
+			<ClientFileDeleteModal />
 
 			<GeneralDashboardLayout>
 				<GeneralHeaderSection
