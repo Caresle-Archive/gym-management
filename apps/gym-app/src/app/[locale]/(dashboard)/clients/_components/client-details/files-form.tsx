@@ -73,7 +73,7 @@ export default function FilesForm() {
 			</div>
 			<div className="flex flex-col flex-1 gap-2 overflow-y-auto">
 				{isEmpty && <EmptyFiles />}
-				{!isEmpty && files.map((_, i) => <FileItem key={i} />)}
+				{!isEmpty && files.map((file, i) => <FileItem key={i} file={file} />)}
 			</div>
 		</div>
 	)
