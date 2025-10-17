@@ -10,6 +10,7 @@
 	"validationError": "Validation Error",
 	"showAll": "Show All",
 	"download": "Download",
+	"seeDetails": "See Details",
 	"Login": {
 		"title": "Login",
 		"description": "Login to your account",
@@ -54,6 +55,10 @@
 			"uplaod": "Upload File",
 			"deleteFile": "Delete File",
 			"deleteFileMsg": "Are you sure you want to delete this file?"
+		},
+		"subscriptions": {
+			"autoRenew": "Auto Renew",
+			"paymentStatus": "Payment Status"
 		}
 	},
 	"Subscriptions": {
