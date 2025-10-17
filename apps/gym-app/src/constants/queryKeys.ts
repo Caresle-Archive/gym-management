@@ -3,6 +3,7 @@ export const queryKeys = {
 	equipmentCategory: "equipmentCategory",
 	clients: "clients",
 	clientFiles: "clientFiles",
+	clientSubscriptions: "clientSubscriptions",
 	subscriptions: "subscriptions",
 	memberships: "memberships",
 	settings: "settings",

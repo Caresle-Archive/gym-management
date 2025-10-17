@@ -1,4 +1,7 @@
-import { Subscription } from "@/domain/entities/subscription"
+import {
+	Subscription,
+	SubscriptionHistory,
+} from "@/domain/entities/subscription"
 
 export class SubscriptionMapper {
 	static fromJson(json: Record<string, any>): Subscription {
@@ -24,6 +27,30 @@ export class SubscriptionMapper {
 			endDate: record.end_date ? new Date(record.end_date) : null,
 			autoRenew: Boolean(record.auto_renew),
 			price: 0,
+		}
+	}
+}
+
+export class SubscriptionHistoryMapper {
+	static fromRecord(record: Record<string, any>): SubscriptionHistory {
+		return {
+			translogSubscriptionId: `${record.translog_subscription_id}`,
+			clientName: record.client_name,
+			email: record.email,
+			phone: record.phone,
+			membership: record.membership,
+			price: record.price,
+			currency: record.currency,
+			subscriptionStartDate: record.subscription_start_date
+				? new Date(record.subscription_start_date)
+				: null,
+			subscriptionEndDate: record.subscription_end_date
+				? new Date(record.subscription_end_date)
+				: null,
+			subscriptionStatus: record.subscription_status,
+			autoRenew: Boolean(record.auto_renew),
+			paymentStatus: record.payment_status,
+			paymentDate: record.payment_date ? new Date(record.payment_date) : null,
 		}
 	}
 }
