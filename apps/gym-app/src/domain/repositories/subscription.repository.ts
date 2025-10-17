@@ -1,4 +1,4 @@
-import { Subscription } from "../entities/subscription"
+import { Subscription, SubscriptionHistory } from "../entities/subscription"
 
 export interface SubscriptionRepository {
 	getAll(): Promise<Subscription[]>
@@ -7,4 +7,8 @@ export interface SubscriptionRepository {
 	create(subscription: Subscription): Promise<Subscription>
 	update(subscription: Subscription): Promise<Subscription | null>
 	delete(id: string): Promise<void>
+}
+
+export interface SubscriptionHistoryRepository {
+	getHistoryByClientId(clientId: string): Promise<SubscriptionHistory[]>
 }
