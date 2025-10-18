@@ -6,9 +6,11 @@ import { useTranslations } from "next-intl"
 import React from "react"
 import { useSubscriptionsStore } from "../_states/subscriptions.state"
 import { useSubscriptionsMembershipStore } from "../_states/subscriptions-membership.state"
+import { useSubscriptions } from "../_hooks/use-subscriptions"
 
 export default function SubscriptionActions() {
 	const t = useTranslations(langNamespace.subscriptions)
+	const { isMembershipsEmpty } = useSubscriptions()
 	const {
 		openModal: openModalSubscription,
 		closeModal: closeModalSubscription,
@@ -36,14 +38,16 @@ export default function SubscriptionActions() {
 				<Icons.Actions.Add />
 				{t("addMembership")}
 			</Button>
-			<Button
-				color="primary"
-				variant="flat"
-				onPress={() => onAddSubscription()}
-			>
-				<Icons.Actions.Add />
-				{t("add")}
-			</Button>
+			{!isMembershipsEmpty && (
+				<Button
+					color="primary"
+					variant="flat"
+					onPress={() => onAddSubscription()}
+				>
+					<Icons.Actions.Add />
+					{t("add")}
+				</Button>
+			)}
 		</div>
 	)
 }

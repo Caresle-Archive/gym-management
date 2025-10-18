@@ -9,6 +9,7 @@ import React, { useMemo } from "react"
 import { useSubscriptionsMembershipStore } from "../_states/subscriptions-membership.state"
 import { useMembershipDeleteStore } from "../_states/membership-delete.state"
 import { membershipConsumer } from "@/application/client/membership.client"
+import { useSubscriptions } from "../_hooks/use-subscriptions"
 
 const MembershipCard = ({ membership }: { membership: Membership }) => {
 	const { openModal } = useSubscriptionsMembershipStore.getState()
@@ -45,7 +46,7 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 					</h3>
 				</div>
 				<h2 className="text-blue-500 font-bold text-2xl">
-					$ {membership.price}
+					$ {membership.price} {membership.currency}
 				</h2>
 				<p className="text-slate-500 text-sm">per 1 month</p>
 			</CardHeader>
@@ -64,13 +65,9 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 
 export default function SubscriptionList() {
 	const t = useTranslations()
-	const QMemberships = useQuery({
-		queryKey: [queryKeys.memberships],
-		queryFn: () => membershipConsumer.getAll(),
-	})
+	const { memberships: originalMemberships } = useSubscriptions()
 
-	const data = useMemo(() => QMemberships.data ?? [], [QMemberships.data])
-	const memberships = data.slice(0, 3)
+	const memberships = originalMemberships.slice(0, 3)
 
 	return (
 		<div className="flex flex-col gap-2 items-center">

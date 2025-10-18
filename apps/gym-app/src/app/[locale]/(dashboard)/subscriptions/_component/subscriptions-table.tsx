@@ -1,19 +1,22 @@
 "use client"
 import DataTable from "@/components/table/data-table"
-import React, { useMemo } from "react"
 import { useColumnsSubscriptions } from "../columns"
-import { useQuery } from "@tanstack/react-query"
-import { queryKeys } from "@/constants/queryKeys"
-import { subscriptionConsumer } from "@/application/client/subscription.client"
+import { useSubscriptions } from "../_hooks/use-subscriptions"
+import Icons from "@/components/icons"
 
 export default function SubscriptionsTable() {
 	const columns = useColumnsSubscriptions()
-	const QSubscription = useQuery({
-		queryKey: [queryKeys.subscriptions],
-		queryFn: () => subscriptionConsumer.getAll(),
-	})
+	const { subscriptions, isMembershipsEmpty } = useSubscriptions()
 
-	const data = useMemo(() => QSubscription.data ?? [], [QSubscription.data])
-
-	return <DataTable columns={columns} data={data} />
+	if (isMembershipsEmpty) {
+		return (
+			<div className="flex-1 flex flex-col items-center justify-center gap-2 text-neutral-500">
+				<Icons.Misc.HelpCircle className="size-28" />
+				<p className="font-semibold">
+					No plans found. Please create one to get started.
+				</p>
+			</div>
+		)
+	}
+	return <DataTable columns={columns} data={subscriptions} />
 }
