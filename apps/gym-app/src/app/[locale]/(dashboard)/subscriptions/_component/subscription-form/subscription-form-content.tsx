@@ -18,6 +18,9 @@ import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { membershipConsumer } from "@/application/client/membership.client"
 import { clientConsumer } from "@/application/client/client.client"
+import CurrencySelector from "@/components/shared/currency-selector/currency-selector"
+import useCurrencySelector from "@/components/shared/currency-selector/use-currency-selector"
+import { DEFAULT_CURRENCY } from "@/constants/currencies"
 
 export default function SubscriptionFormContent() {
 	const t = useTranslations(langNamespace.subscriptions)
@@ -37,6 +40,7 @@ export default function SubscriptionFormContent() {
 
 	const clients = useMemo(() => QClients.data ?? [], [QClients.data])
 	const memberships = useMemo(() => QMembership.data ?? [], [QMembership.data])
+	const currencyHandler = useCurrencySelector()
 
 	return (
 		<div className="flex flex-col gap-2">
@@ -72,6 +76,9 @@ export default function SubscriptionFormContent() {
 				placeholder="Select a membership"
 				onSelectionChange={e => {
 					const membership = memberships.find(m => m.id === e)
+					currencyHandler.setCurrency(
+						membership?.currency ?? DEFAULT_CURRENCY.value,
+					)
 					update({
 						item: {
 							...(item as Subscription),
@@ -87,23 +94,27 @@ export default function SubscriptionFormContent() {
 					</AutocompleteItem>
 				)}
 			</Autocomplete>
-			<Input
-				placeholder="0"
-				type="number"
-				min={0}
-				step={0.01}
-				label={t("form.price")}
-				startContent={<Icons.Misc.Dollar />}
-				isRequired
-				isInvalid={isInvalid && !!errors.price?.length}
-				errorMessage={errors.price?.[0]}
-				value={item?.price?.toString() ?? ""}
-				onChange={e =>
-					update({
-						item: { ...(item as Subscription), price: +e.target.value },
-					})
-				}
-			/>
+			<div className="flex items-center gap-2">
+				<Input
+					placeholder="0"
+					type="number"
+					min={0}
+					step={0.01}
+					label={t("form.price")}
+					startContent={<Icons.Misc.Dollar />}
+					isRequired
+					isInvalid={isInvalid && !!errors.price?.length}
+					errorMessage={errors.price?.[0]}
+					value={item?.price?.toString() ?? ""}
+					onChange={e =>
+						update({
+							item: { ...(item as Subscription), price: +e.target.value },
+						})
+					}
+				/>
+				<CurrencySelector hook={currencyHandler} isDisabled />
+			</div>
+
 			<Select
 				isInvalid={isInvalid && !!errors.status?.length}
 				errorMessage={errors.status?.[0]}
