@@ -109,7 +109,7 @@ export default function SubscriptionFormContent() {
 				errorMessage={errors.status?.[0]}
 				label={t("form.status")}
 				startContent={<Icons.Misc.HelpCircle />}
-				selectedKeys={[item?.status ?? ""]}
+				selectedKeys={[item?.status ?? "active"]}
 				onSelectionChange={e => {
 					update({
 						item: {
