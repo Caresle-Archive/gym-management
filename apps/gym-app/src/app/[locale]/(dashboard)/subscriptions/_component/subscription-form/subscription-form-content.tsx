@@ -71,8 +71,13 @@ export default function SubscriptionFormContent() {
 				errorMessage={errors.planId?.[0]}
 				placeholder="Select a membership"
 				onSelectionChange={e => {
+					const membership = memberships.find(m => m.id === e)
 					update({
-						item: { ...(item as Subscription), planId: e?.toString() ?? "" },
+						item: {
+							...(item as Subscription),
+							planId: membership?.id ?? "",
+							price: membership?.price ?? 0,
+						},
 					})
 				}}
 			>
