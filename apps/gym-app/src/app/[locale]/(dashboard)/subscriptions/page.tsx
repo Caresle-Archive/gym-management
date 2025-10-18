@@ -11,28 +11,31 @@ import SubscriptionDeleteModal from "./_component/_modal/subscription-delete-mod
 import SubscriptionFormSection from "./_component/subscription-form-section"
 import MembershipDeleteModal from "./_component/_modal/membership-delete-modal"
 import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
+import { SubscriptionsProvider } from "./_hooks/use-subscriptions"
 
 export default function SubscriptionsPage() {
 	const t = useTranslations(langNamespace.subscriptions)
 
 	return (
-		<div className="flex h-full overflow-y-auto">
-			<SubscriptionDeleteModal />
-			<MembershipDeleteModal />
+		<SubscriptionsProvider>
+			<div className="flex h-full overflow-y-auto">
+				<SubscriptionDeleteModal />
+				<MembershipDeleteModal />
 
-			<GeneralDashboardLayout>
-				<GeneralHeaderSection
-					title={t("title")}
-					description={t("description")}
-					actions={<SubscriptionActions />}
-				/>
-				<SubscriptionList />
-				<GeneralContentWrapper>
-					{/* <NoDataFound msg={t("noData")} /> */}
-					<SubscriptionsTable />
-				</GeneralContentWrapper>
-			</GeneralDashboardLayout>
-			<SubscriptionFormSection />
-		</div>
+				<GeneralDashboardLayout>
+					<GeneralHeaderSection
+						title={t("title")}
+						description={t("description")}
+						actions={<SubscriptionActions />}
+					/>
+					<SubscriptionList />
+					<GeneralContentWrapper>
+						{/* <NoDataFound msg={t("noData")} /> */}
+						<SubscriptionsTable />
+					</GeneralContentWrapper>
+				</GeneralDashboardLayout>
+				<SubscriptionFormSection />
+			</div>
+		</SubscriptionsProvider>
 	)
 }
