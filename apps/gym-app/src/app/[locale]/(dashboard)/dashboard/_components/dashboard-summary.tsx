@@ -30,12 +30,12 @@ export default function DashboardSummary() {
 				subTitle={topCards.monthlyRevenue?.notes || ""}
 				icon={<Icons.Misc.Chart className="size-8" />}
 			/>
-			<DashboardCard
+			{/* <DashboardCard
 				title={t("equipmentStatus")}
 				value={topCards.equipmentStatus?.value || "0"}
 				subTitle={topCards.equipmentStatus?.notes || ""}
 				icon={<Icons.Misc.Dumbbell className="size-8" />}
-			/>
+			/> */}
 		</div>
 	)
 }
