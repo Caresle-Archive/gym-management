@@ -94,6 +94,7 @@
 			"autoRenew": "Auto Renew",
 			"status": "Status",
 			"startDate": "Start Date",
+			"endDate": "End Date",
 			"price": "Price"
 		},
 		"formMembership": {

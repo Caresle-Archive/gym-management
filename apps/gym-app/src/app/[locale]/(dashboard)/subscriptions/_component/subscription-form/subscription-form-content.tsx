@@ -133,22 +133,36 @@ export default function SubscriptionFormContent() {
 				<SelectItem key={"active"}>Active</SelectItem>
 				<SelectItem key={"expired"}>Expired</SelectItem>
 			</Select>
-			<Input
-				isInvalid={isInvalid && !!errors.startDate?.length}
-				errorMessage={errors.startDate?.[0]}
-				label={t("form.startDate")}
-				startContent={<Icons.Misc.Calendar />}
-				value={moment.utc(item?.startDate).format("YYYY-MM-DD")}
-				type="date"
-				onChange={e =>
-					update({
-						item: {
-							...(item as Subscription),
-							startDate: new Date(e.target.value),
-						},
-					})
-				}
-			/>
+			<div className="flex items-center gap-2">
+				<Input
+					isInvalid={isInvalid && !!errors.startDate?.length}
+					errorMessage={errors.startDate?.[0]}
+					label={t("form.startDate")}
+					startContent={<Icons.Misc.Calendar />}
+					value={moment.utc(item?.startDate).format("YYYY-MM-DD")}
+					type="date"
+					onChange={e =>
+						update({
+							item: {
+								...(item as Subscription),
+								startDate: new Date(e.target.value),
+							},
+						})
+					}
+				/>
+				<Input
+					type="date"
+					label={t("form.endDate")}
+					startContent={<Icons.Misc.Calendar />}
+					value={moment
+						.utc(item?.startDate)
+						.add(1, "month")
+						.format("YYYY-MM-DD")}
+					onChange={e => ({})}
+					isDisabled
+				/>
+			</div>
+
 			<Switch defaultSelected>{t("form.autoRenew")}</Switch>
 		</div>
 	)
