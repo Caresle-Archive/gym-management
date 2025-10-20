@@ -24,7 +24,18 @@ export class PostgreDashboardRepository implements DashboardRepository {
 	}
 
 	async getUpcomingPayments(): Promise<UpcomingPayments[]> {
-		return []
+		try {
+			const rows = await pgQuery(queriesDashboard.upcomingPayments)
+			if (!rows) return []
+
+			const upcomingPayments = rows.map(record =>
+				DashboardMapper.fromRecordToUpcomingPayments(record),
+			)
+			return upcomingPayments
+		} catch (error) {
+			console.error(error)
+			return []
+		}
 	}
 
 	async getTopCardData(): Promise<TopCardDashboard> {

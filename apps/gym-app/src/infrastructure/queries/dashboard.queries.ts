@@ -22,4 +22,17 @@ export const queriesDashboard = {
         )
         select * from members, subscriptions, revenue
     `,
+	upcomingPayments: `        
+        select
+            p.translog_payment_id,
+            p.price,
+            json_agg(c.*) client
+        from tbl_gm_translog_payments p
+        left join tbl_gm_clients c on c.name = p.client_name
+        where 
+            p.payment_date
+                between current_timestamp and current_timestamp + interval '30 days'
+        group by p.translog_payment_id
+        order by p.payment_date asc
+    `,
 }
