@@ -18,7 +18,6 @@ const RecentActivityCard = ({
 				<h1 className="font-semibold">{recentActivity.title}</h1>
 				<p className="text-slate-500">{recentActivity.value}</p>
 			</div>
-			<p className="font-bold">$100</p>
 		</div>
 	)
 }
