@@ -48,7 +48,7 @@ export default function TopBar() {
 		<div className="p-2 border-b border-b-slate-300 flex items-center justify-between">
 			<h2 className="text-xl font-bold">Gym Management System</h2>
 			<div className="flex gap-2">
-				<NotificationButton />
+				{/* <NotificationButton /> */}
 				<Dropdown>
 					<DropdownTrigger>
 						<Button variant="light" startContent={<Icons.Misc.User />}>
