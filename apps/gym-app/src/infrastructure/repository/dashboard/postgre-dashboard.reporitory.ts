@@ -28,27 +28,36 @@ export class PostgreDashboardRepository implements DashboardRepository {
 	}
 
 	async getTopCardData(): Promise<TopCardDashboard> {
-		return new Promise(resolve => {
-			setTimeout(() => {
-				resolve({
-					totalMembers: {
-						value: "150",
-						notes: "5% increase from last month",
-					},
-					activeSubscriptions: {
-						value: "120",
-						notes: "10% increase from last month",
-					},
-					monthlyRevenue: {
-						value: "$12,000",
-						notes: "8% increase from last month",
-					},
-					equipmentStatus: {
-						value: "All operational",
-						notes: "No issues reported",
-					},
-				})
-			}, 1000)
-		})
+		const defaultValue = {
+			totalMembers: {
+				value: "0",
+				notes: "",
+			},
+			activeSubscriptions: {
+				value: "",
+				notes: "",
+			},
+			monthlyRevenue: {
+				value: "",
+				notes: "",
+			},
+			equipmentStatus: {
+				value: "",
+				notes: "",
+			},
+		}
+
+		try {
+			const rows = await pgQuery(queriesDashboard.dashboardCards)
+			if (!rows || rows.length === 0) return defaultValue
+
+			const topCardData = DashboardMapper.fromRecordToTopCardDashboard(
+				rows?.[0],
+			)
+			return topCardData
+		} catch (error) {
+			console.error(error)
+			return defaultValue
+		}
 	}
 }
