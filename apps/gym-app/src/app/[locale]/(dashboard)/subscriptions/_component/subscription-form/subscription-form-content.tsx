@@ -12,7 +12,7 @@ import {
 } from "@heroui/react"
 import { useQuery } from "@tanstack/react-query"
 import moment from "moment"
-import React, { useMemo } from "react"
+import React, { useMemo, useState } from "react"
 import { useSubscriptionsStore } from "../../_states/subscriptions.state"
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
@@ -25,6 +25,7 @@ import { DEFAULT_CURRENCY } from "@/constants/currencies"
 export default function SubscriptionFormContent() {
 	const t = useTranslations(langNamespace.subscriptions)
 	const { update, item, errors } = useSubscriptionsStore(state => state)
+	const [isEndDateEditable, setIsEndDateEditable] = useState(false)
 
 	const isInvalid = Object.keys(errors).length > 0
 
@@ -155,15 +156,40 @@ export default function SubscriptionFormContent() {
 					label={t("form.endDate")}
 					startContent={<Icons.Misc.Calendar />}
 					value={moment
-						.utc(item?.startDate)
+						.utc(item?.endDate ?? item?.startDate)
 						.add(1, "month")
 						.format("YYYY-MM-DD")}
-					onChange={e => ({})}
-					isDisabled
+					onChange={e =>
+						update({
+							item: {
+								...(item as Subscription),
+								endDate: new Date(e.target.value),
+							},
+						})
+					}
+					isDisabled={!isEndDateEditable}
 				/>
 			</div>
 
-			<Switch defaultSelected>{t("form.autoRenew")}</Switch>
+			<div className="flex items-center gap-2">
+				<Switch
+					defaultSelected
+					isSelected={item?.autoRenew ?? true}
+					onValueChange={value =>
+						update({
+							item: { ...(item as Subscription), autoRenew: value },
+						})
+					}
+				>
+					{t("form.autoRenew")}
+				</Switch>
+				<Switch
+					isSelected={isEndDateEditable}
+					onValueChange={setIsEndDateEditable}
+				>
+					{t("form.editEndDate")}
+				</Switch>
+			</div>
 		</div>
 	)
 }

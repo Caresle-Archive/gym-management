@@ -95,7 +95,8 @@
 			"status": "Status",
 			"startDate": "Start Date",
 			"endDate": "End Date",
-			"price": "Price"
+			"price": "Price",
+			"editEndDate": "Edit End Date"
 		},
 		"formMembership": {
 			"name": "Name",
