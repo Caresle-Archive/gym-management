@@ -2,6 +2,7 @@ import {
 	Subscription,
 	SubscriptionHistory,
 } from "@/domain/entities/subscription"
+import { MembershipMapper } from "./membership.mapper"
 
 export class SubscriptionMapper {
 	static fromJson(json: Record<string, any>): Subscription {
@@ -14,10 +15,14 @@ export class SubscriptionMapper {
 			startDate: json.startDate,
 			endDate: json.endDate,
 			autoRenew: json.autoRenew,
+			membership: json.membership || null,
 		}
 	}
 
 	static fromRecord(record: Record<string, any>): Subscription {
+		const membership = record.membership
+			? MembershipMapper.fromRecord(record.membership)
+			: null
 		return {
 			id: `${record.subscription_id}`,
 			clientId: `${record.client_id}`,
@@ -26,7 +31,8 @@ export class SubscriptionMapper {
 			startDate: new Date(record.start_date),
 			endDate: record.end_date ? new Date(record.end_date) : null,
 			autoRenew: Boolean(record.auto_renew),
-			price: 0,
+			price: record.price_specified,
+			membership,
 		}
 	}
 }

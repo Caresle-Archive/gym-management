@@ -1,3 +1,5 @@
+import { Membership } from "./membership"
+
 export interface Subscription {
 	id: string
 	clientId: string
@@ -7,6 +9,7 @@ export interface Subscription {
 	startDate: Date
 	endDate: Date | null
 	autoRenew: boolean
+	membership: Membership | null
 }
 
 export interface SubscriptionHistory {
