@@ -15,6 +15,8 @@ create table tbl_gm_subscriptions(
     status subscription_status default 'active',
     start_date timestamp default current_timestamp,
     end_date timestamp,
+    price_specified float not null default 0,
+    currency_specified currency_options not null default 'USD',
     auto_renew boolean default true,
     foreign key (client_id)
         references tbl_gm_clients(client_id)
@@ -64,4 +66,16 @@ create table tbl_gm_translog_invoices(
     membership varchar(255) not null,
     file_path varchar(255),
     enabled boolean default true
+);
+
+
+-- View for handle the fetch of subscriptions with membership details
+create or replace view v_gm_subscriptions as (
+	select
+		s.*,
+		row_to_json(m.*) membership,
+		row_to_json(c.*) client
+	from tbl_gm_subscriptions s
+	left join tbl_gm_memberships m using(membership_id)
+	left join tbl_gm_clients c using(client_id)
 );
