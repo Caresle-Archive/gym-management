@@ -1,3 +1,4 @@
+import { DEFAULT_CURRENCY } from "@/constants/currencies"
 import { Subscription } from "@/domain/entities/subscription"
 import { SubscriptionRepository } from "@/domain/repositories/subscription.repository"
 import { SubscriptionMapper } from "@/infrastructure/mappers/subscription.mapper"
@@ -52,6 +53,8 @@ export class PostgreSubscriptionRepository implements SubscriptionRepository {
 					subscription.startDate,
 					subscription.endDate,
 					subscription.autoRenew,
+					subscription.price,
+					subscription.membership?.currency || DEFAULT_CURRENCY.value,
 				])
 			)?.[0]
 

@@ -1,7 +1,7 @@
 export const queriesSubscriptions = {
-	getAll: `SELECT * FROM tbl_gm_subscriptions order by subscription_id`,
-	getAllByClientId: `SELECT * FROM tbl_gm_subscriptions WHERE client_id = $1 order by subscription_id`,
-	getById: `SELECT * FROM tbl_gm_subscriptions WHERE subscription_id = $1`,
+	getAll: `SELECT * FROM v_gm_subscriptions order by subscription_id`,
+	getAllByClientId: `SELECT * FROM v_gm_subscriptions WHERE client_id = $1 order by subscription_id`,
+	getById: `SELECT * FROM v_gm_subscriptions WHERE subscription_id = $1`,
 	create: `
         insert into tbl_gm_subscriptions (
             client_id,
@@ -9,9 +9,11 @@ export const queriesSubscriptions = {
             status,
             start_date,
             end_date,
-            auto_renew
+            auto_renew,
+            price_specified,
+            currency_specified
         )
-        values ($1, $2, $3, $4, $5, $6)
+        values ($1, $2, $3, $4, $5, $6, $7, $8)
         returning *
     `,
 	update: `
