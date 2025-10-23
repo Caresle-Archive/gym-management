@@ -36,7 +36,7 @@ export const routes: AppRoute[] = [
 		name: "Equipment",
 		path: "/equipment",
 		icon: <Icons.Navbar.Equipment />,
-		show: false,
+		show: true,
 	},
 	{
 		name: "Settings",

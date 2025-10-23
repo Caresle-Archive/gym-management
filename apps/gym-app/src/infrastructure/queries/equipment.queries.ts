@@ -1,6 +1,19 @@
 export const queriesEquipment = {
 	getAll: `select json_agg(equipment) equipment from v_gm_equipment`,
 	getById: `select * from v_gm_equipment where equipment_id = $1`,
+	getStatusCounts: `
+        with ds as (
+            select
+                status,
+                COUNT(status) total
+            from tbl_gm_equipment
+            group by status
+            order by status
+        )
+        select
+            json_agg(ds.*) totals
+        from ds
+    `,
 	create: `
         insert into tbl_gm_equipment (
             name,
