@@ -1,5 +1,6 @@
 import { subscriptionService } from "@/application/serve/subscription.server"
 import { ResponseStatus } from "@/constants/response-status"
+import { Subscription } from "@/domain/entities/subscription"
 import { subscriptionUpdateValidator } from "@/domain/validators/subscription.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
@@ -46,7 +47,9 @@ export async function PUT(req: NextRequest, { params }: SubscriptionParams) {
 			})
 		}
 
-		const subscription = await subscriptionService.update(validated.data)
+		const subscription = await subscriptionService.update(
+			validated.data as Subscription,
+		)
 
 		const status = subscription ? ResponseStatus.OK : ResponseStatus.NOT_FOUND
 

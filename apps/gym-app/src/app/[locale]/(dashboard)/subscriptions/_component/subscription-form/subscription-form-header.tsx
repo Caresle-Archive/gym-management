@@ -57,7 +57,6 @@ export default function SubscriptionFormHeader() {
 		if (!validated.success) {
 			const errors = z.flattenError(validated.error).fieldErrors
 			update({ errors })
-			console.log(errors)
 			addToast({
 				title: t("validationError"),
 				color: "danger",
@@ -68,7 +67,7 @@ export default function SubscriptionFormHeader() {
 
 		const id = body?.id ?? `temp-${Date.now()}`
 
-		mut.mutate({ ...validated.data, id })
+		mut.mutate({ ...validated.data, id, membership: null })
 	}
 
 	return (
