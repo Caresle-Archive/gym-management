@@ -1,3 +1,8 @@
+insert into tbl_gm_roles(role_id, name, active)
+values
+    (1, 'ADMIN', true),
+    (2, 'REGULAR', true);
+
 insert into tbl_gm_permissions(permission_id, name, action_type) values
     (1, 'READ_CLIENT', 'get'),
     (2, 'CREATE_CLIENT', 'post'),
@@ -47,3 +52,4 @@ insert into tbl_gm_permissions(permission_id, name, action_type) values
     (32, 'DELETE_SUBSCRIPTIONS', 'delete');
 
 select setval('tbl_gm_permissions_permission_id_seq', (select max(permission_id) from tbl_gm_permissions));
+select setval('tbl_gm_roles_role_id_seq', (select max(role_id) from tbl_gm_roles));

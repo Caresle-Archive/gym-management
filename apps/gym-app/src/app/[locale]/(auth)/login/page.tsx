@@ -11,7 +11,6 @@ import {
 	Input,
 } from "@heroui/react"
 import { useTranslations } from "next-intl"
-import React from "react"
 
 export default function LoginPage() {
 	const t = useTranslations(langNamespace.login)
