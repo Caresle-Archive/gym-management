@@ -20,11 +20,25 @@ export async function POST(req: NextRequest) {
 			})
 		}
 
-		return apiResponse({
-			status: ResponseStatus.OK,
-			message: "Login successful",
-			data: { token },
-		})
+		const response = Response.json(
+			{
+				status: ResponseStatus.OK,
+				message: "Login successful",
+				data: { token },
+			},
+			{
+				headers: {
+					"Set-Cookie": `auth_token=${token}; HttpOnly; Path=/; Max-Age=3600`,
+				},
+			},
+		)
+
+		return response
+		// return apiResponse({
+		// 	status: ResponseStatus.OK,
+		// 	message: "Login successful",
+		// 	data: { token },
+		// })
 	} catch (error) {
 		console.error(error)
 		return generalErrorHandler(error)

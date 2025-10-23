@@ -1,5 +1,6 @@
 import { TokenPayload } from "@/domain/entities/auth"
 import { verifyToken } from "@/lib/jwt"
+import { cookies } from "next/headers"
 import { NextRequest } from "next/server"
 
 /**
@@ -10,9 +11,8 @@ export const getToken = async (
 	req: NextRequest,
 ): Promise<TokenPayload | null> => {
 	try {
-		const authorization = req.headers.get("Authorization")
-
-		const token = authorization?.split(" ")[1]
+		const cookieStore = await cookies()
+		const token = cookieStore.get("auth-token")?.value
 
 		if (!token) return null
 		const tokenPayload = await verifyToken(token)
