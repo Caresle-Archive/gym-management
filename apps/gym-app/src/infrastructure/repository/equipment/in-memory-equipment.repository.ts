@@ -1,4 +1,4 @@
-import { Equipment } from "@/domain/entities/equipment"
+import { Equipment, EquipmentStatus } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
 
 let equipmentList: Equipment[] = [
@@ -18,6 +18,10 @@ let equipmentList: Equipment[] = [
 ]
 
 export class InMemoryEquipmentRepository implements EquipmentRepository {
+	async getStatusCounts(): Promise<EquipmentStatus[]> {
+		throw new Error("Method not implemented.")
+	}
+
 	getAll(): Promise<Equipment[]> {
 		return new Promise(resolve => {
 			setTimeout(() => {

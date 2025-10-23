@@ -2,11 +2,13 @@ import {
 	Equipment,
 	EquipmentCategory,
 	EquipmentHistory,
+	EquipmentStatus,
 } from "../entities/equipment"
 
 export interface EquipmentRepository {
 	getAll(): Promise<Equipment[]>
 	getById(id: string): Promise<Equipment | null>
+	getStatusCounts(): Promise<EquipmentStatus[]>
 	create(equipment: Equipment): Promise<Equipment>
 	update(equipment: Equipment): Promise<Equipment | null>
 	delete(id: string): Promise<void>

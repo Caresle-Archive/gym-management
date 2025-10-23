@@ -1,6 +1,9 @@
-import { Equipment } from "@/domain/entities/equipment"
+import { Equipment, EquipmentStatus } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
-import { EquipmentMapper } from "@/infrastructure/mappers/equipment.mapper"
+import {
+	EquipmentMapper,
+	EquipmentStatusMapper,
+} from "@/infrastructure/mappers/equipment.mapper"
 import { queriesEquipment } from "@/infrastructure/queries/equipment.queries"
 import { pgQuery } from "@/lib/pg"
 
@@ -28,6 +31,23 @@ export class PostgreEquipmentRepository implements EquipmentRepository {
 		} catch (error) {
 			console.error(error)
 			return null
+		}
+	}
+
+	async getStatusCounts(): Promise<EquipmentStatus[]> {
+		try {
+			const rows: Record<string, any>[] =
+				(await pgQuery(queriesEquipment.getStatusCounts))?.[0]?.totals ?? []
+
+			if (!rows) return []
+
+			const statusCounts = rows.map(row =>
+				EquipmentStatusMapper.fromRecord(row),
+			)
+			return statusCounts
+		} catch (error) {
+			console.error(error)
+			return []
 		}
 	}
 

@@ -1,4 +1,4 @@
-import { Equipment } from "@/domain/entities/equipment"
+import { Equipment, EquipmentStatus } from "@/domain/entities/equipment"
 import { EquipmentRepository } from "@/domain/repositories/equipment.repository"
 
 export class EquipmentService {
@@ -10,6 +10,10 @@ export class EquipmentService {
 
 	getById(id: string): Promise<Equipment | null> {
 		return this.equipmentRepository.getById(id)
+	}
+
+	getStatusCounts(): Promise<EquipmentStatus[]> {
+		return this.equipmentRepository.getStatusCounts()
 	}
 
 	create(equipment: Equipment): Promise<Equipment> {
