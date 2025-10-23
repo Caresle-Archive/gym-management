@@ -63,3 +63,25 @@ begin
 	return null;
 end;
 $$ language plpgsql;
+
+create or replace function tf_equipment_log_action()
+returns trigger as $$
+begin
+    case TG_OP
+    when 'INSERT' then
+        insert into tbl_gm_actions_log(action_type, page, description)
+        values ('CREATE', 'equipment', 'CREATED EQUIPMENT ID:' || new.equipment_id);
+        return new;
+    when 'UPDATE' then
+        insert into tbl_gm_actions_log(action_type, page, description)
+        values ('UPDATE', 'equipment', 'UPDATED EQUIPMENT ID:' || old.equipment_id || ' TO ' || new.equipment_id);
+        return new;
+    when 'DELETE' then
+        insert into tbl_gm_actions_log(action_type, page, description)
+        values ('DELETE', 'equipment', 'DELETED EQUIPMENT ID:' || old.equipment_id);
+        return old;
+    end case;
+
+	return null;
+end;
+$$ language plpgsql;
