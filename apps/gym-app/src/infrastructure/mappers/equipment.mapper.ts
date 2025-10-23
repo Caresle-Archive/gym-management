@@ -7,6 +7,7 @@ import {
 	EquipmentHistoryQuickLog,
 	EquipmentHistoryReportIssue,
 	EquipmentHistorySchedule,
+	EquipmentStatus,
 } from "@/domain/entities/equipment"
 
 export class EquipmentMapper {
@@ -44,6 +45,15 @@ export class EquipmentMapper {
 			lastMaintenance: record.last_maintenance,
 			nextMaintenance: record.next_maintenance,
 			warrantyActive: record.warranty_active,
+		}
+	}
+}
+
+export class EquipmentStatusMapper {
+	static fromRecord(record: Record<string, any>): EquipmentStatus {
+		return {
+			status: record.status,
+			total: Number(record.total),
 		}
 	}
 }

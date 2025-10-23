@@ -50,3 +50,8 @@ export interface EquipmentHistory {
 	changeAt: Date | null
 	meta: EquipmentHistoryMeta | null
 }
+
+export interface EquipmentStatus {
+	status: string
+	total: number
+}
