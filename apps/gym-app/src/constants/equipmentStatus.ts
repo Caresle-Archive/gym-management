@@ -1,6 +1,6 @@
 export const equipmentStatus = {
 	operational: "operational",
-	underMaintenance: "underMaintenance",
+	underMaintenance: "under_maintenance",
 	outOfService: "out_of_service",
 } as const
 
