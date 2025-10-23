@@ -34,12 +34,21 @@ export const EquipmentProvider = ({
 		queryFn: () => equipmentConsumer.getAll(),
 	})
 
+	const QEquipmentStatus = useQuery({
+		queryKey: [queryKeys.equipmentStatus],
+		queryFn: () => equipmentConsumer.getStatusCounts(),
+	})
+
 	const equipment = useMemo(() => QEquipment.data ?? [], [QEquipment.data])
+	const equipmentStatusCounts = useMemo(
+		() => QEquipmentStatus.data ?? [],
+		[QEquipmentStatus.data],
+	)
 
 	const value: EquipmentContextProps = {
-		operational: 0,
-		underMaintenance: 0,
-		outOfService: 0,
+		operational: equipmentStatusCounts[0]?.total ?? 0,
+		outOfService: equipmentStatusCounts[1]?.total ?? 0,
+		underMaintenance: equipmentStatusCounts[2]?.total ?? 0,
 		QEquipment,
 		equipment,
 	}
