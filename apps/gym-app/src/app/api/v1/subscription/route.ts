@@ -1,12 +1,14 @@
 import { subscriptionService } from "@/application/serve/subscription.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { Subscription } from "@/domain/entities/subscription"
 import { subscriptionValidator } from "@/domain/validators/subscription.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 import z from "zod"
 
-export async function GET(req: NextRequest) {
+const getSubscriptions = async (req: NextRequest) => {
 	try {
 		const { clientId } = Object.fromEntries(req.nextUrl.searchParams)
 
@@ -31,7 +33,7 @@ export async function GET(req: NextRequest) {
 	}
 }
 
-export async function POST(req: NextRequest) {
+const createSubscription = async (req: NextRequest) => {
 	try {
 		const json = await req.json()
 
@@ -61,4 +63,22 @@ export async function POST(req: NextRequest) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest) {
+	return hasAccess(
+		PERMISSIONS.READ_SUBSCRIPTIONS.name,
+		req,
+		null,
+		getSubscriptions,
+	)
+}
+
+export async function POST(req: NextRequest) {
+	return hasAccess(
+		PERMISSIONS.CREATE_SUBSCRIPTIONS.name,
+		req,
+		null,
+		createSubscription,
+	)
 }
