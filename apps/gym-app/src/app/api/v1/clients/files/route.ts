@@ -1,9 +1,11 @@
 import { fileService } from "@/application/serve/file.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 
-export async function POST(req: NextRequest) {
+const createFileForClient = async (req: NextRequest) => {
 	try {
 		const formData = await req.formData()
 		const file = formData.get("file") as File
@@ -28,4 +30,13 @@ export async function POST(req: NextRequest) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function POST(req: NextRequest) {
+	return hasAccess(
+		PERMISSIONS.UPDATE_CLIENT.name,
+		req,
+		null,
+		createFileForClient,
+	)
 }

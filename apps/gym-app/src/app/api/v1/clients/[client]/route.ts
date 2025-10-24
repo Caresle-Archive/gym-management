@@ -1,7 +1,9 @@
 import { clientService } from "@/application/serve/client.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { clientUpdateValidator } from "@/domain/validators/client.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { ClientMapper } from "@/infrastructure/mappers/client.mapper"
 import { NextRequest } from "next/server"
 import z from "zod"
@@ -10,7 +12,7 @@ interface ClientParams {
 	params: Promise<{ client: string }>
 }
 
-export async function GET(_: NextRequest, { params }: ClientParams) {
+const getClientByid = async (_: NextRequest, { params }: ClientParams) => {
 	try {
 		const id = (await params).client
 		const client = await clientService.getById(id)
@@ -26,7 +28,7 @@ export async function GET(_: NextRequest, { params }: ClientParams) {
 	}
 }
 
-export async function PUT(req: NextRequest, { params }: ClientParams) {
+const updateClient = async (req: NextRequest, { params }: ClientParams) => {
 	try {
 		const id = (await params).client
 		const json = await req.json()
@@ -64,7 +66,7 @@ export async function PUT(req: NextRequest, { params }: ClientParams) {
 	}
 }
 
-export async function DELETE(_: NextRequest, { params }: ClientParams) {
+const deleteClient = async (_: NextRequest, { params }: ClientParams) => {
 	try {
 		const id = (await params).client
 		await clientService.delete(id)
@@ -78,4 +80,16 @@ export async function DELETE(_: NextRequest, { params }: ClientParams) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(_: NextRequest, { params }: ClientParams) {
+	return hasAccess(PERMISSIONS.READ_CLIENT.name, _, params, getClientByid)
+}
+
+export async function PUT(req: NextRequest, { params }: ClientParams) {
+	return hasAccess(PERMISSIONS.UPDATE_CLIENT.name, req, params, updateClient)
+}
+
+export async function DELETE(_: NextRequest, { params }: ClientParams) {
+	return hasAccess(PERMISSIONS.DELETE_CLIENT.name, _, params, deleteClient)
 }
