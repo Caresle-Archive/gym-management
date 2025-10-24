@@ -1,4 +1,5 @@
 import { authService } from "@/application/serve/auth.server"
+import { COOKIES_KEYS } from "@/constants/cookiesKeys"
 import { ResponseStatus } from "@/constants/response-status"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
@@ -28,7 +29,7 @@ export async function POST(req: NextRequest) {
 			},
 			{
 				headers: {
-					"Set-Cookie": `auth_token=${token}; HttpOnly; Path=/; Max-Age=3600`,
+					"Set-Cookie": `${COOKIES_KEYS.AUTH_TOKEN}=${token}; HttpOnly; Path=/; Max-Age=3600`,
 				},
 			},
 		)

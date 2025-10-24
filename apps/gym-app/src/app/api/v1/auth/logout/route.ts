@@ -1,3 +1,4 @@
+import { COOKIES_KEYS } from "@/constants/cookiesKeys"
 import { ResponseStatus } from "@/constants/response-status"
 import { generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
 			},
 			{
 				headers: {
-					"Set-Cookie": `auth_token=; HttpOnly; Path=/; Max-Age=0`,
+					"Set-Cookie": `${COOKIES_KEYS.AUTH_TOKEN}=; HttpOnly; Path=/; Max-Age=0`,
 				},
 			},
 		)

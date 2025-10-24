@@ -14,4 +14,15 @@ export const queriesAuth = {
 		WHERE user_id = $4
 		returning *
 	`,
+	permissionList: `
+		select
+			json_agg(
+				p.*
+			) permissions
+		from tbl_gm_users u
+		left join tbl_gm_roles r on r.name = u.role
+		left join tbl_gm_roles_permission rp using(role_id)
+		left join tbl_gm_permissions p using(permission_id)
+		where u.user_id = $1
+	`,
 }

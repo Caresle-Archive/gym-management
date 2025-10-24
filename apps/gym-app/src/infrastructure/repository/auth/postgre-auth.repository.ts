@@ -34,10 +34,19 @@ export class PostgreAuthRepository implements AuthRepository {
 
 			if (!compare(credentials.password, rows?.[0]?.password ?? "")) return ""
 
+			const rowPermissions =
+				(await pgQuery(queriesAuth.permissionList, [user.id]))?.[0]
+					?.permissions ?? []
+
+			const permissions = rowPermissions?.map(
+				(p: Record<string, string>) => p.name,
+			)
+
 			const token = await signToken({
 				id: user.id,
 				username: user.username,
 				role: user.role,
+				permissions,
 			})
 
 			return token
