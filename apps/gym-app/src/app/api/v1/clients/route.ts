@@ -1,11 +1,13 @@
 import { clientService } from "@/application/serve/client.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { clientValidator } from "@/domain/validators/client.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 import { z } from "zod"
 
-export async function GET() {
+const getAllClients = async () => {
 	try {
 		const clients = await clientService.getAll()
 
@@ -20,7 +22,7 @@ export async function GET() {
 	}
 }
 
-export async function POST(req: NextRequest) {
+const createClient = async (req: NextRequest) => {
 	try {
 		const json = await req.json()
 
@@ -50,4 +52,12 @@ export async function POST(req: NextRequest) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest, params: any) {
+	return hasAccess(PERMISSIONS.READ_CLIENT.name, req, params, getAllClients)
+}
+
+export async function POST(req: NextRequest, params: any) {
+	return hasAccess(PERMISSIONS.CREATE_CLIENT.name, req, params, createClient)
 }
