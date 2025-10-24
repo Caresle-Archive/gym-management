@@ -1,8 +1,11 @@
 import { equipmentService } from "@/application/serve/equipment.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
+import { NextRequest } from "next/server"
 
-export async function GET() {
+const getEquipmentStatusCounts = async () => {
 	try {
 		const data = await equipmentService.getStatusCounts()
 
@@ -15,4 +18,13 @@ export async function GET() {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest, params: any) {
+	return hasAccess(
+		PERMISSIONS.READ_EQUIPMENT.name,
+		req,
+		params,
+		getEquipmentStatusCounts,
+	)
 }

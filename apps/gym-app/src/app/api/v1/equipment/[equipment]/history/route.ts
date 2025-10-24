@@ -1,8 +1,10 @@
 import { equipmentHistoryService } from "@/application/serve/equipment-history.server"
 import { equipmentService } from "@/application/serve/equipment.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { equipmentHistoryValidator } from "@/domain/validators/equipment.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 import z from "zod"
 
@@ -10,7 +12,10 @@ interface EquipmentParams {
 	params: Promise<{ equipment: string }>
 }
 
-export async function GET(_: NextRequest, { params }: EquipmentParams) {
+const getEquipmentHistory = async (
+	_: NextRequest,
+	{ params }: EquipmentParams,
+) => {
 	try {
 		const id = (await params).equipment
 		const equipment = await equipmentService.getById(id)
@@ -38,7 +43,10 @@ export async function GET(_: NextRequest, { params }: EquipmentParams) {
 	}
 }
 
-export async function POST(req: NextRequest, { params }: EquipmentParams) {
+const createEquipmentHistory = async (
+	req: NextRequest,
+	{ params }: EquipmentParams,
+) => {
 	try {
 		const { equipment: equipmentId } = await params
 		const json = await req.json()
@@ -69,4 +77,22 @@ export async function POST(req: NextRequest, { params }: EquipmentParams) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest, params: EquipmentParams) {
+	return hasAccess(
+		PERMISSIONS.READ_EQUIPMENT_MAINTENANCE.name,
+		req,
+		params,
+		getEquipmentHistory,
+	)
+}
+
+export async function POST(req: NextRequest, params: EquipmentParams) {
+	return hasAccess(
+		PERMISSIONS.CREATE_EQUIPMENT_MAINTENANCE.name,
+		req,
+		params,
+		createEquipmentHistory,
+	)
 }

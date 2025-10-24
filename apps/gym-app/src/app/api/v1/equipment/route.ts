@@ -1,12 +1,14 @@
 import { equipmentService } from "@/application/serve/equipment.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { Equipment } from "@/domain/entities/equipment"
 import { equipmentValidator } from "@/domain/validators/equipment.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 import z from "zod"
 
-export async function GET() {
+const getAllEquipment = async () => {
 	try {
 		const equipment = await equipmentService.getAll()
 
@@ -21,7 +23,7 @@ export async function GET() {
 	}
 }
 
-export async function POST(req: NextRequest) {
+const createEquipment = async (req: NextRequest) => {
 	try {
 		const json = await req.json()
 
@@ -48,4 +50,22 @@ export async function POST(req: NextRequest) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest, params: any) {
+	return hasAccess(
+		PERMISSIONS.READ_EQUIPMENT.name,
+		req,
+		params,
+		getAllEquipment,
+	)
+}
+
+export async function POST(req: NextRequest, params: any) {
+	return hasAccess(
+		PERMISSIONS.CREATE_EQUIPMENT.name,
+		req,
+		params,
+		createEquipment,
+	)
 }
