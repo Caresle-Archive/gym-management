@@ -1,3 +1,4 @@
+import { COOKIES_KEYS } from "@/constants/cookiesKeys"
 import { TokenPayload } from "@/domain/entities/auth"
 import { verifyToken } from "@/lib/jwt"
 import { cookies } from "next/headers"
@@ -12,7 +13,7 @@ export const getToken = async (
 ): Promise<TokenPayload | null> => {
 	try {
 		const cookieStore = await cookies()
-		const token = cookieStore.get("auth-token")?.value
+		const token = cookieStore.get(COOKIES_KEYS.AUTH_TOKEN)?.value
 
 		if (!token) return null
 		const tokenPayload = await verifyToken(token)
