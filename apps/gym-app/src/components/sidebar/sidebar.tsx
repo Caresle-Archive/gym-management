@@ -7,12 +7,20 @@ import SidebarItem from "./sidebar-item"
 import Icons from "../icons"
 import { Button } from "@heroui/react"
 import { twMerge } from "tailwind-merge"
+import { useAuth } from "@/providers/auth-provider"
 
 export default function Sidebar() {
 	const t = useTranslations()
 	const [isCollapsed, setIsCollapsed] = useState(false)
+	const { userdata } = useAuth()
 
-	const filteredRoutes = routes.filter(route => route.show)
+	const filteredRoutes = routes.filter(
+		route =>
+			route.show &&
+			(!route.readPermission ||
+				(userdata.permissions &&
+					userdata.permissions.includes(route.readPermission))),
+	)
 
 	return (
 		<motion.div
