@@ -39,9 +39,13 @@ export class PostgreAuthRepository implements AuthRepository {
 				(await pgQuery(queriesAuth.permissionList, [user.id]))?.[0]
 					?.permissions ?? []
 
-			const permissions = rowPermissions?.map(
-				(p: Record<string, string>) => p.name,
-			)
+			let permissions: string[] = []
+
+			if (rowPermissions?.length > 0) {
+				permissions = rowPermissions?.map(
+					(p: Record<string, string>) => p && p.name,
+				)
+			}
 
 			const token = await signToken({
 				id: user.id,
