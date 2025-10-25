@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { useMutation } from "@tanstack/react-query"
 import { authConsumer } from "@/application/client/auth.client"
+import { useAuth } from "@/providers/auth-provider"
 
 const NotificationButton = () => {
 	return (
@@ -42,6 +43,7 @@ const NotificationButton = () => {
 export default function TopBar() {
 	const t = useTranslations()
 	const router = useRouter()
+	const { userdata } = useAuth()
 
 	const onProfile = () => {
 		router.push("/settings")
@@ -61,8 +63,12 @@ export default function TopBar() {
 				{/* <NotificationButton /> */}
 				<Dropdown>
 					<DropdownTrigger>
-						<Button variant="light" startContent={<Icons.Misc.User />}>
-							Username
+						<Button
+							variant="light"
+							startContent={<Icons.Misc.User />}
+							className="capitalize"
+						>
+							{userdata.username}
 						</Button>
 					</DropdownTrigger>
 					<DropdownMenu aria-label="user menu">
