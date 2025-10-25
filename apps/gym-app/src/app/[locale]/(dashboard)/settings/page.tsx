@@ -1,27 +1,11 @@
-"use client"
-import GeneralDashboardLayout from "@/components/layout/general-dashboard-layout"
-import GeneralHeaderSection from "@/components/shared/general-header-section"
-import { langNamespace } from "@/constants/langNamespace"
-import { useTranslations } from "next-intl"
-import React from "react"
-import SettingsContent from "./_components/settings-content"
-import { SettingsProvider } from "./_hooks/use-settings"
+import { authService } from "@/application/serve/auth.server"
+import { PERMISSIONS } from "@/constants/permissions"
+import { generalUiValidation } from "@/helpers/general-ui-validation"
 
-export default function SettingsPage() {
-	const t = useTranslations(langNamespace.settings)
+export default async function SettingsPage() {
+	const token = await authService.getTokenData()
 
-	return (
-		<SettingsProvider>
-			<div className="flex h-full overflow-y-auto">
-				<GeneralDashboardLayout>
-					<GeneralHeaderSection
-						title={t("title")}
-						description={t("description")}
-						actions={<></>}
-					/>
-					<SettingsContent />
-				</GeneralDashboardLayout>
-			</div>
-		</SettingsProvider>
-	)
+	generalUiValidation(token, PERMISSIONS.READ_SETTINGS.name)
+
+	return <SettingsPage />
 }
