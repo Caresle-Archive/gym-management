@@ -1,8 +1,11 @@
 import { settingsService } from "@/application/serve/settings.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { apiResponse } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
+import { NextRequest } from "next/server"
 
-export async function GET() {
+const getAllSettings = async () => {
 	try {
 		const settings = await settingsService.getAll()
 		return apiResponse({
@@ -20,7 +23,7 @@ export async function GET() {
 	}
 }
 
-export async function DELETE() {
+const deleteAccount = async () => {
 	try {
 		await settingsService.deleteAccount()
 		return apiResponse({
@@ -36,4 +39,12 @@ export async function DELETE() {
 			status: ResponseStatus.INTERNAL_SERVER_ERROR,
 		})
 	}
+}
+
+export async function GET(req: NextRequest, params: any) {
+	return hasAccess(PERMISSIONS.READ_SETTINGS.name, req, params, getAllSettings)
+}
+
+export async function DELETE(req: NextRequest, params: any) {
+	return hasAccess(PERMISSIONS.DELETE_SETTINGS.name, req, params, deleteAccount)
 }
