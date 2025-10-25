@@ -11,7 +11,7 @@ export const hasAccess = async (
 	params: any,
 	method: Function,
 ) => {
-	const token = await getToken(req)
+	const token = await getToken()
 
 	if (!token) return Response.json({ message: "Unauthorized" }, { status: 401 })
 

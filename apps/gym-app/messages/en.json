@@ -12,6 +12,7 @@
 	"download": "Download",
 	"seeDetails": "See Details",
 	"Login": {
+		"loginErrorTitle": "Error Logging In",
 		"title": "Login",
 		"description": "Login to your account",
 		"username": "Username",
