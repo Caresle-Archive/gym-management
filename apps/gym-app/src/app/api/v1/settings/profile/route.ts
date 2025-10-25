@@ -1,11 +1,13 @@
 import { settingsService } from "@/application/serve/settings.server"
 import { ResponseStatus } from "@/constants/response-status"
+import { PERMISSIONS } from "@/constants/permissions"
 import { settingsProfileSchema } from "@/domain/validators/settings.validator"
 import { apiResponse } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 import z from "zod"
 
-export async function PUT(req: NextRequest) {
+const updateProfile = async (req: NextRequest, params: any) => {
 	try {
 		const json = await req.json()
 		const validated = settingsProfileSchema.safeParse(json)
@@ -24,15 +26,19 @@ export async function PUT(req: NextRequest) {
 
 		return apiResponse({
 			data: null,
-			message: "Account deleted successfully",
+			message: "Profile updated successfully",
 			status: ResponseStatus.OK,
 		})
 	} catch (error) {
 		console.error(error)
 		return apiResponse({
 			data: null,
-			message: "Error deleting account",
+			message: "Error updating profile",
 			status: ResponseStatus.INTERNAL_SERVER_ERROR,
 		})
 	}
+}
+
+export async function PUT(req: NextRequest, params: any) {
+	return hasAccess(PERMISSIONS.UPDATE_SETTINGS.name, req, params, updateProfile)
 }
