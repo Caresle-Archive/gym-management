@@ -8,9 +8,7 @@ import { NextRequest } from "next/server"
  * Helper function to get the token in the `hasAccess` function and every other api
  * endpoint that needs to get the `TokenPayload` of the user.
  */
-export const getToken = async (
-	req: NextRequest,
-): Promise<TokenPayload | null> => {
+export const getToken = async (): Promise<TokenPayload | null> => {
 	try {
 		const cookieStore = await cookies()
 		const token = cookieStore.get(COOKIES_KEYS.AUTH_TOKEN)?.value

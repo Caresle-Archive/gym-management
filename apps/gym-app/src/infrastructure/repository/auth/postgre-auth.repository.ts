@@ -1,5 +1,6 @@
 import { LoginCredentials, TokenPayload, User } from "@/domain/entities/auth"
 import { AuthRepository } from "@/domain/repositories/auth.repository"
+import { getToken } from "@/helpers/get-token"
 import { AuthMapper } from "@/infrastructure/mappers/auth.mapper"
 import { queriesAuth } from "@/infrastructure/queries/auth.queries"
 import { compare, encrypt } from "@/lib/encrypt"
@@ -63,7 +64,15 @@ export class PostgreAuthRepository implements AuthRepository {
 		}
 	}
 
-	validateToken(token: string): Promise<TokenPayload> {
-		throw new Error("Method not implemented.")
+	async getTokenData(): Promise<TokenPayload | null> {
+		try {
+			const token = await getToken()
+			if (!token) throw new Error("Invalid token")
+
+			return token
+		} catch (error) {
+			console.error(error)
+			return null
+		}
 	}
 }

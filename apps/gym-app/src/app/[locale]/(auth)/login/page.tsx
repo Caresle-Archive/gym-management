@@ -1,8 +1,10 @@
 "use client"
+import { authConsumer } from "@/application/client/auth.client"
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import { useRouter } from "@/i18n/navigation"
 import {
+	addToast,
 	Button,
 	Card,
 	CardBody,
@@ -10,14 +12,41 @@ import {
 	CardHeader,
 	Input,
 } from "@heroui/react"
+import { useMutation } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
+import { useState } from "react"
 
 export default function LoginPage() {
 	const t = useTranslations(langNamespace.login)
 	const router = useRouter()
+	const [username, setUsername] = useState("")
+	const [password, setPassword] = useState("")
+
+	const mut = useMutation({
+		mutationFn: () => authConsumer.login({ username, password }),
+		onSuccess: (value: string) => {
+			if (!value) {
+				generalError()
+				return
+			}
+			router.push("/dashboard")
+		},
+	})
+
+	const generalError = () => {
+		addToast({
+			color: "danger",
+			title: t("loginErrorTitle"),
+		})
+	}
 
 	const onLogin = () => {
-		router.push("/dashboard")
+		if (!username || !password) {
+			generalError()
+			return
+		}
+
+		mut.mutate()
 	}
 
 	return (
@@ -33,12 +62,16 @@ export default function LoginPage() {
 							placeholder="John Doe"
 							label={t("username")}
 							startContent={<Icons.Misc.User />}
+							value={username}
+							onChange={e => setUsername(e.target.value)}
 						/>
 						<Input
 							placeholder="...."
 							type="password"
 							label={t("password")}
 							startContent={<Icons.Actions.Show />}
+							value={password}
+							onChange={e => setPassword(e.target.value)}
 						/>
 					</div>
 				</CardBody>
