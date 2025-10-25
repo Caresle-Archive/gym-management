@@ -7,9 +7,11 @@ import {
 	DropdownMenu,
 	DropdownTrigger,
 } from "@heroui/react"
-import React from "react"
 import Icons from "@/components/icons"
 import { useRouter } from "next/navigation"
+import { useTranslations } from "next-intl"
+import { useMutation } from "@tanstack/react-query"
+import { authConsumer } from "@/application/client/auth.client"
 
 const NotificationButton = () => {
 	return (
@@ -38,11 +40,19 @@ const NotificationButton = () => {
 }
 
 export default function TopBar() {
+	const t = useTranslations()
 	const router = useRouter()
 
 	const onProfile = () => {
 		router.push("/settings")
 	}
+
+	const mut = useMutation({
+		mutationFn: () => authConsumer.logout(""),
+		onSuccess: () => {
+			router.push("/login")
+		},
+	})
 
 	return (
 		<div className="p-2 border-b border-b-slate-300 flex items-center justify-between">
@@ -62,16 +72,17 @@ export default function TopBar() {
 							startContent={<Icons.Misc.User />}
 							onPress={onProfile}
 						>
-							Profile
+							{t("profile")}
 						</DropdownItem>
 						<DropdownItem
+							onPress={() => mut.mutate()}
 							key={"logout"}
 							color="danger"
 							variant="flat"
 							className="text-danger"
 							startContent={<Icons.Misc.Logout />}
 						>
-							Logout
+							{t("logout")}
 						</DropdownItem>
 					</DropdownMenu>
 				</Dropdown>

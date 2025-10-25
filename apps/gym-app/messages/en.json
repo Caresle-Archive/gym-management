@@ -11,6 +11,8 @@
 	"showAll": "Show All",
 	"download": "Download",
 	"seeDetails": "See Details",
+	"profile": "Profile",
+	"logout": "Logout",
 	"Login": {
 		"loginErrorTitle": "Error Logging In",
 		"title": "Login",
