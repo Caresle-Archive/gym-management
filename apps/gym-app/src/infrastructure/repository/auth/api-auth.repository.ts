@@ -38,7 +38,7 @@ export class ApiAuthRepository implements AuthRepository {
 				return ""
 			}
 
-			return response.data.token
+			return response.data.data.token
 		} catch (error) {
 			console.error(error)
 			return ""
@@ -59,7 +59,7 @@ export class ApiAuthRepository implements AuthRepository {
 		}
 	}
 
-	validateToken(token: string): Promise<TokenPayload> {
+	getTokenData(): Promise<TokenPayload | null> {
 		throw new Error("Method not implemented.")
 	}
 }

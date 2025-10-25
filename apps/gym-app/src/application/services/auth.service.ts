@@ -18,7 +18,7 @@ export class AuthService {
 		return this.authRepository.logout(token)
 	}
 
-	async validateToken(token: string): Promise<TokenPayload> {
-		return this.authRepository.validateToken(token)
+	async getTokenData(): Promise<TokenPayload | null> {
+		return this.authRepository.getTokenData()
 	}
 }
