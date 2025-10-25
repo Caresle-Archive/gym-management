@@ -1,7 +1,9 @@
 import { invoiceService } from "@/application/serve/invoice.server"
+import { PERMISSIONS } from "@/constants/permissions"
 import { ResponseStatus } from "@/constants/response-status"
 import { invoiceUpdateValidator } from "@/domain/validators/invoice.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 import z from "zod"
 
@@ -9,7 +11,7 @@ interface InvoiceParams {
 	params: Promise<{ invoice: string }>
 }
 
-export async function GET(_: NextRequest, { params }: InvoiceParams) {
+const getInvoiceById = async (_: NextRequest, { params }: InvoiceParams) => {
 	try {
 		const id = (await params).invoice
 		const invoice = await invoiceService.getById(id)
@@ -25,7 +27,7 @@ export async function GET(_: NextRequest, { params }: InvoiceParams) {
 	}
 }
 
-export async function PUT(req: NextRequest, { params }: InvoiceParams) {
+const updateInvoice = async (req: NextRequest, { params }: InvoiceParams) => {
 	try {
 		const id = (await params).invoice
 		const json = await req.json()
@@ -60,7 +62,7 @@ export async function PUT(req: NextRequest, { params }: InvoiceParams) {
 	}
 }
 
-export async function DELETE(_: NextRequest, { params }: InvoiceParams) {
+const deleteInvoice = async (_: NextRequest, { params }: InvoiceParams) => {
 	try {
 		const id = (await params).invoice
 		await invoiceService.delete(id)
@@ -74,4 +76,16 @@ export async function DELETE(_: NextRequest, { params }: InvoiceParams) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest, params: InvoiceParams) {
+	return hasAccess(PERMISSIONS.READ_INVOICE.name, req, params, getInvoiceById)
+}
+
+export async function PUT(req: NextRequest, params: InvoiceParams) {
+	return hasAccess(PERMISSIONS.UPDATE_INVOICE.name, req, params, updateInvoice)
+}
+
+export async function DELETE(req: NextRequest, params: InvoiceParams) {
+	return hasAccess(PERMISSIONS.DELETE_INVOICE.name, req, params, deleteInvoice)
 }

@@ -1,8 +1,10 @@
 import { invoiceFacade } from "@/application/facades/invoice-share.facade"
+import { PERMISSIONS } from "@/constants/permissions"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
+import { hasAccess } from "@/helpers/has-access"
 import { NextRequest } from "next/server"
 
-export async function GET(req: NextRequest) {
+const generateInvoicePDF = async (req: NextRequest) => {
 	try {
 		const pdf = await invoiceFacade.generatePDFByTemplate("template-id-123")
 
@@ -22,4 +24,13 @@ export async function GET(req: NextRequest) {
 		console.error(error)
 		return generalErrorHandler(error)
 	}
+}
+
+export async function GET(req: NextRequest, params: any) {
+	return hasAccess(
+		PERMISSIONS.READ_INVOICE.name,
+		req,
+		params,
+		generateInvoicePDF,
+	)
 }
