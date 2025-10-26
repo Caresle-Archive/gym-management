@@ -5,6 +5,7 @@ import { createServer } from "node:http"
 import { Server } from "socket.io"
 
 import socketClientController from "./controllers/client.controller.js"
+import socketEquipmentController from "./controllers/equipment.controller.js"
 
 const PORT = process.env.WS_PORT || 4000
 
@@ -22,6 +23,7 @@ io.on("connection", socket => {
 	})
 
 	socketClientController(socket)
+	socketEquipmentController(socket)
 })
 
 server.listen(PORT, () => {
