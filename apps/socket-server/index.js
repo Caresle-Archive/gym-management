@@ -15,7 +15,11 @@ const PORT = process.env.WS_PORT || 4000
 
 const app = express()
 const server = createServer(app)
-const io = new Server(server)
+const io = new Server(server, {
+	cors: {
+		origin: "*",
+	},
+})
 
 app.get("/", (_, res) => res.json({ message: "Socket server is running" }))
 
