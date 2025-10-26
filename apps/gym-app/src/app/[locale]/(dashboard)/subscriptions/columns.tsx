@@ -9,13 +9,23 @@ import { useSubscriptionsStore } from "./_states/subscriptions.state"
 import { useSubscriptionsDeleteStore } from "./_states/subscriptions-delete.state"
 import { Subscription } from "@/domain/entities/subscription"
 import moment from "moment"
+import { useAuth } from "@/providers/auth-provider"
+import { PERMISSIONS } from "@/constants/permissions"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsSubscriptions = () => {
 	const t = useTranslations(langNamespace.subscriptions)
+	const { permissions } = useAuth()
 	const { openModal } = useSubscriptionsStore.getState()
 	const { update: updateDelete } = useSubscriptionsDeleteStore.getState()
+
+	const canEditSubscription = permissions.includes(
+		PERMISSIONS.UPDATE_SUBSCRIPTIONS.name,
+	)
+	const canDeleteSubscription = permissions.includes(
+		PERMISSIONS.DELETE_SUBSCRIPTIONS.name,
+	)
 
 	return [
 		columnHelper.accessor("client", {
@@ -80,22 +90,26 @@ export const useColumnsSubscriptions = () => {
 
 				return (
 					<div className="flex items-center gap-2">
-						<Button
-							isIconOnly
-							variant="flat"
-							color="secondary"
-							onPress={() => openModal(original)}
-						>
-							<Icons.Actions.Edit />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="danger"
-							onPress={() => updateDelete({ show: true, item: original })}
-						>
-							<Icons.Actions.Delete />
-						</Button>
+						{canEditSubscription && (
+							<Button
+								isIconOnly
+								variant="flat"
+								color="secondary"
+								onPress={() => openModal(original)}
+							>
+								<Icons.Actions.Edit />
+							</Button>
+						)}
+						{canDeleteSubscription && (
+							<Button
+								isIconOnly
+								variant="flat"
+								color="danger"
+								onPress={() => updateDelete({ show: true, item: original })}
+							>
+								<Icons.Actions.Delete />
+							</Button>
+						)}
 					</div>
 				)
 			},
