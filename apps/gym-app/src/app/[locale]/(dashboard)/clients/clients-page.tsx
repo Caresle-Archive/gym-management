@@ -10,9 +10,28 @@ import ClientFormSection from "./_components/client-form-section"
 import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 import ClientFileUploadModal from "./_components/_modal/client-file-upload-modal"
 import ClientFileDeleteModal from "./_components/_modal/client-file-delete-modal"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS } from "@/constants/socket-events"
+import { Client } from "pg"
+import { queryKeys } from "@/constants/queryKeys"
+import { useQueryClient } from "@tanstack/react-query"
 
 export default function ClientsPage() {
 	const t = useTranslations(langNamespace.clients)
+	const queryClient = useQueryClient()
+
+	useSocket({
+		[SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS]: (data: Client | null) => {
+			if (!data) return
+
+			const previousData = queryClient.getQueryData<Client[]>([
+				queryKeys.clients,
+			])
+			if (!previousData) return
+
+			queryClient.setQueryData([queryKeys.clients], [...previousData, data])
+		},
+	})
 
 	return (
 		<div className="flex h-full overflow-y-auto">
