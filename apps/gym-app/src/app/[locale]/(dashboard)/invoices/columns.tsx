@@ -7,13 +7,18 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 import { useInvoiceStore } from "./_states/invoice.state"
 import { useInvoiceDeleteStore } from "./_states/invoice-delete.state"
+import { useAuth } from "@/providers/auth-provider"
+import { PERMISSIONS } from "@/constants/permissions"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsInvoices = () => {
+	const { permissions } = useAuth()
 	const t = useTranslations(langNamespace.invoices)
 	const { update: udpateEdit } = useInvoiceStore.getState()
 	const { update: udpateDelete } = useInvoiceDeleteStore.getState()
+	const canEditInvoice = permissions.includes(PERMISSIONS.UPDATE_INVOICE.name)
+	const canDeleteInvoice = permissions.includes(PERMISSIONS.DELETE_INVOICE.name)
 
 	return [
 		columnHelper.accessor("id", {
@@ -58,22 +63,26 @@ export const useColumnsInvoices = () => {
 						<Button isIconOnly variant="flat" color="default">
 							<Icons.Actions.Send />
 						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="secondary"
-							onPress={() => udpateEdit({ show: true })}
-						>
-							<Icons.Actions.Edit />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="danger"
-							onPress={() => udpateDelete({ show: true })}
-						>
-							<Icons.Actions.Delete />
-						</Button>
+						{canEditInvoice && (
+							<Button
+								isIconOnly
+								variant="flat"
+								color="secondary"
+								onPress={() => udpateEdit({ show: true })}
+							>
+								<Icons.Actions.Edit />
+							</Button>
+						)}
+						{canDeleteInvoice && (
+							<Button
+								isIconOnly
+								variant="flat"
+								color="danger"
+								onPress={() => udpateDelete({ show: true })}
+							>
+								<Icons.Actions.Delete />
+							</Button>
+						)}
 					</div>
 				)
 			},
