@@ -4,6 +4,7 @@ import { createContext, useContext } from "react"
 
 interface AuthContextProps {
 	userdata: TokenPayload
+	permissions: string[]
 }
 
 export const AuthContext = createContext<AuthContextProps>({
@@ -15,6 +16,7 @@ export const AuthContext = createContext<AuthContextProps>({
 		role: "",
 		permissions: null,
 	},
+	permissions: [],
 })
 
 export const useAuth = () => useContext(AuthContext)
@@ -26,8 +28,11 @@ export const AuthProvider = ({
 	children: React.ReactNode
 	initialUser: TokenPayload
 }) => {
+	const permissions = initialUser.permissions || []
+
 	const value: AuthContextProps = {
 		userdata: initialUser,
+		permissions,
 	}
 
 	return <AuthContext value={value}>{children}</AuthContext>
