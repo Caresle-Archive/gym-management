@@ -4,6 +4,8 @@ import express from "express"
 import { createServer } from "node:http"
 import { Server } from "socket.io"
 
+import socketClientController from "./controllers/client.controller.js"
+
 const PORT = process.env.WS_PORT || 4000
 
 const app = express()
@@ -18,6 +20,8 @@ io.on("connection", socket => {
 	socket.on("disconnect", () => {
 		console.log("client disconnected:", socket.id)
 	})
+
+	socketClientController(socket)
 })
 
 server.listen(PORT, () => {
