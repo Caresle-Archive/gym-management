@@ -1,5 +1,5 @@
 import { authService } from "@/application/serve/auth.server"
-import ClientsPage from "./client"
+import ClientsPage from "./clients-page"
 import { PERMISSIONS } from "@/constants/permissions"
 import { generalUiValidation } from "@/helpers/general-ui-validation"
 

@@ -8,14 +8,20 @@ import { Button, Chip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 import { useClientShowStore } from "./_states/client-show.state"
+import { useAuth } from "@/providers/auth-provider"
+import { PERMISSIONS } from "@/constants/permissions"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsClient = () => {
 	const t = useTranslations(langNamespace.clients)
+	const { permissions } = useAuth()
 	const { openModal: openEdit } = useClientStore.getState()
 	const { update: updateDelete } = useClientDeleteStore.getState()
 	const { openModal: openShow } = useClientShowStore.getState()
+
+	const canEditClient = permissions.includes(PERMISSIONS.UPDATE_CLIENT.name)
+	const canDeleteClient = permissions.includes(PERMISSIONS.DELETE_CLIENT.name)
 
 	return [
 		columnHelper.accessor("name", {
@@ -40,22 +46,26 @@ export const useColumnsClient = () => {
 						<Button isIconOnly variant="flat" onPress={() => openShow(client)}>
 							<Icons.Actions.Show />
 						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="secondary"
-							onPress={() => openEdit(client)}
-						>
-							<Icons.Actions.Edit />
-						</Button>
-						<Button
-							isIconOnly
-							variant="flat"
-							color="danger"
-							onPress={() => updateDelete({ show: true, item: client })}
-						>
-							<Icons.Actions.Delete />
-						</Button>
+						{canEditClient && (
+							<Button
+								isIconOnly
+								variant="flat"
+								color="secondary"
+								onPress={() => openEdit(client)}
+							>
+								<Icons.Actions.Edit />
+							</Button>
+						)}
+						{canDeleteClient && (
+							<Button
+								isIconOnly
+								variant="flat"
+								color="danger"
+								onPress={() => updateDelete({ show: true, item: client })}
+							>
+								<Icons.Actions.Delete />
+							</Button>
+						)}
 					</div>
 				)
 			},
