@@ -10,14 +10,27 @@ import { useEquipmentDeleteStore } from "./_states/equipment-delete.state"
 import { Equipment } from "@/domain/entities/equipment"
 import { useEquipmentMaintenanceStore } from "./_states/equipment-maintenance.state"
 import { equipmentStatusItems } from "@/constants/equipmentStatus"
+import { useAuth } from "@/providers/auth-provider"
+import { PERMISSIONS } from "@/constants/permissions"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsEquipment = () => {
+	const { permissions } = useAuth()
 	const t = useTranslations(langNamespace.equipment)
 	const { openModal: openEdit } = useEquipmentStore.getState()
 	const { update: updateDelete } = useEquipmentDeleteStore.getState()
 	const { update: updateMaintenance } = useEquipmentMaintenanceStore.getState()
+
+	const canEditEquipment = permissions.includes(
+		PERMISSIONS.UPDATE_EQUIPMENT.name,
+	)
+	const canDeleteEquipment = permissions.includes(
+		PERMISSIONS.DELETE_EQUIPMENT.name,
+	)
+	const canEditEquipmentMaintenance = permissions.includes(
+		PERMISSIONS.UPDATE_EQUIPMENT_MAINTENANCE.name,
+	)
 
 	return [
 		columnHelper.accessor("name", {
@@ -73,38 +86,44 @@ export const useColumnsEquipment = () => {
 
 				return (
 					<div className="flex items-center gap-2">
-						<Tooltip content={t("tooltip.maintenance")}>
-							<Button
-								isIconOnly
-								variant="flat"
-								color="default"
-								onPress={() =>
-									updateMaintenance({ show: true, item: equipment })
-								}
-							>
-								<Icons.Navbar.Settings />
-							</Button>
-						</Tooltip>
-						<Tooltip content={t("tooltip.edit")} color="secondary">
-							<Button
-								isIconOnly
-								variant="flat"
-								color="secondary"
-								onPress={() => openEdit(equipment)}
-							>
-								<Icons.Actions.Edit />
-							</Button>
-						</Tooltip>
-						<Tooltip content={t("tooltip.delete")} color="danger">
-							<Button
-								isIconOnly
-								variant="flat"
-								color="danger"
-								onPress={() => updateDelete({ show: true, item: equipment })}
-							>
-								<Icons.Actions.Delete />
-							</Button>
-						</Tooltip>
+						{canEditEquipmentMaintenance && (
+							<Tooltip content={t("tooltip.maintenance")}>
+								<Button
+									isIconOnly
+									variant="flat"
+									color="default"
+									onPress={() =>
+										updateMaintenance({ show: true, item: equipment })
+									}
+								>
+									<Icons.Navbar.Settings />
+								</Button>
+							</Tooltip>
+						)}
+						{canEditEquipment && (
+							<Tooltip content={t("tooltip.edit")} color="secondary">
+								<Button
+									isIconOnly
+									variant="flat"
+									color="secondary"
+									onPress={() => openEdit(equipment)}
+								>
+									<Icons.Actions.Edit />
+								</Button>
+							</Tooltip>
+						)}
+						{canDeleteEquipment && (
+							<Tooltip content={t("tooltip.delete")} color="danger">
+								<Button
+									isIconOnly
+									variant="flat"
+									color="danger"
+									onPress={() => updateDelete({ show: true, item: equipment })}
+								>
+									<Icons.Actions.Delete />
+								</Button>
+							</Tooltip>
+						)}
 					</div>
 				)
 			},
