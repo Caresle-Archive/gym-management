@@ -9,6 +9,7 @@ import socketEquipmentController from "./controllers/equipment.controller.js"
 import socketInvoicesController from "./controllers/invoices.controller.js"
 import socketPlansController from "./controllers/plans.controller.js"
 import socketSubscriptionsController from "./controllers/subscriptions.controller.js"
+import socketDashboardController from "./controllers/dashboard.controller.js"
 
 const PORT = process.env.WS_PORT || 4000
 
@@ -30,6 +31,7 @@ io.on("connection", socket => {
 	socketInvoicesController(socket)
 	socketPlansController(socket)
 	socketSubscriptionsController(socket)
+	socketDashboardController(socket)
 })
 
 server.listen(PORT, () => {
