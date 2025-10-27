@@ -24,6 +24,6 @@ const deleteFileById = async (_: NextRequest, { params }: FileParams) => {
 	}
 }
 
-export async function DELETE(_: NextRequest, { params }: FileParams) {
+export async function DELETE(_: NextRequest, params: FileParams) {
 	return hasAccess(PERMISSIONS.DELETE_CLIENT.name, _, params, deleteFileById)
 }

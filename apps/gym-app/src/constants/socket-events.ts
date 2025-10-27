@@ -1,3 +1,17 @@
+export interface SocketEventData<T> {
+	data: T
+	eventName: string
+	dispatcherId?: string
+	type: SocketEventType
+}
+
+export const enum SocketEventType {
+	NONE,
+	ADD_OR_UPDATE,
+	DELETE,
+	OTHER,
+}
+
 export const SOCKET_EVENTS = {
 	CLIENTS: {
 		REFRESH_CLIENTS: "REFRESH_CLIENTS",

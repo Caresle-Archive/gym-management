@@ -1,5 +1,6 @@
 "use client"
 
+import { SocketEventData } from "@/constants/socket-events"
 import { getSocket } from "@/lib/socket"
 import { useEffect, useRef } from "react"
 import { Socket } from "socket.io-client"
@@ -32,7 +33,7 @@ export const useSocket = (handler: Handlers) => {
 
 	return {
 		socket: socketRef.current,
-		emit: (event: string, payload: any) => {
+		emit: (event: string, payload: SocketEventData<any>) => {
 			socketRef.current?.emit(event, payload)
 		},
 	}

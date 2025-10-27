@@ -9,8 +9,9 @@ import { useClientStore } from "@/app/[locale]/(dashboard)/clients/_states/clien
 import { addToast, Button } from "@heroui/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
-import React from "react"
 import z from "zod"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const Title = () => {
 	const tClients = useTranslations(langNamespace.clients)
@@ -26,6 +27,8 @@ export default function ClientFormHeader() {
 	const { closeModal, update } = useClientStore.getState()
 	const queryClient = useQueryClient()
 
+	const { emit: emitRefreshClients, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: async (item: Client) => {
 			if (item.id?.includes("temp")) {
@@ -33,9 +36,15 @@ export default function ClientFormHeader() {
 			}
 			return clientConsumer.update(item)
 		},
-		onSuccess: () => {
+		onSuccess: (clientCreated: Client | null) => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.clients],
+			})
+			emitRefreshClients(SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS, {
+				data: clientCreated,
+				eventName: SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS,
+				dispatcherId: socket?.id,
+				type: SocketEventType.ADD_OR_UPDATE,
 			})
 			closeModal()
 		},
