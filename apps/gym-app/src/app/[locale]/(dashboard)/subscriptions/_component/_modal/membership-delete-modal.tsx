@@ -15,6 +15,8 @@ import { useMembershipDeleteStore } from "../../_states/membership-delete.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
 import { membershipConsumer } from "@/application/client/membership.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 export default function MembershipDeleteModal() {
 	const { update, show, item } = useMembershipDeleteStore(state => state)
@@ -22,9 +24,17 @@ export default function MembershipDeleteModal() {
 	const t = useTranslations()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventMembership, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: async () => item?.id && membershipConsumer.delete(item.id),
 		onSuccess: () => {
+			emitEventMembership(SOCKET_EVENTS.PLANS.REFRESH_PLANS, {
+				type: SocketEventType.DELETE,
+				data: item,
+				eventName: SOCKET_EVENTS.PLANS.REFRESH_PLANS,
+				dispatcherId: socket?.id,
+			})
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.memberships],
 			})

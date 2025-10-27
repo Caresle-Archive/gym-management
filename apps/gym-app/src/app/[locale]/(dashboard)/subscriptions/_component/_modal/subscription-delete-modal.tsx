@@ -15,6 +15,8 @@ import { useSubscriptionsDeleteStore } from "../../_states/subscriptions-delete.
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
 import { subscriptionConsumer } from "@/application/client/subscription.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 export default function SubscriptionDeleteModal() {
 	const { update, show, item } = useSubscriptionsDeleteStore(state => state)
@@ -22,9 +24,17 @@ export default function SubscriptionDeleteModal() {
 	const t = useTranslations()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventSubscription, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: async () => item?.id && subscriptionConsumer.delete(item.id),
 		onSuccess: () => {
+			emitEventSubscription(SOCKET_EVENTS.SUBSCRIPTIONS.REFRESH_SUBSCRIPTIONS, {
+				type: SocketEventType.DELETE,
+				data: item,
+				eventName: SOCKET_EVENTS.SUBSCRIPTIONS.REFRESH_SUBSCRIPTIONS,
+				dispatcherId: socket?.id,
+			})
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.subscriptions],
 			})

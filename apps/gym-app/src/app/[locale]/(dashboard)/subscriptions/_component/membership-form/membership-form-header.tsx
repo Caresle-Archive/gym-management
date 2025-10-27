@@ -12,6 +12,8 @@ import { Membership } from "@/domain/entities/membership"
 import { queryKeys } from "@/constants/queryKeys"
 import { membershipConsumer } from "@/application/client/membership.client"
 import { usePlanForm } from "../../_hooks/use-plan-form"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const Title = () => {
 	const tSubscription = useTranslations(langNamespace.subscriptions)
@@ -31,6 +33,8 @@ export default function MembershipFormHeader() {
 	const { currencyHandler } = usePlanForm()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventPlan, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: async (item: Membership) => {
 			if (item.id?.includes("temp")) {
@@ -38,7 +42,13 @@ export default function MembershipFormHeader() {
 			}
 			return membershipConsumer.update(item)
 		},
-		onSuccess: () => {
+		onSuccess: (plan: Membership | null) => {
+			emitEventPlan(SOCKET_EVENTS.PLANS.REFRESH_PLANS, {
+				type: SocketEventType.ADD_OR_UPDATE,
+				data: plan,
+				eventName: SOCKET_EVENTS.PLANS.REFRESH_PLANS,
+				dispatcherId: socket?.id,
+			})
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.memberships],
 			})
