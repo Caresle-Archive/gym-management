@@ -11,6 +11,8 @@ import { queryKeys } from "@/constants/queryKeys"
 import { subscriptionValidator } from "@/domain/validators/subscription.validator"
 import z from "zod"
 import { subscriptionConsumer } from "@/application/client/subscription.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const Title = () => {
 	const tSubscription = useTranslations(langNamespace.subscriptions)
@@ -29,6 +31,8 @@ export default function SubscriptionFormHeader() {
 	const { update, closeModal } = useSubscriptionsStore.getState()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventSubscription, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: async (item: Subscription) => {
 			if (item.id.includes("temp")) {
@@ -37,7 +41,13 @@ export default function SubscriptionFormHeader() {
 
 			return subscriptionConsumer.update(item)
 		},
-		onSuccess: () => {
+		onSuccess: (subscription: Subscription | null) => {
+			emitEventSubscription(SOCKET_EVENTS.SUBSCRIPTIONS.REFRESH_SUBSCRIPTIONS, {
+				type: SocketEventType.ADD_OR_UPDATE,
+				data: subscription,
+				eventName: SOCKET_EVENTS.SUBSCRIPTIONS.REFRESH_SUBSCRIPTIONS,
+				dispatcherId: socket?.id,
+			})
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.subscriptions],
 			})
