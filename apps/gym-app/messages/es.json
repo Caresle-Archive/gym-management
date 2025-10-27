@@ -1,3 +1,295 @@
 {
-	"hello": "Hola"
+	"hello": "Hola",
+	"appName": "Gestión de Gimnasios",
+	"appDescription": "Aplicación simple de gestión de gimnasios para propietarios.",
+	"save": "Guardar",
+	"getStarted": "Empezar",
+	"cancel": "Cancelar",
+	"upload": "Subir",
+	"delete": "Eliminar",
+	"validationError": "Error de Validación",
+	"showAll": "Mostrar Todos",
+	"download": "Descargar",
+	"seeDetails": "Ver Detalles",
+	"profile": "Perfil",
+	"logout": "Cerrar Sesión",
+	"Login": {
+		"loginErrorTitle": "Error al Iniciar Sesión",
+		"title": "Iniciar Sesión",
+		"description": "Inicia sesión en tu cuenta",
+		"username": "Usuario",
+		"password": "Contraseña",
+		"login": "Iniciar Sesión"
+	},
+	"Navigation": {
+		"dashboard": "Panel De Control",
+		"clients": "Clientes",
+		"subscriptions": "Suscripciones",
+		"invoices": "Facturas",
+		"equipment": "Equipo",
+		"settings": "Ajustes"
+	},
+	"Clients": {
+		"title": "Clientes",
+		"description": "Gestiona los miembros de tu gimnasio y su información.",
+		"add": "Agregar Cliente",
+		"noData": "No se encontraron Clientes",
+		"formTitle": "Agregar a un nuevo cliente",
+		"formTitleEdit": "Editar Cliente",
+		"contactInformation": "Información de Contacto",
+		"membershipInformation": "Información del Plan",
+		"formDelete": "Eliminar Cliente",
+		"formDeleteMsg": "¿Estás seguro de que deseas eliminar a este cliente?",
+		"form": {
+			"name": "Nombre",
+			"email": "Correo Electrónico",
+			"phone": "Teléfono",
+			"membership": "Plan",
+			"status": "Estado",
+			"joinDate": "Fecha de Ingreso",
+			"addFile": "Agregar archivo"
+		},
+		"table": {
+			"active": "Activo",
+			"expired": "Expirado"
+		},
+		"files": {
+			"title": "Archivos",
+			"uplaod": "Subir documento",
+			"deleteFile": "Eliminar documento",
+			"deleteFileMsg": "¿Estás seguro de que deseas eliminar este documento?"
+		},
+		"subscriptions": {
+			"autoRenew": "Auto Renovación",
+			"paymentStatus": "Estado de Pago"
+		}
+	},
+	"Subscriptions": {
+		"title": "Suscripciones",
+		"description": "Gestiona las suscripciones de los clientes y sus planes.",
+		"add": "Agregar Suscripción",
+		"addMembership": "Agregar Plan",
+		"planDescription": "Descripción del Plan",
+		"noData": "No se encontraron Suscripciones",
+		"noDescriptionAdded": "No se agregó descripción",
+		"formTitle": "Agregar a una nueva suscripción",
+		"formTitleEdit": "Editar Suscripción",
+		"formTitleMembership": "Agregar un nuevo plan",
+		"formTitleMembershipEdit": "Editar plan",
+		"formDelete": "Eliminar Suscripción",
+		"formDeleteMsg": "¿Estás seguro de que deseas eliminar esta suscripción?",
+		"formMembershipDelete": "Eliminar plan",
+		"formMembershipDeleteMsg": "¿Estás seguro de que deseas eliminar este plan?",
+		"table": {
+			"client": "Cliente",
+			"plan": "Plan",
+			"price": "Precio",
+			"status": "Estado",
+			"startDate": "Fecha de Inicio",
+			"endDate": "Fecha de Termino",
+			"autoRenew": "Auto Renovación",
+			"yes": "Sí",
+			"no": "No"
+		},
+		"form": {
+			"client": "Cliente",
+			"plan": "Plan",
+			"autoRenew": "Auto Renovación",
+			"status": "Estado",
+			"startDate": "Fecha de Inicio",
+			"endDate": "Fecha de Termino",
+			"price": "Precio",
+			"editEndDate": "Editar Fecha de Termino"
+		},
+		"formMembership": {
+			"name": "Nombre",
+			"price": "Precio",
+			"currency": "Moneda"
+		}
+	},
+	"Invoices": {
+		"title": "Facturas",
+		"description": "Gestiona las facturas y los pagos de los clientes",
+		"add": "Agregar Factura",
+		"noData": "No se encontraron Facturas",
+		"formTitle": "Agregar nueva factura",
+		"formDelete": "Eliminar factura",
+		"formDeleteMsg": "¿Estás seguro de que deseas eliminar esta factura?",
+		"table": {
+			"invoiceId": "Id de Factura",
+			"client": "Cliente",
+			"description": "Descripcion",
+			"amount": "Cantidad",
+			"status": "Estado",
+			"issueDate": "Fecha de Emisión",
+			"dueDate": "Fecha de Vencimiento"
+		},
+		"form": {
+			"client": "Cliente",
+			"amount": "Cantidad",
+			"dueDate": "Fecha de Vencimiento",
+			"status": "Estado",
+			"description": "Descripción"
+		},
+		"pending": "Pendiente",
+		"totalPaid": "Total Pagado",
+		"overdue": "Vencido",
+		"noSubscriptionFoundForClient": "No se encontró ninguna suscripción para este cliente.",
+		"clientSubscriptions": "Suscripciones del Cliente",
+		"loadingSubscriptions": "Cargando suscripciones..."
+	},
+	"Equipment": {
+		"title": "Equipo",
+		"description": "Registra y gestiona el equipo de tu gimnasio.",
+		"add": "Agregar equipo",
+		"addCategory": "Agregar categoría",
+		"noData": "No se encontraron Equipos",
+		"formTitle": "Agregar nuevo equipo",
+		"formTitleEdit": "Editar equipo",
+		"formCategoryTitle": "Agregar nueva categoría",
+		"formCategoryTitleEdit": "Editar categoría",
+		"formDelete": "Eliminar equipo",
+		"formDeleteMsg": "¿Estás seguro de que deseas eliminar este equipo?",
+		"formCategoryDelete": "Eliminar categoría",
+		"formCategoryDeleteMsg": "¿Estás seguro de que deseas eliminar esta categoría?",
+		"operational": "Operacional",
+		"underMaintenance": "Bajo Mantenimiento",
+		"outOfService": "Fuera de Servicio",
+		"scheduleMaintenance": "Mantenimiento Programado",
+		"quickLog": "Registro Rápido",
+		"reportIssue": "Reportar Falla",
+		"viewHistory": "Ver Historial",
+		"formTitleMaintenance": "Mantenimiento",
+		"tooltip": {
+			"maintenance": "Mantenimiento",
+			"edit": "Editar Equipo",
+			"delete": "Eliminar Equipo"
+		},
+		"table": {
+			"name": "Nombre",
+			"category": "Categoría",
+			"location": "Ubicación",
+			"status": "Estado",
+			"lastMaintenance": "Ultimo Mantenimiento",
+			"nextMaintenance": "Proximo Mantenimiento",
+			"warrantyActive": "Garantia Activa",
+			"active": "Activo",
+			"expired": "Expirado"
+		},
+		"form": {
+			"name": "Nombre",
+			"category": "Categoría",
+			"location": "Ubicación",
+			"status": "Estado",
+			"warrantyActive": "Garantía Activa",
+			"notes": "Notas",
+			"notesDescription": "Agregar indicaciones o instrucciones especiales",
+			"startDate": "Fecha de Inicio",
+			"timeSpent": "Tiempo Empleado (horas)",
+			"nextMaintenanceDue": "Siguiente Mantenimiento Programado",
+			"workPerformed": "Trabajo Realizado",
+			"issuePriority": "Prioridad de la Falla",
+			"issueType": "Tipo de Falla",
+			"description": "Descripción",
+			"descriptionPlaceholder": "Describe la falla en detalle"
+		},
+		"formCategory": {
+			"name": "Nombre"
+		},
+		"maintenance": {
+			"history": {
+				"empty": "No hay historial de mantenimiento disponible"
+			},
+			"issue": {
+				"title": "Reportar Falla de Equipo",
+				"description": "Reportar un problema o preocupación de seguridad con el equipo"
+			}
+		}
+	},
+	"Settings": {
+		"title": "Configuraciones",
+		"description": "Administra la configuración de tu cuenta y preferencias.",
+		"profile": {
+			"title": "Perfil",
+			"description": "Actualiza tu información personal y detalles del perfil.",
+			"changePhoto": "Cambiar foto"
+		},
+		"invoicing": {
+			"title": "Configuración de Facturación",
+			"description": "Personaliza tus plantillas de facturas PDF con tu marca e información de la empresa.",
+			"sharingOptions": "Opciones de Compartición",
+			"brandingAppearance": "Marca y Apariencia",
+			"preview": "Vista Previa",
+			"templateModal": {
+				"title": "Plantilla de Factura",
+				"primaryColor": "Color principal",
+				"secondaryColor": "Color secundario",
+				"companyLogoUrl": "Logo de la Empresa (URL)",
+				"companyName": "Nombre de la Empresa",
+				"companyAddress": "Dirección de la Empresa",
+				"companyEmail": "Correo de la Empresa",
+				"companyPhone": "Teléfono de la Empresa",
+				"fontFamily": "Tipografía",
+				"fontSize": "Tamaño de Fuente"
+			}
+		},
+		"notifications": {
+			"email": "Email",
+			"emailDescription": "Recibe notificaciones por correo electrónico sobre actualizaciones importantes",
+			"push": "Notificaciones Push",
+			"pushDescription": "Recibe notificaciones push en tus dispositivos",
+			"weeklyReport": "Informe Semanal",
+			"weeklyReportDescription": "Recibe informes de resumen semanales por correo electrónico",
+			"paymentAlerts": "Alertas de Pago",
+			"paymentAlertsDescription": "Recibe notificaciones sobre problemas y actualizaciones de pago"
+		},
+		"preferences": {
+			"title": "Preferencias del Sistema",
+			"description": "Configura la configuración de tu sistema y preferencias regionales."
+		},
+		"security": {
+			"password": "Password",
+			"passwordDescription": "Cambia tu contraseña para mantener tu cuenta segura.",
+			"passwordChange": "Cambiar Contraseña",
+			"2fa": "Autenticación de Dos Factores",
+			"2faDescription": "Agrega una capa adicional de seguridad a tu cuenta.",
+			"2faEnable": "Habilitar 2FA",
+			"login": "Sesiones de Inicio de Sesión",
+			"loginDescription": "Administra tus sesiones de inicio de sesión activas.",
+			"loginAction": "Ver Sesiones",
+			"deleteAccount": "Eliminar Cuenta",
+			"deleteAccountDescription": "Elimina permanentemente tu cuenta y todos los datos asociados."
+		},
+		"language": {
+			"title": "Idioma",
+			"en": "English",
+			"es": "Español"
+		},
+		"currency": {
+			"title": "Moneda",
+			"usd": "US Dollar",
+			"mxn": "Mexican Peso"
+		},
+		"savePreferences": "Guardar Preferencias",
+		"systemPreferences": "Preferencias del Sistema",
+		"systemPreferencesDescription": "Configura la configuración de tu sistema y preferencias regionales.",
+		"notificationsTitle": "Notificaciones",
+		"notificationsDescription": "Elige cómo deseas ser notificado sobre actualizaciones y actividades.",
+		"securityTitle": "Configuración de Seguridad",
+		"securityDescription": "Configura la configuración de tu sistema y preferencias regionales."
+	},
+	"Dashboard": {
+		"title": "Dashboard",
+		"description": "¡Bienvenido de nuevo! Esto es lo que está sucediendo en ",
+		"recentActivity": "Actividad Reciente",
+		"upcomingPayments": "Próximos Pagos",
+		"totalMembers": "Total de Miembros",
+		"activeSubscriptions": "Suscripciones Activas",
+		"monthlyRevenue": "Ingresos Mensuales",
+		"equipmentStatus": "Estado del Equipo",
+		"noRecentActivity": "No se encontró actividad reciente",
+		"noUpcomingPayments": "No se encontraron próximos pagos",
+		"loadingUpcomingPayments": "Cargando próximos pagos...",
+		"loadingRecentActivity": "Cargando actividad reciente..."
+	}
 }
