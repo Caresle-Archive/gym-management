@@ -14,7 +14,8 @@ import {
 } from "@heroui/react"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
-import React from "react"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 export default function ClientDeleteModal() {
 	const { update, show, item } = useClientDeleteStore(state => state)
@@ -22,9 +23,17 @@ export default function ClientDeleteModal() {
 	const t = useTranslations()
 	const queryClient = useQueryClient()
 
+	const { emit: emitDeleteClient, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: async () => item?.id && clientConsumer.delete(item.id),
 		onSuccess: () => {
+			emitDeleteClient(SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS, {
+				data: item,
+				eventName: SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS,
+				type: SocketEventType.DELETE,
+				dispatcherId: socket?.id,
+			})
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.clients],
 			})

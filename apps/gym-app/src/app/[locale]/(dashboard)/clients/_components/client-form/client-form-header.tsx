@@ -11,7 +11,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useTranslations } from "next-intl"
 import z from "zod"
 import { useSocket } from "@/hooks/use-socket"
-import { SOCKET_EVENTS } from "@/constants/socket-events"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const Title = () => {
 	const tClients = useTranslations(langNamespace.clients)
@@ -27,7 +27,7 @@ export default function ClientFormHeader() {
 	const { closeModal, update } = useClientStore.getState()
 	const queryClient = useQueryClient()
 
-	const { emit: emitRefreshClients } = useSocket({})
+	const { emit: emitRefreshClients, socket } = useSocket({})
 
 	const mut = useMutation({
 		mutationFn: async (item: Client) => {
@@ -40,7 +40,12 @@ export default function ClientFormHeader() {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.clients],
 			})
-			emitRefreshClients(SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS, clientCreated)
+			emitRefreshClients(SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS, {
+				data: clientCreated,
+				eventName: SOCKET_EVENTS.CLIENTS.REFRESH_CLIENTS,
+				dispatcherId: socket?.id,
+				type: SocketEventType.ADD_OR_UPDATE,
+			})
 			closeModal()
 		},
 	})
