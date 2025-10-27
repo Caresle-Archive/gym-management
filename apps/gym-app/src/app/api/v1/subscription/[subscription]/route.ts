@@ -91,7 +91,7 @@ const deleteSubscription = async (
 	}
 }
 
-export async function GET(_: NextRequest, { params }: SubscriptionParams) {
+export async function GET(_: NextRequest, params: SubscriptionParams) {
 	return hasAccess(
 		PERMISSIONS.READ_SUBSCRIPTIONS.name,
 		_,
@@ -100,7 +100,7 @@ export async function GET(_: NextRequest, { params }: SubscriptionParams) {
 	)
 }
 
-export async function PUT(req: NextRequest, { params }: SubscriptionParams) {
+export async function PUT(req: NextRequest, params: SubscriptionParams) {
 	return hasAccess(
 		PERMISSIONS.UPDATE_SUBSCRIPTIONS.name,
 		req,
@@ -109,7 +109,7 @@ export async function PUT(req: NextRequest, { params }: SubscriptionParams) {
 	)
 }
 
-export async function DELETE(_: NextRequest, { params }: SubscriptionParams) {
+export async function DELETE(_: NextRequest, params: SubscriptionParams) {
 	return hasAccess(
 		PERMISSIONS.DELETE_SUBSCRIPTIONS.name,
 		_,

@@ -82,14 +82,14 @@ const deleteClient = async (_: NextRequest, { params }: ClientParams) => {
 	}
 }
 
-export async function GET(_: NextRequest, { params }: ClientParams) {
+export async function GET(_: NextRequest, params: ClientParams) {
 	return hasAccess(PERMISSIONS.READ_CLIENT.name, _, params, getClientByid)
 }
 
-export async function PUT(req: NextRequest, { params }: ClientParams) {
+export async function PUT(req: NextRequest, params: ClientParams) {
 	return hasAccess(PERMISSIONS.UPDATE_CLIENT.name, req, params, updateClient)
 }
 
-export async function DELETE(_: NextRequest, { params }: ClientParams) {
+export async function DELETE(_: NextRequest, params: ClientParams) {
 	return hasAccess(PERMISSIONS.DELETE_CLIENT.name, _, params, deleteClient)
 }

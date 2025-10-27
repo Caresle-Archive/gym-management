@@ -78,14 +78,14 @@ const deletePlan = async (_: NextRequest, { params }: MembershipParams) => {
 	}
 }
 
-export async function GET(_: NextRequest, { params }: MembershipParams) {
+export async function GET(_: NextRequest, params: MembershipParams) {
 	return hasAccess(PERMISSIONS.READ_MEMBERSHIP.name, _, params, getPlansById)
 }
 
-export async function PUT(req: NextRequest, { params }: MembershipParams) {
+export async function PUT(req: NextRequest, params: MembershipParams) {
 	return hasAccess(PERMISSIONS.UPDATE_MEMBERSHIP.name, req, params, updatePlan)
 }
 
-export async function DELETE(_: NextRequest, { params }: MembershipParams) {
+export async function DELETE(_: NextRequest, params: MembershipParams) {
 	return hasAccess(PERMISSIONS.DELETE_MEMBERSHIP.name, _, params, deletePlan)
 }
