@@ -10,6 +10,8 @@ import { useTranslations } from "next-intl"
 import { useClientShowStore } from "./_states/client-show.state"
 import { useAuth } from "@/providers/auth-provider"
 import { PERMISSIONS } from "@/constants/permissions"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const columnHelper = createColumnHelper()
 
@@ -22,6 +24,17 @@ export const useColumnsClient = () => {
 
 	const canEditClient = permissions.includes(PERMISSIONS.UPDATE_CLIENT.name)
 	const canDeleteClient = permissions.includes(PERMISSIONS.DELETE_CLIENT.name)
+
+	const { emit: emitLockResource } = useSocket({})
+
+	const generalLogic = (client: Client, afterAction: Function) => {
+		emitLockResource(SOCKET_EVENTS.CLIENTS.CLIENT_LOCK_RESOURCE, {
+			data: client,
+			eventName: SOCKET_EVENTS.CLIENTS.CLIENT_LOCK_RESOURCE,
+			type: SocketEventType.OTHER,
+		})
+		afterAction()
+	}
 
 	return [
 		columnHelper.accessor("name", {
@@ -51,7 +64,7 @@ export const useColumnsClient = () => {
 								isIconOnly
 								variant="flat"
 								color="secondary"
-								onPress={() => openEdit(client)}
+								onPress={() => generalLogic(client, () => openEdit(client))}
 							>
 								<Icons.Actions.Edit />
 							</Button>
@@ -61,7 +74,11 @@ export const useColumnsClient = () => {
 								isIconOnly
 								variant="flat"
 								color="danger"
-								onPress={() => updateDelete({ show: true, item: client })}
+								onPress={() =>
+									generalLogic(client, () =>
+										updateDelete({ show: true, item: client }),
+									)
+								}
 							>
 								<Icons.Actions.Delete />
 							</Button>
