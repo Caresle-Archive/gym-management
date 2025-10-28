@@ -10,6 +10,8 @@ import z from "zod"
 import { addToast, Button } from "@heroui/react"
 import Icons from "@/components/icons"
 import { equipmentCategoryConsumer } from "@/application/client/equipment-category.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const Title = () => {
 	const t = useTranslations()
@@ -37,13 +39,20 @@ export default function CategoryFormHeader() {
 	const t = useTranslations()
 	const queryClient = useQueryClient()
 	const { closeModal, update } = useEquipmentCategoryStore.getState()
+	const { emit: emitEventCategory, socket } = useSocket({})
 
 	const mut = useMutation({
 		mutationFn: async (item: EquipmentCategory) =>
 			equipmentCategoryConsumer.create(item),
-		onSuccess: () => {
+		onSuccess: (equipmentCategory: EquipmentCategory) => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.equipmentCategory],
+			})
+			emitEventCategory(SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT_CATEGORY, {
+				data: equipmentCategory,
+				eventName: SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT_CATEGORY,
+				type: SocketEventType.ADD_OR_UPDATE,
+				dispatcherId: socket?.id,
 			})
 			update({ item: { id: "", name: "" } })
 			// closeModal()
