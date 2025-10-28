@@ -15,6 +15,8 @@ import { useEquipmentDeleteStore } from "../../_states/equipment-delete.state"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
 import { equipmentConsumer } from "@/application/client/equipment.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 export default function EquipmentDeleteModal() {
 	const { update, show, item } = useEquipmentDeleteStore(state => state)
@@ -22,11 +24,19 @@ export default function EquipmentDeleteModal() {
 	const t = useTranslations()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventEquipment, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: () => equipmentConsumer.delete(item?.id ?? ""),
 		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.equipment],
+			})
+			emitEventEquipment(SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT, {
+				data: item,
+				eventName: SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT,
+				type: SocketEventType.DELETE,
+				dispatcherId: socket?.id,
 			})
 			update({ show: false })
 		},

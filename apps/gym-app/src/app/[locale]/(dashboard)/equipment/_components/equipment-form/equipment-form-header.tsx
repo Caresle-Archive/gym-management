@@ -11,6 +11,8 @@ import { addToast, Button } from "@heroui/react"
 import z from "zod"
 import Icons from "@/components/icons"
 import { equipmentConsumer } from "@/application/client/equipment.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const Title = () => {
 	const { item } = useEquipmentStore(state => state)
@@ -28,6 +30,8 @@ export default function EquipmentFormHeader() {
 	const { update, closeModal } = useEquipmentStore.getState()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventEquipment, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: (item: Equipment) => {
 			if (item.id?.includes("temp")) {
@@ -35,9 +39,15 @@ export default function EquipmentFormHeader() {
 			}
 			return equipmentConsumer.update(item)
 		},
-		onSuccess: () => {
+		onSuccess: (equipment: Equipment | null) => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.equipment],
+			})
+			emitEventEquipment(SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT, {
+				data: equipment,
+				eventName: SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT,
+				type: SocketEventType.ADD_OR_UPDATE,
+				dispatcherId: socket?.id,
 			})
 			closeModal()
 		},

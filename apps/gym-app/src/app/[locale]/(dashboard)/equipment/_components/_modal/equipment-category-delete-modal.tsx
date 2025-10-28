@@ -15,6 +15,8 @@ import { useEquipmentCategoryDeleteStore } from "../../_states/equipment-categor
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { queryKeys } from "@/constants/queryKeys"
 import { equipmentCategoryConsumer } from "@/application/client/equipment-category.client"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 export default function EquipmentCategoryDeleteModal() {
 	const { update, show, item, closeModal } = useEquipmentCategoryDeleteStore(
@@ -24,11 +26,20 @@ export default function EquipmentCategoryDeleteModal() {
 	const t = useTranslations()
 	const queryClient = useQueryClient()
 
+	const { emit: emitEventCategory, socket } = useSocket({})
+
 	const mut = useMutation({
 		mutationFn: () => equipmentCategoryConsumer.delete(item.id),
 		onSuccess: () => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.equipmentCategory],
+			})
+
+			emitEventCategory(SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT_CATEGORY, {
+				data: item,
+				eventName: SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT_CATEGORY,
+				type: SocketEventType.DELETE,
+				dispatcherId: socket?.id,
 			})
 			closeModal()
 		},

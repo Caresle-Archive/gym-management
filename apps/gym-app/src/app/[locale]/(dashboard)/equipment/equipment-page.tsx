@@ -11,9 +11,80 @@ import EquipmentCategoryDeleteModal from "./_components/_modal/equipment-categor
 import EquipmentFormSection from "./_components/equipment-form-section"
 import { EquipmentProvider } from "./_hooks/use-equipment"
 import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
+import { useSocket } from "@/hooks/use-socket"
+import {
+	SOCKET_EVENTS,
+	SocketEventData,
+	SocketEventType,
+} from "@/constants/socket-events"
+import { Equipment, EquipmentCategory } from "@/domain/entities/equipment"
+import { queryKeys } from "@/constants/queryKeys"
+import { useQueryClient } from "@tanstack/react-query"
 
 export default function EquipmentPage() {
 	const t = useTranslations(langNamespace.equipment)
+
+	const queryClient = useQueryClient()
+
+	useSocket({
+		[SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT]: (
+			data: SocketEventData<Equipment | null>,
+		) => {
+			if (!data) return
+
+			const newEquipment = data.data
+			if (!newEquipment) return
+
+			const previousData = queryClient.getQueryData<Equipment[]>([
+				queryKeys.equipment,
+			])
+
+			if (!previousData) return
+
+			if (data.type === SocketEventType.ADD_OR_UPDATE) {
+				queryClient.setQueryData(
+					[queryKeys.equipment],
+					[...previousData, newEquipment],
+				)
+			}
+
+			if (data.type === SocketEventType.DELETE) {
+				const filtered = previousData.filter(c => c.id !== newEquipment.id)
+				queryClient.setQueryData([queryKeys.equipment], filtered)
+			}
+		},
+	})
+
+	useSocket({
+		[SOCKET_EVENTS.EQUIPMENT.REFRESH_EQUIPMENT_CATEGORY]: (
+			data: SocketEventData<EquipmentCategory | null>,
+		) => {
+			if (!data) return
+
+			const newEquipmentCategory = data.data
+			if (!newEquipmentCategory) return
+
+			const previousData = queryClient.getQueryData<EquipmentCategory[]>([
+				queryKeys.equipmentCategory,
+			])
+
+			if (!previousData) return
+
+			if (data.type === SocketEventType.ADD_OR_UPDATE) {
+				queryClient.setQueryData(
+					[queryKeys.equipmentCategory],
+					[...previousData, newEquipmentCategory],
+				)
+			}
+
+			if (data.type === SocketEventType.DELETE) {
+				const filtered = previousData.filter(
+					c => c.id !== newEquipmentCategory.id,
+				)
+				queryClient.setQueryData([queryKeys.equipmentCategory], filtered)
+			}
+		},
+	})
 
 	return (
 		<EquipmentProvider>
