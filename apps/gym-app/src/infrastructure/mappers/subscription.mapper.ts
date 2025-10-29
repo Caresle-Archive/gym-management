@@ -12,8 +12,8 @@ export class SubscriptionMapper {
 			planId: json.planId,
 			price: json.price,
 			status: json.status,
-			startDate: json.startDate,
-			endDate: json.endDate,
+			startDate: new Date(json.startDate),
+			endDate: new Date(json.endDate) || null,
 			autoRenew: json.autoRenew,
 			membership: json.membership || null,
 		}
@@ -23,6 +23,7 @@ export class SubscriptionMapper {
 		const membership = record.membership
 			? MembershipMapper.fromRecord(record.membership)
 			: null
+
 		return {
 			id: `${record.subscription_id}`,
 			clientId: `${record.client_id}`,

@@ -2,6 +2,7 @@ import { ResponseStatus } from "@/constants/response-status"
 import { Subscription } from "@/domain/entities/subscription"
 import { SubscriptionRepository } from "@/domain/repositories/subscription.repository"
 import { ApiResponse } from "@/helpers/api-response"
+import { SubscriptionMapper } from "@/infrastructure/mappers/subscription.mapper"
 import { axiosInstance } from "@/lib/axios"
 import { AxiosError } from "axios"
 
@@ -22,7 +23,11 @@ export class ApiSubscriptionRepository implements SubscriptionRepository {
 				return []
 			}
 
-			return apiResponse.data
+			const subscriptions = apiResponse.data.map(sub =>
+				SubscriptionMapper.fromJson(sub),
+			)
+
+			return subscriptions
 		} catch (error) {
 			console.error(error)
 			return []
