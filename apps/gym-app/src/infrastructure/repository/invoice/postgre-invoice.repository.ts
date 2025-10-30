@@ -1,4 +1,4 @@
-import { Invoice } from "@/domain/entities/invoice"
+import { Invoice, InvoiceMonthSummary } from "@/domain/entities/invoice"
 import { InvoiceRepository } from "@/domain/repositories/invoice.repository"
 import { InvoiceMapper } from "@/infrastructure/mappers/invoice.mapper"
 import { queriesInvoice } from "@/infrastructure/queries/invoice.queries"
@@ -27,6 +27,30 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 		} catch (error) {
 			console.error(error)
 			return null
+		}
+	}
+
+	async getMonthlyInvoiceSummary(
+		month: number,
+		year: number,
+	): Promise<InvoiceMonthSummary> {
+		try {
+			return {
+				month,
+				year,
+				totalOverdue: 0,
+				totalPending: 0,
+				totalPaid: 0,
+			}
+		} catch (error) {
+			console.error(error)
+			return {
+				month,
+				year,
+				totalOverdue: 0,
+				totalPending: 0,
+				totalPaid: 0,
+			}
 		}
 	}
 

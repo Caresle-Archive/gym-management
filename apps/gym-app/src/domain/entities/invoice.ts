@@ -10,3 +10,11 @@ export interface Invoice {
 	membership: string
 	filePath: string | null
 }
+
+export interface InvoiceMonthSummary {
+	month: number
+	year: number
+	totalPaid: number
+	totalPending: number
+	totalOverdue: number
+}

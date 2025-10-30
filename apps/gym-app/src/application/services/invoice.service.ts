@@ -12,6 +12,10 @@ export class InvoiceService {
 		return this.invoiceRepository.getById(id)
 	}
 
+	async getMonthlyInvoiceSummary(month: number, year: number) {
+		return this.invoiceRepository.getMonthlyInvoiceSummary(month, year)
+	}
+
 	async create(invoice: Invoice) {
 		return this.invoiceRepository.create(invoice)
 	}

@@ -1,5 +1,5 @@
 import { ResponseStatus } from "@/constants/response-status"
-import { Invoice } from "@/domain/entities/invoice"
+import { Invoice, InvoiceMonthSummary } from "@/domain/entities/invoice"
 import { InvoiceRepository } from "@/domain/repositories/invoice.repository"
 import { ApiResponse } from "@/helpers/api-response"
 import { axiosInstance } from "@/lib/axios"
@@ -40,6 +40,42 @@ export class ApiInvoiceRepository implements InvoiceRepository {
 		} catch (error) {
 			console.error(error)
 			return null
+		}
+	}
+
+	async getMonthlyInvoiceSummary(
+		month: number,
+		year: number,
+	): Promise<InvoiceMonthSummary> {
+		try {
+			const response = await axiosInstance.get(`${url}/summary`, {
+				params: { month, year },
+			})
+
+			const apiResponse: ApiResponse<InvoiceMonthSummary> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return {
+					month,
+					year,
+					totalOverdue: 0,
+					totalPending: 0,
+					totalPaid: 0,
+				}
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return {
+				month,
+				year,
+				totalOverdue: 0,
+				totalPending: 0,
+				totalPaid: 0,
+			}
 		}
 	}
 
