@@ -59,6 +59,7 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 			const row = (
 				await pgQuery(queriesInvoice.create, [
 					invoice.clientId,
+					invoice.clientName,
 					invoice.amount,
 					invoice.currency,
 					invoice.subscriptionStartDate,
@@ -82,6 +83,7 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 			const row = (
 				await pgQuery(queriesInvoice.update, [
 					invoice.clientId,
+					invoice.clientName,
 					invoice.amount,
 					invoice.currency,
 					invoice.subscriptionStartDate,

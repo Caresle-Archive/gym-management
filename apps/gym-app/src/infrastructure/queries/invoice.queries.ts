@@ -8,6 +8,7 @@ export const queriesInvoice = {
 		insert into tbl_gm_translog_invoices
 		(
 			client_id,
+			client_name,
 			amount,
 			currency,
 			generated_date,
@@ -16,21 +17,22 @@ export const queriesInvoice = {
 			membership,
 			file_path
 		)
-		values ($1, $2, $3, CURRENT_TIMESTAMP, $4, $5, $6, $7)
+		values ($1, $2, $3, $4, CURRENT_TIMESTAMP, $5, $6, $7, $8)
 		returning *
 	`,
 	update: `
 		update tbl_gm_translog_invoices
 		set
 			client_id = $1,
-			amount = $2,
-			currency = $3,
+			client_name = $2,
+			amount = $3,
+			currency = $4,
 			generated_date = CURRENT_TIMESTAMP,
-			subscription_start_date = $4,
-			subscription_end_date = $5,
-			membership = $6,
-			file_path = $7
-		where translog_invoice_id = $8
+			subscription_start_date = $5,
+			subscription_end_date = $6,
+			membership = $7,
+			file_path = $8
+		where translog_invoice_id = $9
 		returning *
 	`,
 	delete: `
