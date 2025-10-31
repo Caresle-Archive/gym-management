@@ -5,6 +5,9 @@ import { NotFoundTemplateError } from "@/domain/errors/template/not-found-templa
 import { FailedGeneratePDFError } from "@/domain/errors/pdf/failed-generate-pdf.error"
 import { PostgreTemplateRepository } from "@/infrastructure/repository/invoice/postgre-template.repository"
 import { PuppeteerPDFRepository } from "@/infrastructure/repository/invoice/puppeteer-pdf.repository"
+import { EmailShareMediaRepository } from "@/infrastructure/repository/share-media/email-share-media.repository"
+import { WhatsAppShareMediaRepository } from "@/infrastructure/repository/share-media/whatsapp-share-media.repository"
+import { TelegramShareMediaRepository } from "@/infrastructure/repository/share-media/telegram-share-media.repository"
 
 export interface InvoiceShareFacade {
 	shareInvoice(
@@ -69,7 +72,17 @@ export class InvoiceShareFacadeImpl implements InvoiceShareFacade {
 	}
 }
 
+const mediaRepositories: Record<
+	"email" | "whatsapp" | "telegram",
+	ShareMediaRepository
+> = {
+	email: new EmailShareMediaRepository(),
+	whatsapp: new WhatsAppShareMediaRepository(),
+	telegram: new TelegramShareMediaRepository(),
+}
+
 export const invoiceFacade = new InvoiceShareFacadeImpl(
 	new PostgreTemplateRepository(),
 	new PuppeteerPDFRepository(),
+	mediaRepositories,
 )
