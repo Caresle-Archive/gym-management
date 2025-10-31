@@ -9,6 +9,7 @@ import { useInvoiceStore } from "./_states/invoice.state"
 import { useInvoiceDeleteStore } from "./_states/invoice-delete.state"
 import { useAuth } from "@/providers/auth-provider"
 import { PERMISSIONS } from "@/constants/permissions"
+import { Invoice } from "@/domain/entities/invoice"
 
 const columnHelper = createColumnHelper()
 
@@ -27,7 +28,11 @@ export const useColumnsInvoices = () => {
 		}),
 		columnHelper.accessor("client", {
 			header: () => <span>{t("table.client")}</span>,
-			cell: info => info.getValue(),
+			cell: ({ row }) => {
+				const invoice = row.original as Invoice
+
+				return <div>{invoice.clientName ?? ""}</div>
+			},
 		}),
 		columnHelper.accessor("description", {
 			header: () => <span>{t("table.description")}</span>,
