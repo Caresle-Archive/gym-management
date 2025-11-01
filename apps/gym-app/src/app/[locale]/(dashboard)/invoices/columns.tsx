@@ -2,7 +2,7 @@
 
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
-import { Button } from "@heroui/react"
+import { Button, Tooltip } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useTranslations } from "next-intl"
 import { useInvoiceStore } from "./_states/invoice.state"
@@ -10,6 +10,7 @@ import { useInvoiceDeleteStore } from "./_states/invoice-delete.state"
 import { useAuth } from "@/providers/auth-provider"
 import { PERMISSIONS } from "@/constants/permissions"
 import { Invoice } from "@/domain/entities/invoice"
+import { useInvoiceShareStore } from "./_states/invoice-share.state"
 
 const columnHelper = createColumnHelper()
 
@@ -18,6 +19,8 @@ export const useColumnsInvoices = () => {
 	const t = useTranslations(langNamespace.invoices)
 	const { update: udpateEdit } = useInvoiceStore.getState()
 	const { update: udpateDelete } = useInvoiceDeleteStore.getState()
+	const { update: udpateShare } = useInvoiceShareStore.getState()
+
 	const canEditInvoice = permissions.includes(PERMISSIONS.UPDATE_INVOICE.name)
 	const canDeleteInvoice = permissions.includes(PERMISSIONS.DELETE_INVOICE.name)
 
@@ -56,24 +59,37 @@ export const useColumnsInvoices = () => {
 		}),
 		columnHelper.accessor("actions", {
 			header: "Actions",
-			cell: () => {
+			cell: ({ row }) => {
+				const item = row.original as Invoice
+
 				return (
 					<div className="flex items-center gap-2">
-						<Button isIconOnly variant="flat" color="default">
-							<Icons.Actions.Show />
-						</Button>
-						<Button isIconOnly variant="flat" color="default">
-							<Icons.Actions.Download />
-						</Button>
-						<Button isIconOnly variant="flat" color="default">
-							<Icons.Actions.Send />
-						</Button>
+						<Tooltip content={t("table.viewInvoice")}>
+							<Button isIconOnly variant="flat" color="default">
+								<Icons.Actions.Show />
+							</Button>
+						</Tooltip>
+						<Tooltip content={t("table.downloadInvoice")}>
+							<Button isIconOnly variant="flat" color="default">
+								<Icons.Actions.Download />
+							</Button>
+						</Tooltip>
+						<Tooltip content={t("table.sendInvoice")}>
+							<Button
+								isIconOnly
+								variant="flat"
+								color="default"
+								onPress={() => udpateShare({ show: true, item })}
+							>
+								<Icons.Actions.Send />
+							</Button>
+						</Tooltip>
 						{canEditInvoice && (
 							<Button
 								isIconOnly
 								variant="flat"
 								color="secondary"
-								onPress={() => udpateEdit({ show: true })}
+								onPress={() => udpateEdit({ show: true, item })}
 							>
 								<Icons.Actions.Edit />
 							</Button>
@@ -83,7 +99,7 @@ export const useColumnsInvoices = () => {
 								isIconOnly
 								variant="flat"
 								color="danger"
-								onPress={() => udpateDelete({ show: true })}
+								onPress={() => udpateDelete({ show: true, item })}
 							>
 								<Icons.Actions.Delete />
 							</Button>
