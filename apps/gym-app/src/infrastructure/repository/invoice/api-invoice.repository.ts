@@ -1,5 +1,9 @@
 import { ResponseStatus } from "@/constants/response-status"
-import { Invoice, InvoiceMonthSummary } from "@/domain/entities/invoice"
+import {
+	Invoice,
+	InvoiceMediaMethod,
+	InvoiceMonthSummary,
+} from "@/domain/entities/invoice"
 import { InvoiceRepository } from "@/domain/repositories/invoice.repository"
 import { ApiResponse } from "@/helpers/api-response"
 import { axiosInstance } from "@/lib/axios"
@@ -122,6 +126,24 @@ export class ApiInvoiceRepository implements InvoiceRepository {
 	async delete(id: string): Promise<void> {
 		try {
 			const response = await axiosInstance.delete(`${url}/${id}`)
+
+			const apiResponse: ApiResponse<null> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return
+			}
+		} catch (error) {
+			console.error(error)
+		}
+	}
+
+	async sendInvoice(id: string, media: InvoiceMediaMethod): Promise<void> {
+		try {
+			const response = await axiosInstance.post(`${url}/${id}/share`, {
+				media,
+			})
 
 			const apiResponse: ApiResponse<null> = response.data
 

@@ -1,4 +1,8 @@
-import { Invoice, InvoiceMonthSummary } from "@/domain/entities/invoice"
+import {
+	Invoice,
+	InvoiceMediaMethod,
+	InvoiceMonthSummary,
+} from "@/domain/entities/invoice"
 import { InvoiceRepository } from "@/domain/repositories/invoice.repository"
 import { InvoiceMapper } from "@/infrastructure/mappers/invoice.mapper"
 import { queriesInvoice } from "@/infrastructure/queries/invoice.queries"
@@ -109,5 +113,9 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 		} catch (error) {
 			console.error(error)
 		}
+	}
+
+	sendInvoice(id: string, media: InvoiceMediaMethod): Promise<void> {
+		throw new Error("Method implemented by the facade")
 	}
 }

@@ -1,4 +1,8 @@
-import { Invoice, InvoiceMonthSummary } from "../entities/invoice"
+import {
+	Invoice,
+	InvoiceMediaMethod,
+	InvoiceMonthSummary,
+} from "../entities/invoice"
 
 export interface InvoiceRepository {
 	getAll(): Promise<Invoice[]>
@@ -10,4 +14,5 @@ export interface InvoiceRepository {
 	create(invoice: Invoice): Promise<Invoice>
 	update(invoice: Invoice): Promise<Invoice>
 	delete(id: string): Promise<void>
+	sendInvoice(id: string, media: InvoiceMediaMethod): Promise<void>
 }
