@@ -17,3 +17,7 @@ export const invoiceValidator = z.object({
 export const invoiceUpdateValidator = invoiceValidator.extend({
 	id: z.string().min(1),
 })
+
+export const invoiceShare = z.object({
+	media: z.enum(["email", "whatsapp", "telegram"]),
+})

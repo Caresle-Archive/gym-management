@@ -18,3 +18,5 @@ export interface InvoiceMonthSummary {
 	totalPending: number
 	totalOverdue: number
 }
+
+export type InvoiceMediaMethod = "email" | "whatsapp" | "telegram"
