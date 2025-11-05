@@ -10,16 +10,19 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { invoiceConsumer } from "@/application/client/invoice.client"
 import { Invoice } from "@/domain/entities/invoice"
 import { queryKeys } from "@/constants/queryKeys"
+import { useSocket } from "@/hooks/use-socket"
+import { SOCKET_EVENTS, SocketEventType } from "@/constants/socket-events"
 
 const FormHeader = () => {
 	const t = useTranslations()
 	const tInvoice = useTranslations(langNamespace.invoices)
 	const { update } = useInvoiceStore.getState()
 	const queryClient = useQueryClient()
+	const { emit: emitEventInvoice, socket } = useSocket({})
 
 	const mut = useMutation({
 		mutationFn: (invoice: Invoice) => invoiceConsumer.create(invoice),
-		onSuccess: () => {
+		onSuccess: invoice => {
 			queryClient.invalidateQueries({
 				queryKey: [queryKeys.invoiceSummary],
 			})
@@ -27,6 +30,13 @@ const FormHeader = () => {
 				queryKey: [queryKeys.invoices],
 			})
 			update({ show: false })
+
+			emitEventInvoice(SOCKET_EVENTS.INVOICES.REFRESH_INVOICES, {
+				data: invoice,
+				eventName: SOCKET_EVENTS.INVOICES.REFRESH_INVOICES,
+				type: SocketEventType.ADD_OR_UPDATE,
+				dispatcherId: socket?.id,
+			})
 		},
 	})
 
