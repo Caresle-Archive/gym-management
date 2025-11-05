@@ -62,11 +62,16 @@ export default function SubscriptionSelector() {
 	}
 
 	const isSubscriptionSelected = (subscription: Subscription) => {
-		return (
-			item?.subscriptionStartDate?.getTime() ===
-				subscription.startDate.getTime() &&
-			item?.subscriptionEndDate?.getTime() === subscription.endDate?.getTime()
-		)
+		const startDateTime =
+			(subscription.startDate && subscription.startDate.getTime?.()) || 0
+		const endDateTime =
+			(subscription.endDate && subscription.endDate.getTime?.()) || 0
+
+		const isSelected =
+			startDateTime === item?.subscriptionStartDate?.getTime() &&
+			endDateTime === item?.subscriptionEndDate?.getTime()
+
+		return isSelected
 	}
 
 	if (!isClientSelected) return <></>

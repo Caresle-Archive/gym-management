@@ -35,7 +35,7 @@ export const routes: AppRoute[] = [
 		name: "Invoices",
 		path: "/invoices",
 		icon: <Icons.Navbar.Invoices />,
-		show: false,
+		show: true,
 		readPermission: PERMISSIONS.READ_INVOICE.name,
 	},
 	{

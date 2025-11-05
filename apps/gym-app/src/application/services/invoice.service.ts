@@ -1,5 +1,6 @@
-import { Invoice } from "@/domain/entities/invoice"
+import { Invoice, InvoiceMediaMethod } from "@/domain/entities/invoice"
 import { InvoiceRepository } from "@/domain/repositories/invoice.repository"
+import { invoiceFacade } from "../facades/invoice-share.facade"
 
 export class InvoiceService {
 	constructor(private invoiceRepository: InvoiceRepository) {}
@@ -12,6 +13,10 @@ export class InvoiceService {
 		return this.invoiceRepository.getById(id)
 	}
 
+	async getMonthlyInvoiceSummary(month: number, year: number) {
+		return this.invoiceRepository.getMonthlyInvoiceSummary(month, year)
+	}
+
 	async create(invoice: Invoice) {
 		return this.invoiceRepository.create(invoice)
 	}
@@ -22,5 +27,9 @@ export class InvoiceService {
 
 	async delete(id: string) {
 		return this.invoiceRepository.delete(id)
+	}
+
+	async sendInvoice(invoiceId: string, media: InvoiceMediaMethod) {
+		await this.invoiceRepository.sendInvoice(invoiceId, media)
 	}
 }

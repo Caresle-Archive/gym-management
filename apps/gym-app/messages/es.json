@@ -5,6 +5,7 @@
 	"save": "Guardar",
 	"getStarted": "Empezar",
 	"cancel": "Cancelar",
+	"confirm": "Confirmar",
 	"upload": "Subir",
 	"delete": "Eliminar",
 	"validationError": "Error de Validación",
@@ -115,6 +116,7 @@
 		"formTitle": "Agregar nueva factura",
 		"formDelete": "Eliminar factura",
 		"formDeleteMsg": "¿Estás seguro de que deseas eliminar esta factura?",
+		"shareInvoice": "Compartir Factura",
 		"table": {
 			"invoiceId": "Id de Factura",
 			"client": "Cliente",
@@ -122,14 +124,18 @@
 			"amount": "Cantidad",
 			"status": "Estado",
 			"issueDate": "Fecha de Emisión",
-			"dueDate": "Fecha de Vencimiento"
+			"dueDate": "Fecha de Vencimiento",
+			"downloadInvoice": "Descargar Factura",
+			"sendInvoice": "Enviar Factura",
+			"viewInvoice": "Ver Factura"
 		},
 		"form": {
 			"client": "Cliente",
 			"amount": "Cantidad",
 			"dueDate": "Fecha de Vencimiento",
 			"status": "Estado",
-			"description": "Descripción"
+			"description": "Descripción",
+			"shareOptionMsg": "Elige cómo deseas compartir la factura con el cliente."
 		},
 		"pending": "Pendiente",
 		"totalPaid": "Total Pagado",

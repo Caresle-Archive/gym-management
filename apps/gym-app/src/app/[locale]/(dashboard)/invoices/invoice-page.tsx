@@ -12,6 +12,7 @@ import InvoiceTable from "./_components/invoice-table"
 import InvoiceDeleteModal from "./_components/_modal/invoice-delete-modal"
 import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 import { InvoiceProvider } from "./_hooks/use-invoice"
+import InvoiceShareModal from "./_components/_modal/invoice-share-modal"
 
 export default function InvoicePage() {
 	const t = useTranslations(langNamespace.invoices)
@@ -21,6 +22,7 @@ export default function InvoicePage() {
 		<InvoiceProvider>
 			<div className="flex h-full">
 				<InvoiceDeleteModal />
+				<InvoiceShareModal />
 
 				<GeneralDashboardLayout>
 					<GeneralHeaderSection

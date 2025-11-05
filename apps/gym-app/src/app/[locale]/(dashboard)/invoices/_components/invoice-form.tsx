@@ -1,23 +1,51 @@
 import { motion } from "framer-motion"
 import { appAnimations } from "@/constants/animations"
-import { Button } from "@heroui/react"
+import { addToast, Button } from "@heroui/react"
 import Icons from "@/components/icons"
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { useInvoiceStore } from "../_states/invoice.state"
 import InvoiceFormContent from "./invoice-form/invoice-form-content"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { invoiceConsumer } from "@/application/client/invoice.client"
+import { Invoice } from "@/domain/entities/invoice"
+import { queryKeys } from "@/constants/queryKeys"
 
 const FormHeader = () => {
 	const t = useTranslations()
 	const tInvoice = useTranslations(langNamespace.invoices)
 	const { update } = useInvoiceStore.getState()
+	const queryClient = useQueryClient()
+
+	const mut = useMutation({
+		mutationFn: (invoice: Invoice) => invoiceConsumer.create(invoice),
+		onSuccess: () => {
+			queryClient.invalidateQueries({
+				queryKey: [queryKeys.invoiceSummary],
+			})
+			queryClient.invalidateQueries({
+				queryKey: [queryKeys.invoices],
+			})
+			update({ show: false })
+		},
+	})
 
 	const onCloseForm = () => {
 		update({ show: false })
 	}
 
 	const onSaveForm = () => {
-		update({ show: false })
+		const item = useInvoiceStore.getState().item
+		if (!item) {
+			addToast({
+				color: "danger",
+				title: t("validationError"),
+			})
+			return
+		}
+
+		mut.mutate(item)
+		// update({ show: false })
 	}
 
 	return (

@@ -5,15 +5,21 @@ import { NotFoundTemplateError } from "@/domain/errors/template/not-found-templa
 import { FailedGeneratePDFError } from "@/domain/errors/pdf/failed-generate-pdf.error"
 import { PostgreTemplateRepository } from "@/infrastructure/repository/invoice/postgre-template.repository"
 import { PuppeteerPDFRepository } from "@/infrastructure/repository/invoice/puppeteer-pdf.repository"
+import { EmailShareMediaRepository } from "@/infrastructure/repository/share-media/email-share-media.repository"
+import { WhatsAppShareMediaRepository } from "@/infrastructure/repository/share-media/whatsapp-share-media.repository"
+import { TelegramShareMediaRepository } from "@/infrastructure/repository/share-media/telegram-share-media.repository"
+import { Invoice, InvoiceMediaMethod } from "@/domain/entities/invoice"
+
+interface ShareInvoiceParams {
+	templateId: string
+	invoice: Invoice
+	recipient: string
+	mediaType: InvoiceMediaMethod
+	options?: object
+}
 
 export interface InvoiceShareFacade {
-	shareInvoice(
-		templateId: string,
-		recipient: string,
-		mediaType?: "email" | "whatsapp" | "telegram",
-		options?: object,
-	): Promise<boolean | Error>
-
+	shareInvoice(params: ShareInvoiceParams): Promise<boolean | Error>
 	generatePDFByTemplate(templateId: string): Promise<Buffer | Error>
 }
 
@@ -21,18 +27,16 @@ export class InvoiceShareFacadeImpl implements InvoiceShareFacade {
 	constructor(
 		private templateRepo: TemplateRepository,
 		private pdfRepo: PDFRepository,
-		private mediaRepos?: Record<
-			"email" | "whatsapp" | "telegram",
-			ShareMediaRepository
-		>,
+		private mediaRepos?: Record<InvoiceMediaMethod, ShareMediaRepository>,
 	) {}
 
-	async shareInvoice(
-		templateId: string,
-		recipient: string,
-		mediaType: "email" | "whatsapp" | "telegram",
-		options?: object,
-	): Promise<boolean | Error> {
+	async shareInvoice({
+		templateId,
+		invoice,
+		mediaType,
+		recipient,
+		options,
+	}: ShareInvoiceParams): Promise<boolean | Error> {
 		// Load template
 		const template = await this.templateRepo.getTemplateById(templateId)
 		if (!template) return new Error("Template not found")
@@ -69,7 +73,14 @@ export class InvoiceShareFacadeImpl implements InvoiceShareFacade {
 	}
 }
 
+const mediaRepositories: Record<InvoiceMediaMethod, ShareMediaRepository> = {
+	email: new EmailShareMediaRepository(),
+	whatsapp: new WhatsAppShareMediaRepository(),
+	telegram: new TelegramShareMediaRepository(),
+}
+
 export const invoiceFacade = new InvoiceShareFacadeImpl(
 	new PostgreTemplateRepository(),
 	new PuppeteerPDFRepository(),
+	mediaRepositories,
 )

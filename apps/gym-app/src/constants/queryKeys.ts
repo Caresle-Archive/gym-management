@@ -13,4 +13,5 @@ export const queryKeys = {
 	dashboardTopCards: "dashboardTopCards",
 	maintenanceHistory: "maintenanceHistory",
 	invoices: "invoices",
+	invoiceSummary: "invoiceSummary",
 }

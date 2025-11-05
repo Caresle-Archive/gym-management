@@ -1,4 +1,8 @@
-import { Invoice } from "@/domain/entities/invoice"
+import {
+	Invoice,
+	InvoiceMediaMethod,
+	InvoiceMonthSummary,
+} from "@/domain/entities/invoice"
 import { InvoiceRepository } from "@/domain/repositories/invoice.repository"
 import { InvoiceMapper } from "@/infrastructure/mappers/invoice.mapper"
 import { queriesInvoice } from "@/infrastructure/queries/invoice.queries"
@@ -30,11 +34,36 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 		}
 	}
 
+	async getMonthlyInvoiceSummary(
+		month: number,
+		year: number,
+	): Promise<InvoiceMonthSummary> {
+		try {
+			return {
+				month,
+				year,
+				totalOverdue: 0,
+				totalPending: 0,
+				totalPaid: 0,
+			}
+		} catch (error) {
+			console.error(error)
+			return {
+				month,
+				year,
+				totalOverdue: 0,
+				totalPending: 0,
+				totalPaid: 0,
+			}
+		}
+	}
+
 	async create(invoice: Invoice): Promise<Invoice> {
 		try {
 			const row = (
 				await pgQuery(queriesInvoice.create, [
 					invoice.clientId,
+					invoice.clientName,
 					invoice.amount,
 					invoice.currency,
 					invoice.subscriptionStartDate,
@@ -58,6 +87,7 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 			const row = (
 				await pgQuery(queriesInvoice.update, [
 					invoice.clientId,
+					invoice.clientName,
 					invoice.amount,
 					invoice.currency,
 					invoice.subscriptionStartDate,
@@ -83,5 +113,9 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 		} catch (error) {
 			console.error(error)
 		}
+	}
+
+	sendInvoice(id: string, media: InvoiceMediaMethod): Promise<void> {
+		throw new Error("Method implemented by the facade")
 	}
 }

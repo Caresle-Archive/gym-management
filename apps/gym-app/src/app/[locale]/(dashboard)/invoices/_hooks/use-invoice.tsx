@@ -4,7 +4,7 @@ import { invoiceConsumer } from "@/application/client/invoice.client"
 import { queryKeys } from "@/constants/queryKeys"
 import { Invoice } from "@/domain/entities/invoice"
 import { useQuery, UseQueryResult } from "@tanstack/react-query"
-import { createContext, useContext } from "react"
+import { createContext, useContext, useMemo } from "react"
 
 interface InvoiceContextProps {
 	invoices: Invoice[]
@@ -24,8 +24,10 @@ export function InvoiceProvider({ children }: { children: React.ReactNode }) {
 		queryFn: () => invoiceConsumer.getAll(),
 	})
 
+	const invoices = useMemo(() => QInvoices.data ?? [], [QInvoices])
+
 	const value: InvoiceContextProps = {
-		invoices: [],
+		invoices,
 		QInvoices,
 	}
 
