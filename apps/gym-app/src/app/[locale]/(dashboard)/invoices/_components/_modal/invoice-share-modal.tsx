@@ -14,6 +14,9 @@ import { useTranslations } from "next-intl"
 import { useInvoiceShareStore } from "../../_states/invoice-share.state"
 import React from "react"
 import { shareMediaOptions } from "@/constants/shareMediaOptions"
+import { useMutation } from "@tanstack/react-query"
+import { invoiceConsumer } from "@/application/client/invoice.client"
+import { InvoiceMediaMethod } from "@/domain/entities/invoice"
 
 const ShareOption = ({
 	icon,
@@ -50,13 +53,31 @@ export default function InvoiceShareModal() {
 		null,
 	)
 
+	const mut = useMutation({
+		mutationFn: ({
+			invoiceId,
+			media,
+		}: {
+			invoiceId: string
+			media: InvoiceMediaMethod
+		}) => invoiceConsumer.sendInvoice(invoiceId, media),
+		onSuccess: () => {
+			update({ show: false, item: null })
+			setSelectedOption(null)
+		},
+	})
+
 	const onSelectedOption = (option: string) => {
 		setSelectedOption(option)
 	}
 
 	const onConfirmShare = () => {
-		console.log("Sharing via:", selectedOption)
-		console.log(item)
+		if (!item || !selectedOption) return
+
+		mut.mutate({
+			invoiceId: item.id,
+			media: selectedOption as InvoiceMediaMethod,
+		})
 	}
 
 	return (
