@@ -33,6 +33,7 @@ import {
 	LuEllipsis,
 	LuEllipsisVertical,
 	LuEye,
+	LuEyeOff,
 	LuFile,
 	LuFileImage,
 	LuFolder,
@@ -139,6 +140,7 @@ const Icons = {
 		Settings: LuWrench,
 		Notification: LuBell,
 		Close: LuX,
+		Hide: LuEyeOff,
 	},
 	Social: {
 		Github: LuGithub,

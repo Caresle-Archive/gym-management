@@ -49,7 +49,7 @@ export const routes: AppRoute[] = [
 		name: "Settings",
 		path: "/settings",
 		icon: <Icons.Navbar.Settings />,
-		show: false,
+		show: true,
 		readPermission: PERMISSIONS.READ_SETTINGS.name,
 	},
 ]
