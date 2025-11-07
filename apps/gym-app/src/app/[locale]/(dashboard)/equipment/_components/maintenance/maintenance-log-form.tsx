@@ -24,6 +24,7 @@ import {
 	maintenanceStatus,
 	maintenanceWorkPerformed,
 } from "@/constants/maintenanceActions"
+import FileUploader from "@/components/shared/file-uploader"
 
 const EquipmentTitle = () => {
 	const { item } = useEquipmentMaintenanceStore(state => state)
@@ -122,6 +123,11 @@ export default function MaintenanceLogForm() {
 					type="date"
 					value={nextMaintenanceDue}
 					onChange={e => setNextMaintenanceDue(e.target.value)}
+				/>
+				<FileUploader
+					onDrop={acceptedFiles => {
+						console.log("Uploaded files:", acceptedFiles)
+					}}
 				/>
 				<Button color="primary" onPress={onSubmit}>
 					{t("save")}

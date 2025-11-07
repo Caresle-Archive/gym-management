@@ -18,6 +18,7 @@ import {
 	EquipmentHistoryReportIssue,
 } from "@/domain/entities/equipment"
 import { useEquipmentMaintenanceStore } from "../../_states/equipment-maintenance.state"
+import FileUploader from "@/components/shared/file-uploader"
 
 const HeaderTitle = () => {
 	const tEquipment = useTranslations(langNamespace.equipment)
@@ -72,6 +73,10 @@ export default function MaintenanceIssueForm() {
 		mut.mutate(history)
 	}
 
+	const onDropFiles = (acceptedFiles: File[]) => {
+		console.log("Uploaded files:", acceptedFiles)
+	}
+
 	return (
 		<motion.div
 			className="bg-white flex flex-1 overflow-y-auto flex-col gap-2"
@@ -118,6 +123,7 @@ export default function MaintenanceIssueForm() {
 					value={description}
 					onChange={e => setDescription(e.target.value)}
 				/>
+				<FileUploader onDrop={onDropFiles} />
 				<Button color="primary" onPress={onSubmit}>
 					{t("save")}
 				</Button>
