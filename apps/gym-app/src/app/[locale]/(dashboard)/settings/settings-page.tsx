@@ -6,11 +6,13 @@ import { useTranslations } from "next-intl"
 import SettingsContent from "./_components/settings-content"
 import { SettingsProvider } from "./_hooks/use-settings"
 import PasswordChangeModal from "./_components/_modals/password-change-modal"
+import DeleteAccountModal from "./_components/_modals/delete-account-modal"
 
 const Modals = () => {
 	return (
 		<>
 			<PasswordChangeModal />
+			<DeleteAccountModal />
 		</>
 	)
 }

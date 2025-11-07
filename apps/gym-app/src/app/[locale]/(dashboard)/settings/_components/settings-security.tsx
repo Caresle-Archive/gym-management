@@ -2,6 +2,7 @@ import { langNamespace } from "@/constants/langNamespace"
 import { Button, Card, CardBody, CardHeader, Divider } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import { usePasswordChangeStore } from "../_states/password-change.state"
+import { useDeleteAccountStore } from "../_states/delete-account.state"
 
 const SecurityCard = ({
 	title,
@@ -30,9 +31,14 @@ const SecurityCard = ({
 export default function SettingsSecurity() {
 	const t = useTranslations(langNamespace.settings)
 	const { update: updatePassword } = usePasswordChangeStore.getState()
+	const { update: updateDeleteAccount } = useDeleteAccountStore.getState()
 
 	const onPasswordChange = () => {
 		updatePassword({ show: true })
+	}
+
+	const onDeleteAccount = () => {
+		updateDeleteAccount({ show: true })
 	}
 
 	return (
@@ -71,7 +77,7 @@ export default function SettingsSecurity() {
 							{t("security.deleteAccountDescription")}
 						</p>
 					</div>
-					<Button className="w-fit" color="danger">
+					<Button className="w-fit" color="danger" onPress={onDeleteAccount}>
 						{t("security.deleteAccount")}
 					</Button>
 				</div>

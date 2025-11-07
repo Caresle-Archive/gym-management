@@ -41,6 +41,7 @@ import {
 	LuGithub,
 	LuGlobeLock,
 	LuInbox,
+	LuKeyRound,
 	LuLayoutDashboard,
 	LuLoaderCircle,
 	LuLocateFixed,
@@ -109,6 +110,7 @@ const Icons = {
 		Dollar: LuCircleDollarSign,
 		User: LuUser,
 		Location: LuLocateFixed,
+		Key: LuKeyRound,
 	},
 	Navbar: {
 		Home: LuLayoutDashboard,
