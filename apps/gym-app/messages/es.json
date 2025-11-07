@@ -254,7 +254,9 @@
 			"description": "Configura la configuración de tu sistema y preferencias regionales."
 		},
 		"security": {
-			"password": "Password",
+			"newPassword": "Nueva Contraseña",
+			"confirmPassword": "Confirmar Contraseña",
+			"password": "Contraseña",
 			"passwordDescription": "Cambia tu contraseña para mantener tu cuenta segura.",
 			"passwordChange": "Cambiar Contraseña",
 			"2fa": "Autenticación de Dos Factores",

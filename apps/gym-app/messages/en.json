@@ -254,6 +254,8 @@
 			"description": "Configure your system settings and regional preferences."
 		},
 		"security": {
+			"newPassword": "New Password",
+			"confirmPassword": "Confirm Password",
 			"password": "Password",
 			"passwordDescription": "Change your password to keep your account secure.",
 			"passwordChange": "Change Password",
