@@ -5,12 +5,24 @@ import { langNamespace } from "@/constants/langNamespace"
 import { useTranslations } from "next-intl"
 import SettingsContent from "./_components/settings-content"
 import { SettingsProvider } from "./_hooks/use-settings"
+import PasswordChangeModal from "./_components/_modals/password-change-modal"
+
+const Modals = () => {
+	return (
+		<>
+			<PasswordChangeModal />
+		</>
+	)
+}
 
 export default function SettingsPage() {
 	const t = useTranslations(langNamespace.settings)
 
 	return (
 		<SettingsProvider>
+			{/* Modals */}
+			<Modals />
+
 			<div className="flex h-full overflow-y-auto">
 				<GeneralDashboardLayout>
 					<GeneralHeaderSection

@@ -1,15 +1,18 @@
 import { langNamespace } from "@/constants/langNamespace"
 import { Button, Card, CardBody, CardHeader, Divider } from "@heroui/react"
 import { useTranslations } from "next-intl"
+import { usePasswordChangeStore } from "../_states/password-change.state"
 
 const SecurityCard = ({
 	title,
 	description,
 	actionText,
+	onClick,
 }: {
 	title: string
 	description: string
 	actionText: string
+	onClick?: () => void
 }) => {
 	return (
 		<div className="flex flex-col gap-2">
@@ -17,7 +20,7 @@ const SecurityCard = ({
 				<h3 className="font-semibold">{title}</h3>
 				<p className="text-slate-500">{description}</p>
 			</div>
-			<Button className="w-fit" variant="bordered">
+			<Button className="w-fit" variant="bordered" onPress={onClick}>
 				{actionText}
 			</Button>
 		</div>
@@ -26,6 +29,11 @@ const SecurityCard = ({
 
 export default function SettingsSecurity() {
 	const t = useTranslations(langNamespace.settings)
+	const { update: updatePassword } = usePasswordChangeStore.getState()
+
+	const onPasswordChange = () => {
+		updatePassword({ show: true })
+	}
 
 	return (
 		<Card>
@@ -38,6 +46,7 @@ export default function SettingsSecurity() {
 					title={t("security.password")}
 					description={t("security.passwordDescription")}
 					actionText={t("security.passwordChange")}
+					onClick={onPasswordChange}
 				/>
 
 				<Divider className="my-2" />
