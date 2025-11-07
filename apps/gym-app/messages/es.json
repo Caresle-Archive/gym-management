@@ -256,6 +256,7 @@
 		"security": {
 			"newPassword": "Nueva Contraseña",
 			"confirmPassword": "Confirmar Contraseña",
+			"deleteAccountWarning": "Esta acción es irreversible. Por favor confirma tu contraseña para proceder con la eliminación de tu cuenta.",
 			"password": "Contraseña",
 			"passwordDescription": "Cambia tu contraseña para mantener tu cuenta segura.",
 			"passwordChange": "Cambiar Contraseña",
