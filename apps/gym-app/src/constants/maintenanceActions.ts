@@ -29,6 +29,13 @@ export const maintenanceStatus = {
 	},
 } as const
 
+export const equipmentFilesModules = {
+	maintenanceQuickLogs: `equipment:${maintenanceStatus.quickLog.key}:files`,
+	maintenanceIssues: `equipment:${maintenanceStatus.issue.key}:files`,
+	maintenanceCompleted: `equipment:${maintenanceStatus.completed.key}:files`,
+	maintenanceScheduled: `equipment:${maintenanceStatus.scheduled.key}:files`,
+} as const
+
 export const maintenancePriorities = {
 	critical: {
 		key: "CRITICAL",
