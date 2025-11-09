@@ -1,3 +1,4 @@
+// TODO: Check adding a relative path for file storage where only the path after /files/ is returned
 export interface StorageResponse {
 	fileName: string
 	fileType: string
