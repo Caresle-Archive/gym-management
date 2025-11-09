@@ -46,16 +46,25 @@ const createEquipmentFile = async (
 		}
 
 		// Save the file on the storage
-		const fileData = storageService.uploadFile(
+		const fileData = await storageService.uploadFile(
 			file,
 			`equipment_history/${validated.data.equipmentId}/`,
 		)
+
+		if (!fileData) {
+			return apiResponse({
+				status: ResponseStatus.INTERNAL_SERVER_ERROR,
+				data: null,
+				message: "Failed to upload file",
+			})
+		}
 
 		// Save the file record in the database
 		const uploaded = await equipmentHistoryService.uploadImage({
 			id: "0",
 			...validated.data,
 			uploadedAt: validated.data.uploadedAt || new Date(),
+			fileUrl: fileData?.filePath || "",
 		})
 
 		return apiResponse({
@@ -69,7 +78,7 @@ const createEquipmentFile = async (
 	}
 }
 
-export async function DELETE(req: NextRequest, params: EquipmentHistoryParams) {
+export async function POST(req: NextRequest, params: EquipmentHistoryParams) {
 	return hasAccess(
 		PERMISSIONS.CREATE_EQUIPMENT_MAINTENANCE.name,
 		req,

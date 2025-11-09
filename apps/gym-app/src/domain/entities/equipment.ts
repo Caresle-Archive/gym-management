@@ -63,5 +63,6 @@ export interface EquipmentFile {
 	fileUrl: string
 	fileType: string
 	appModule: string
+	file?: File | null
 	uploadedAt: Date
 }

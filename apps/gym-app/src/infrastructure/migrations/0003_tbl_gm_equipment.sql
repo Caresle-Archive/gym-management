@@ -46,8 +46,8 @@ create table tbl_gm_equipment_files (
 	equipment_id int not null,
 	name varchar(255) not null,
 	file_path varchar(255) not null,
-	file_type varchar(20) not null,
-	app_module varchar(20) not null,
+	file_type varchar(255) not null,
+	app_module varchar(150) not null,
 	upload_date timestamp default current_timestamp,
 	foreign key (equipment_id) references tbl_gm_equipment(equipment_id) on delete cascade
 );

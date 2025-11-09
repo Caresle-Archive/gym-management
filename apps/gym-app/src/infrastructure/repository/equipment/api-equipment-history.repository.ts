@@ -2,7 +2,7 @@ import { ResponseStatus } from "@/constants/response-status"
 import { EquipmentFile, EquipmentHistory } from "@/domain/entities/equipment"
 import { EquipmentHistoryRepository } from "@/domain/repositories/equipment.repository"
 import { ApiResponse } from "@/helpers/api-response"
-import { axiosInstance } from "@/lib/axios"
+import { axiosInstance, axiosInstanceFormData } from "@/lib/axios"
 
 const url = "/v1/equipment/"
 
@@ -69,13 +69,17 @@ export class ApiEquipmentHistoryRepository
 
 	async uploadImage(fileData: EquipmentFile): Promise<boolean> {
 		try {
+			if (!fileData.file) return false
+
 			const formData = new FormData()
 			formData.append("fileName", fileData.fileName)
 			formData.append("fileUrl", fileData.fileUrl)
 			formData.append("fileType", fileData.fileType)
 			formData.append("appModule", fileData.appModule)
+			formData.append("equipmentId", fileData.equipmentId)
+			formData.append("file", fileData.file)
 
-			const response = await axiosInstance.post(
+			const response = await axiosInstanceFormData.post(
 				`${url}/${fileData.equipmentId}/history/0/files`,
 				formData,
 			)
