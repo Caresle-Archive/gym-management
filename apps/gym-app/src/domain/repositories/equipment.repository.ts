@@ -1,6 +1,7 @@
 import {
 	Equipment,
 	EquipmentCategory,
+	EquipmentFile,
 	EquipmentHistory,
 	EquipmentStatus,
 } from "../entities/equipment"
@@ -28,4 +29,10 @@ export interface EquipmentHistoryRepository {
 	getHistoryByEquipmentName(name: string): Promise<EquipmentHistory[]>
 	createHistory(history: EquipmentHistory): Promise<EquipmentHistory>
 	deleteHistory(id: string): Promise<void>
+	/**
+	 * This method save the record of the uploaded file in the database. For
+	 * saving the database in their corresponding storage, please use the corresponding `StorageService`.
+	 * @param { EquipmentFile } fileData
+	 */
+	uploadImage(fileData: EquipmentFile): Promise<boolean>
 }

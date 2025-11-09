@@ -1,4 +1,4 @@
-import { EquipmentHistory } from "@/domain/entities/equipment"
+import { EquipmentFile, EquipmentHistory } from "@/domain/entities/equipment"
 import { EquipmentHistoryRepository } from "@/domain/repositories/equipment.repository"
 
 export class EquipmentHistoryService {
@@ -14,5 +14,9 @@ export class EquipmentHistoryService {
 
 	deleteHistory(id: string) {
 		return this.equipmentHistoryRepository.deleteHistory(id)
+	}
+
+	uploadImage(fileData: EquipmentFile) {
+		return this.equipmentHistoryRepository.uploadImage(fileData)
 	}
 }
