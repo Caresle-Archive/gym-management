@@ -16,7 +16,6 @@ import { useState } from "react"
 import { useAuth } from "@/providers/auth-provider"
 import { useMutation } from "@tanstack/react-query"
 import { authConsumer } from "@/application/client/auth.client"
-import { redirect } from "next/navigation"
 import { useRouter } from "@/i18n/navigation"
 
 export default function DeleteAccountModal() {
