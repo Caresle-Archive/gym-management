@@ -9,3 +9,21 @@ export const langNamespace = Object.freeze({
 	dashboard: "Dashboard",
 	login: "Login",
 })
+
+export interface LanguageSupportItem {
+	key: string
+	label: string
+}
+
+export const LANGUAGE_SUPPORT = {
+	en: {
+		key: "en",
+		label: "English",
+	},
+	es: {
+		key: "es",
+		label: "Español",
+	},
+} as const
+
+export const DEFAULT_LANGUAGE = "en"
