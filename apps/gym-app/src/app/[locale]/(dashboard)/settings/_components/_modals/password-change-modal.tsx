@@ -2,6 +2,7 @@
 import Icons from "@/components/icons"
 import { langNamespace } from "@/constants/langNamespace"
 import {
+	addToast,
 	Button,
 	Input,
 	Modal,
@@ -13,6 +14,8 @@ import {
 import { useTranslations } from "next-intl"
 import { usePasswordChangeStore } from "../../_states/password-change.state"
 import { useState } from "react"
+import { useMutation } from "@tanstack/react-query"
+import { authConsumer } from "@/application/client/auth.client"
 
 export default function PasswordChangeModal() {
 	const { update, show } = usePasswordChangeStore(state => state)
@@ -22,6 +25,19 @@ export default function PasswordChangeModal() {
 
 	const [password, setPassword] = useState("")
 	const [confirmPassword, setConfirmPassword] = useState("")
+
+	const mut = useMutation({
+		mutationFn: () => authConsumer.changePassword(password),
+		onSuccess: (success: boolean) => {
+			if (!success) {
+				return
+			}
+
+			update({ show: false })
+			setPassword("")
+			setConfirmPassword("")
+		},
+	})
 
 	const RevealPasswordButton = () => {
 		return (
@@ -37,8 +53,15 @@ export default function PasswordChangeModal() {
 	}
 
 	const onConfirmPasswordChange = () => {
-		console.log(password)
-		console.log(confirmPassword)
+		if (password.trim() !== confirmPassword.trim()) {
+			addToast({
+				color: "danger",
+				title: "Passwords do not match",
+			})
+			return
+		}
+
+		mut.mutate()
 	}
 
 	return (

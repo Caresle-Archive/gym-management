@@ -13,4 +13,5 @@ export interface AuthRepository {
 	getUserSessions(userId: string): Promise<UserSession[]>
 	removeSession(sessionId: string): Promise<void>
 	deleteAccount(username: string, password: string): Promise<boolean>
+	changePassword(newPassword: string): Promise<boolean>
 }

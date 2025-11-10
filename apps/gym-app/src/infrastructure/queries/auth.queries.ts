@@ -41,4 +41,9 @@ export const queriesAuth = {
 		delete from tbl_gm_users
 		where user_id = $1
 	`,
+	changePassword: `
+		update tbl_gm_users
+		set password = $1
+		where user_id = $2
+	`,
 }

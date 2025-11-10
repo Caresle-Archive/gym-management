@@ -125,4 +125,20 @@ export class PostgreAuthRepository implements AuthRepository {
 			return false
 		}
 	}
+
+	async changePassword(newPassword: string): Promise<boolean> {
+		try {
+			const tokenData = await this.getTokenData()
+			if (!tokenData) return false
+
+			const hashPassword = encrypt(newPassword)
+
+			await pgQuery(queriesAuth.changePassword, [hashPassword, tokenData.id])
+
+			return true
+		} catch (error) {
+			console.error(error)
+			return false
+		}
+	}
 }
