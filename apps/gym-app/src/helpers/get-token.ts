@@ -2,7 +2,6 @@ import { COOKIES_KEYS } from "@/constants/cookiesKeys"
 import { TokenPayload } from "@/domain/entities/auth"
 import { verifyToken } from "@/lib/jwt"
 import { cookies } from "next/headers"
-import { NextRequest } from "next/server"
 
 /**
  * Helper function to get the token in the `hasAccess` function and every other api
