@@ -38,3 +38,29 @@ export async function POST(req: NextRequest) {
 		return generalErrorHandler(error)
 	}
 }
+
+export async function DELETE(req: NextRequest) {
+	try {
+		const json = await req.json()
+		const { username, password } = json
+
+		const deleted = await authService.deleteAccount(username, password)
+
+		if (!deleted) {
+			return apiResponse({
+				data: null,
+				status: ResponseStatus.FORBIDDEN,
+				message: "Invalid credentials",
+			})
+		}
+
+		return apiResponse({
+			data: null,
+			status: ResponseStatus.OK,
+			message: "Account deleted successfully",
+		})
+	} catch (error) {
+		console.error(error)
+		return generalErrorHandler(error)
+	}
+}
