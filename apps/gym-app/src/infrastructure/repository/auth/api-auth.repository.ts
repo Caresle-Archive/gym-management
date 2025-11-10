@@ -1,5 +1,10 @@
 import { ResponseStatus } from "@/constants/response-status"
-import { LoginCredentials, TokenPayload, User } from "@/domain/entities/auth"
+import {
+	LoginCredentials,
+	TokenPayload,
+	User,
+	UserSession,
+} from "@/domain/entities/auth"
 import { AuthRepository } from "@/domain/repositories/auth.repository"
 import { ApiResponse } from "@/helpers/api-response"
 import { axiosInstance } from "@/lib/axios"
@@ -61,5 +66,31 @@ export class ApiAuthRepository implements AuthRepository {
 
 	getTokenData(): Promise<TokenPayload | null> {
 		throw new Error("Method not implemented.")
+	}
+
+	async getUserSessions(userId: string): Promise<UserSession[]> {
+		try {
+			const response = await axiosInstance.get(`${url}/sessions`)
+			const apiResponse: ApiResponse<UserSession[]> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
+	async removeSession(sessionId: string): Promise<void> {
+		try {
+			await axiosInstance.delete(`${url}/sessions/${sessionId}`)
+		} catch (error) {
+			console.error(error)
+		}
 	}
 }
