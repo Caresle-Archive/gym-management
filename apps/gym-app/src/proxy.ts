@@ -5,8 +5,6 @@ import { cookies } from "next/headers"
 import { COOKIES_KEYS } from "./constants/cookiesKeys"
 import { LANGUAGE_SUPPORT } from "./constants/langNamespace"
 
-// const i18nMiddleware = createMiddleware(routing)
-
 export default async function proxy(req: NextRequest) {
 	const path = req.nextUrl.pathname
 	const cookieStore = await cookies()
@@ -14,11 +12,12 @@ export default async function proxy(req: NextRequest) {
 		cookieStore.get(COOKIES_KEYS.LANGUAGE_PREFERENCE)?.value ||
 		LANGUAGE_SUPPORT.en.key
 
-	if (!path.startsWith(`/${lang}/`)) {
+	if (!path.startsWith(`/${lang}`)) {
 		const newPath = new URL(
 			`/${lang}${path.replace(/^\/[a-zA-Z-]+\//, "/")}`,
 			req.url,
 		)
+
 		return NextResponse.redirect(newPath)
 	}
 
