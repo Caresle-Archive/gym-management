@@ -93,4 +93,24 @@ export class ApiAuthRepository implements AuthRepository {
 			console.error(error)
 		}
 	}
+
+	async deleteAccount(username: string, password: string): Promise<boolean> {
+		try {
+			const response = await axiosInstance.delete(`${url}/user`, {
+				data: { username, password },
+			})
+			const apiResponse: ApiResponse<void> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return false
+			}
+
+			return true
+		} catch (error) {
+			console.error(error)
+			return false
+		}
+	}
 }

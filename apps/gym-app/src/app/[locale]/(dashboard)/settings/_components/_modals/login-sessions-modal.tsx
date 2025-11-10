@@ -4,7 +4,6 @@ import { langNamespace } from "@/constants/langNamespace"
 import {
 	Button,
 	Chip,
-	Input,
 	Modal,
 	ModalBody,
 	ModalContent,

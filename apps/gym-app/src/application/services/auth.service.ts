@@ -34,4 +34,8 @@ export class AuthService {
 	async removeSession(sessionId: string): Promise<void> {
 		return this.authRepository.removeSession(sessionId)
 	}
+
+	async deleteAccount(username: string, password: string): Promise<boolean> {
+		return this.authRepository.deleteAccount(username, password)
+	}
 }
