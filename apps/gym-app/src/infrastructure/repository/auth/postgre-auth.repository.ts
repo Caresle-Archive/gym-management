@@ -109,4 +109,20 @@ export class PostgreAuthRepository implements AuthRepository {
 			console.error(error)
 		}
 	}
+
+	async deleteAccount(username: string, password: string): Promise<boolean> {
+		try {
+			const rows = (await pgQuery(queriesAuth.login, [username])) ?? []
+			const user = AuthMapper.fromRecord(rows?.[0] ?? {})
+
+			if (!compare(password, rows?.[0]?.password ?? "")) return false
+
+			await pgQuery(queriesAuth.deleteAccount, [user.id])
+
+			return true
+		} catch (error) {
+			console.error(error)
+			return false
+		}
+	}
 }

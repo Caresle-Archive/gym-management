@@ -37,4 +37,8 @@ export const queriesAuth = {
 		delete from tbl_gm_user_sessions
 		where user_session_id = $1
 	`,
+	deleteAccount: `
+		delete from tbl_gm_users
+		where user_id = $1
+	`,
 }
