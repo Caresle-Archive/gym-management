@@ -21,3 +21,11 @@ export interface User {
 	createdAt: Date | null
 	updatedAt: Date | null
 }
+
+export interface UserSession {
+	id: string
+	userId: string
+	username: string
+	sessionType: string
+	userAgent: string
+}

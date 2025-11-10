@@ -1,4 +1,4 @@
-import { User } from "@/domain/entities/auth"
+import { User, UserSession } from "@/domain/entities/auth"
 
 export class AuthMapper {
 	static fromJson(json: Record<string, any>): User {
@@ -20,6 +20,16 @@ export class AuthMapper {
 			role: record.role,
 			createdAt: record.created_at ? new Date(record.created_at) : null,
 			updatedAt: record.updated_at ? new Date(record.updated_at) : null,
+		}
+	}
+
+	static fromRecordToUserSession(record: Record<string, any>): UserSession {
+		return {
+			id: `${record.user_session_id}`,
+			username: record.username,
+			userId: `${record.user_id}`,
+			sessionType: record.session_type,
+			userAgent: record.user_agent,
 		}
 	}
 }

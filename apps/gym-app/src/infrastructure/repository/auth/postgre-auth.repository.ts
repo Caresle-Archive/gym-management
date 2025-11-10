@@ -1,4 +1,9 @@
-import { LoginCredentials, TokenPayload, User } from "@/domain/entities/auth"
+import {
+	LoginCredentials,
+	TokenPayload,
+	User,
+	UserSession,
+} from "@/domain/entities/auth"
 import { AuthRepository } from "@/domain/repositories/auth.repository"
 import { getToken } from "@/helpers/get-token"
 import { AuthMapper } from "@/infrastructure/mappers/auth.mapper"
@@ -77,6 +82,31 @@ export class PostgreAuthRepository implements AuthRepository {
 		} catch (error) {
 			console.error(error)
 			return null
+		}
+	}
+
+	async getUserSessions(userId: string): Promise<UserSession[]> {
+		try {
+			const rows = await pgQuery(queriesAuth.getUserSessions, [userId])
+
+			if (!rows) return []
+
+			const sessions: UserSession[] = rows.map((record: Record<string, any>) =>
+				AuthMapper.fromRecordToUserSession(record),
+			)
+
+			return sessions
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
+	async removeSession(sessionId: string): Promise<void> {
+		try {
+			await pgQuery(queriesAuth.removeSession, [sessionId])
+		} catch (error) {
+			console.error(error)
 		}
 	}
 }

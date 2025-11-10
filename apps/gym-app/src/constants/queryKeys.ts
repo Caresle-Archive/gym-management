@@ -14,4 +14,5 @@ export const queryKeys = {
 	maintenanceHistory: "maintenanceHistory",
 	invoices: "invoices",
 	invoiceSummary: "invoiceSummary",
+	userSessions: "userSessions",
 }

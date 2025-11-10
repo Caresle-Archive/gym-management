@@ -25,4 +25,16 @@ export const queriesAuth = {
 		left join tbl_gm_permissions p using(permission_id)
 		where u.user_id = $1
 	`,
+	getUserSessions: `
+		select
+			us.*,
+			u.username
+		from tbl_gm_user_sessions us
+		join tbl_gm_users u using(user_id)
+		where user_id = $1
+	`,
+	removeSession: `
+		delete from tbl_gm_user_sessions
+		where user_session_id = $1
+	`,
 }
