@@ -3,6 +3,7 @@ import { Button, Card, CardBody, CardHeader, Divider } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import { usePasswordChangeStore } from "../_states/password-change.state"
 import { useDeleteAccountStore } from "../_states/delete-account.state"
+import { useLoginSessionStore } from "../_states/view-login-sessions.state"
 
 const SecurityCard = ({
 	title,
@@ -32,6 +33,7 @@ export default function SettingsSecurity() {
 	const t = useTranslations(langNamespace.settings)
 	const { update: updatePassword } = usePasswordChangeStore.getState()
 	const { update: updateDeleteAccount } = useDeleteAccountStore.getState()
+	const { update: updateLoginSession } = useLoginSessionStore.getState()
 
 	const onPasswordChange = () => {
 		updatePassword({ show: true })
@@ -39,6 +41,10 @@ export default function SettingsSecurity() {
 
 	const onDeleteAccount = () => {
 		updateDeleteAccount({ show: true })
+	}
+
+	const onViewLoginSessions = () => {
+		updateLoginSession({ show: true })
 	}
 
 	return (
@@ -67,6 +73,7 @@ export default function SettingsSecurity() {
 					title={t("security.login")}
 					description={t("security.loginDescription")}
 					actionText={t("security.loginAction")}
+					onClick={onViewLoginSessions}
 				/>
 				<Divider className="my-2" />
 

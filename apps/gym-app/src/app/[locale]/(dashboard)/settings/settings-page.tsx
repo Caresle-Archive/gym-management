@@ -7,12 +7,14 @@ import SettingsContent from "./_components/settings-content"
 import { SettingsProvider } from "./_hooks/use-settings"
 import PasswordChangeModal from "./_components/_modals/password-change-modal"
 import DeleteAccountModal from "./_components/_modals/delete-account-modal"
+import LoginSessionModal from "./_components/_modals/login-sessions-modal"
 
 const Modals = () => {
 	return (
 		<>
 			<PasswordChangeModal />
 			<DeleteAccountModal />
+			<LoginSessionModal />
 		</>
 	)
 }
