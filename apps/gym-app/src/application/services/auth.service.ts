@@ -1,4 +1,9 @@
-import { LoginCredentials, TokenPayload, User } from "@/domain/entities/auth"
+import {
+	LoginCredentials,
+	TokenPayload,
+	User,
+	UserSession,
+} from "@/domain/entities/auth"
 import { AuthRepository } from "@/domain/repositories/auth.repository"
 
 export class AuthService {
@@ -20,5 +25,13 @@ export class AuthService {
 
 	async getTokenData(): Promise<TokenPayload | null> {
 		return this.authRepository.getTokenData()
+	}
+
+	async getUserSessions(userId: string): Promise<UserSession[]> {
+		return this.authRepository.getUserSessions(userId)
+	}
+
+	async removeSession(sessionId: string): Promise<void> {
+		return this.authRepository.removeSession(sessionId)
 	}
 }
