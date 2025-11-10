@@ -38,4 +38,8 @@ export class AuthService {
 	async deleteAccount(username: string, password: string): Promise<boolean> {
 		return this.authRepository.deleteAccount(username, password)
 	}
+
+	async changePassword(newPassword: string): Promise<boolean> {
+		return this.authRepository.changePassword(newPassword)
+	}
 }

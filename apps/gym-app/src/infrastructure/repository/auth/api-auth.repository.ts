@@ -113,4 +113,24 @@ export class ApiAuthRepository implements AuthRepository {
 			return false
 		}
 	}
+
+	async changePassword(newPassword: string): Promise<boolean> {
+		try {
+			const response = await axiosInstance.put(`${url}/user/password`, {
+				newPassword,
+			})
+			const apiResponse: ApiResponse<void> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return false
+			}
+
+			return true
+		} catch (error) {
+			console.error(error)
+			return false
+		}
+	}
 }
