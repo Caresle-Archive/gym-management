@@ -31,6 +31,7 @@ export default function DeleteAccountModal() {
 		mutationFn: () =>
 			authConsumer.deleteAccount(userdata?.username ?? "", password),
 		onSuccess: () => {
+			update({ show: false })
 			router.push("/login")
 		},
 	})
