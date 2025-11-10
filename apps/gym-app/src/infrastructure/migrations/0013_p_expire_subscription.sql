@@ -9,7 +9,7 @@ begin
 	from tbl_gm_subscriptions
 	where
 		end_date::date < current_date
-		and LOWER(status::text) <> 'lower';
+		and LOWER(status::text) <> 'expired';
 
 	create temp table temp_expired_autorenew AS
 	SELECT
