@@ -4,6 +4,7 @@ import Icons from "@/components/icons"
 import { appAnimations } from "@/constants/animations"
 import { langNamespace } from "@/constants/langNamespace"
 import {
+	equipmentFilesModules,
 	maintenanceIssueTypes,
 	maintenancePriorities,
 	maintenanceStatus,
@@ -14,10 +15,14 @@ import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { useMaintenanceMutation } from "../../_hooks/use-maintenance-mutation"
 import {
+	EquipmentFile,
 	EquipmentHistory,
 	EquipmentHistoryReportIssue,
 } from "@/domain/entities/equipment"
 import { useEquipmentMaintenanceStore } from "../../_states/equipment-maintenance.state"
+import FileUploader from "@/components/shared/file-uploader"
+import { useMutation } from "@tanstack/react-query"
+import { equipmentHistoryConsumer } from "@/application/client/equipment-history.client"
 
 const HeaderTitle = () => {
 	const tEquipment = useTranslations(langNamespace.equipment)
@@ -37,10 +42,16 @@ export default function MaintenanceIssueForm() {
 	const [selectedType, setSelectedType] = useState("")
 	const [selectedPriority, setSelectedPriority] = useState("")
 	const [description, setDescription] = useState("")
+	const [files, setFiles] = useState<File[]>([])
+	const isFilesEmpty = files.length === 0
 
 	const mut = useMaintenanceMutation()
+	const mutFiles = useMutation({
+		mutationFn: (data: EquipmentFile) =>
+			equipmentHistoryConsumer.uploadImage(data),
+	})
 
-	const onSubmit = () => {
+	const onSubmit = async () => {
 		const { item } = useEquipmentMaintenanceStore.getState()
 
 		if (!item || selectedPriority.length <= 0 || selectedType.length <= 0) {
@@ -69,7 +80,52 @@ export default function MaintenanceIssueForm() {
 			meta,
 		}
 
+		if (files.length > 0) {
+			const fileToUpload = files[0]
+			const file: EquipmentFile = {
+				fileName: fileToUpload.name,
+				fileType: fileToUpload.type,
+				fileUrl: "creating",
+				equipmentId: item.id,
+				appModule: equipmentFilesModules.maintenanceIssues,
+				id: "0",
+				uploadedAt: new Date(),
+				file: fileToUpload,
+			}
+			await mutFiles.mutateAsync(file)
+		}
+
 		mut.mutate(history)
+	}
+
+	const onDropFiles = (acceptedFiles: File[]) => {
+		setFiles(acceptedFiles)
+	}
+
+	const FileList = () => {
+		const onRemoveFile = (index: number) => {
+			setFiles(prevFiles => prevFiles.filter((_, i) => i !== index))
+		}
+
+		return (
+			<div>
+				{files.map((file, index) => (
+					<div
+						key={index}
+						className="flex items-center justify-between border border-neutral-200 p-2 rounded-lg"
+					>
+						{file.name}
+						<Button
+							isIconOnly
+							color="danger"
+							onPress={() => onRemoveFile(index)}
+						>
+							<Icons.Actions.Delete />
+						</Button>
+					</div>
+				))}
+			</div>
+		)
 	}
 
 	return (
@@ -118,7 +174,13 @@ export default function MaintenanceIssueForm() {
 					value={description}
 					onChange={e => setDescription(e.target.value)}
 				/>
-				<Button color="primary" onPress={onSubmit}>
+				{isFilesEmpty && <FileUploader onDrop={onDropFiles} />}
+				{!isFilesEmpty && <FileList />}
+				<Button
+					color="primary"
+					onPress={onSubmit}
+					isDisabled={mut.isPending || mutFiles.isPending}
+				>
 					{t("save")}
 				</Button>
 			</div>

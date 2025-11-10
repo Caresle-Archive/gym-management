@@ -28,3 +28,12 @@ export const equipmentHistoryValidator = z.object({
 	changeAt: z.nullable(z.date().optional()).default(null),
 	meta: z.any().optional().nullable().default(null),
 })
+
+export const equipmentFilesValidator = z.object({
+	equipmentId: z.string().min(1),
+	fileName: z.string().min(1),
+	fileUrl: z.string().min(1),
+	fileType: z.string().min(1),
+	appModule: z.string().min(1),
+	uploadedAt: z.nullable(z.date().optional()).default(null),
+})

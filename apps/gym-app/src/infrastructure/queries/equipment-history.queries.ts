@@ -28,4 +28,18 @@ export const queriesEquipmentHistory = {
             action_type = 'DELETED'
         where equipment_history_id = $1
     `,
+	createImageRecord: `
+        insert into tbl_gm_equipment_files (
+            equipment_id,
+            name,
+            file_path,
+            file_type,
+            app_module,
+            upload_date
+        )
+        values (
+            $1, $2, $3, $4, $5, CURRENT_TIMESTAMP
+        )
+        returning *
+    `,
 }

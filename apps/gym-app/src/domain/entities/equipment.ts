@@ -55,3 +55,14 @@ export interface EquipmentStatus {
 	status: string
 	total: number
 }
+
+export interface EquipmentFile {
+	id: string
+	equipmentId: string
+	fileName: string
+	fileUrl: string
+	fileType: string
+	appModule: string
+	file?: File | null
+	uploadedAt: Date
+}

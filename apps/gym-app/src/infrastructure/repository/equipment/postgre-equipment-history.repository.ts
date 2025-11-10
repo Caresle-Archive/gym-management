@@ -1,4 +1,4 @@
-import { EquipmentHistory } from "@/domain/entities/equipment"
+import { EquipmentFile, EquipmentHistory } from "@/domain/entities/equipment"
 import { EquipmentHistoryRepository } from "@/domain/repositories/equipment.repository"
 import { EquipmentHistoryMapper } from "@/infrastructure/mappers/equipment.mapper"
 import { queriesEquipmentHistory } from "@/infrastructure/queries/equipment-history.queries"
@@ -49,6 +49,25 @@ export class PostgreEquipmentHistoryRepository
 			await pgQuery(queriesEquipmentHistory.delete, [id])
 		} catch (error) {
 			console.error(error)
+		}
+	}
+
+	async uploadImage(fileData: EquipmentFile): Promise<boolean> {
+		try {
+			const row = (
+				await pgQuery(queriesEquipmentHistory.createImageRecord, [
+					fileData.equipmentId,
+					fileData.fileName,
+					fileData.fileUrl,
+					fileData.fileType,
+					fileData.appModule,
+				])
+			)?.[0]
+
+			return !!row
+		} catch (error) {
+			console.log(error)
+			return false
 		}
 	}
 }
