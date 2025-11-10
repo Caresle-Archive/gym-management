@@ -1,6 +1,6 @@
 "use client"
 import Icons from "@/components/icons"
-import { langNamespace } from "@/constants/langNamespace"
+import { langNamespace, LANGUAGE_SUPPORT } from "@/constants/langNamespace"
 import { queryKeys } from "@/constants/queryKeys"
 import {
 	Button,
@@ -17,6 +17,10 @@ import { useTranslations } from "next-intl"
 import { useSettings } from "../_hooks/use-settings"
 import { SettingsPreferences as SettingsPreferencesEntity } from "@/domain/entities/settings"
 import { settingsConsumer } from "@/application/client/settings.client"
+import {
+	getLanguagePreference,
+	saveLangaugePreference,
+} from "@/helpers/langauge-handler"
 
 export default function SettingsPreferences() {
 	const t = useTranslations(langNamespace.settings)
@@ -43,10 +47,16 @@ export default function SettingsPreferences() {
 		}))
 	}
 
-	const onSavePreferences = () => {
+	const onSavePreferences = async () => {
 		if (!settings) return
 
 		const { timezone, currency, language }: SettingsPreferencesEntity = settings
+
+		const currentLang = await getLanguagePreference()
+
+		if (currentLang !== language) {
+			await saveLangaugePreference(LANGUAGE_SUPPORT[language])
+		}
 
 		mut.mutate({
 			timezone,
