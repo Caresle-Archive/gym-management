@@ -78,4 +78,5 @@ create or replace view v_gm_subscriptions as (
 	from tbl_gm_subscriptions s
 	left join tbl_gm_memberships m using(membership_id)
 	left join tbl_gm_clients c using(client_id)
+    where s.status <> 'expired'
 );
