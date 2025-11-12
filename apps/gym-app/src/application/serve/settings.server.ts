@@ -1,6 +1,7 @@
-import { InMemorySettingsRepository } from "@/infrastructure/repository/settings/in-memory-settings.repository"
 import { SettingsService } from "../services/settings.service"
+import { PostgreSettingsRepository } from "@/infrastructure/repository/settings/postgre-settings.repository"
+import { PostgreAuthRepository } from "@/infrastructure/repository/auth/postgre-auth.repository"
 
 export const settingsService = new SettingsService(
-	new InMemorySettingsRepository(),
+	new PostgreSettingsRepository(new PostgreAuthRepository()),
 )
