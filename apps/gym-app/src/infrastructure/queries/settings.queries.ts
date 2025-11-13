@@ -8,9 +8,9 @@ export const queriesSettings = {
             u.is_push_notifications_enabled,
             u.is_weekly_report_enabled,
             u.is_payment_alert_enabled,
-            'email' email,
             usr.username name,
-            'phone' phone
+            usr.email email,
+            '' phone
             -- notifications
         FROM tbl_gm_settings s
         left join tbl_gm_settings_user u on u.user_id = $1
@@ -30,5 +30,11 @@ export const queriesSettings = {
         set default_currency = $1,
             timezone = $2
         where setting_id = 1;
+    `,
+	updateProfileByUserId: `
+        update tbl_gm_users
+        set username = $1,
+            email = $2
+        where user_id = $3;
     `,
 }

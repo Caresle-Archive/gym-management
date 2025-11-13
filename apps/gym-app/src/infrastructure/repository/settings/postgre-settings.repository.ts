@@ -39,7 +39,21 @@ export class PostgreSettingsRepository implements SettingsRepository {
 	}
 
 	async updateProfile(settingsProfile: SettingsProfile): Promise<Settings> {
-		throw new Error("Method not implemented.")
+		try {
+			const userId = await this.getAuthenticatedUserId()
+
+			await pgQuery(queriesSettings.updateProfileByUserId, [
+				settingsProfile.name,
+				settingsProfile.email,
+				// settingsProfile.phone,
+				userId,
+			])
+
+			return this.getAll()
+		} catch (error) {
+			console.error("Error updating profile:", error)
+			return {} as Settings
+		}
 	}
 
 	async updateNotifications(
