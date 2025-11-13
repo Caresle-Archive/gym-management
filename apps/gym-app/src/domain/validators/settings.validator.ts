@@ -3,7 +3,8 @@ import z from "zod"
 export const settingsProfileSchema = z.object({
 	name: z.string().min(1).max(255),
 	email: z.nullable(z.email()),
-	phone: z.nullable(z.string().min(1).max(255)),
+	phone: z.string().default(""),
+	// phone: z.nullable(z.string().min(1).max(255).default("")).default(null),
 })
 
 export const settingsNotificationsSchema = z.object({
