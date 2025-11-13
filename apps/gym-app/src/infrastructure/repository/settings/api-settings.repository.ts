@@ -1,4 +1,5 @@
 import { ResponseStatus } from "@/constants/response-status"
+import { MediaShare } from "@/domain/entities/media-share"
 import {
 	SettingsProfile,
 	SettingsNotifications,
@@ -114,5 +115,15 @@ export class ApiSettingsRepository implements SettingsRepository {
 			console.error(error)
 			return false
 		}
+	}
+
+	async getSharingOptions(): Promise<MediaShare[]> {
+		throw new Error("Method not implemented.")
+	}
+
+	async updateSharingOptions(
+		sharingOptions: MediaShare[],
+	): Promise<MediaShare[]> {
+		throw new Error("Method not implemented.")
 	}
 }

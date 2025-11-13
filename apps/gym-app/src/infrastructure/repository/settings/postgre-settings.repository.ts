@@ -1,3 +1,4 @@
+import { MediaShare } from "@/domain/entities/media-share"
 import {
 	Settings,
 	SettingsProfile,
@@ -8,6 +9,7 @@ import { SettingNotFoundError } from "@/domain/errors/general/setting-not-found.
 import { UnauthenticatedUserError } from "@/domain/errors/general/unauthenticated-user.error"
 import { AuthRepository } from "@/domain/repositories/auth.repository"
 import { SettingsRepository } from "@/domain/repositories/settings.repository"
+import { MediaShareMapper } from "@/infrastructure/mappers/media-share.mapper"
 import { SettingsMapper } from "@/infrastructure/mappers/settings.mapper"
 import { queriesSettings } from "@/infrastructure/queries/settings.queries"
 import { pgQuery } from "@/lib/pg"
@@ -95,5 +97,38 @@ export class PostgreSettingsRepository implements SettingsRepository {
 
 	async deleteAccount(): Promise<boolean> {
 		throw new Error("Method not implemented. Used the AuthRepository instead.")
+	}
+
+	async updateSharingOptions(
+		sharingOptions: MediaShare[],
+	): Promise<MediaShare[]> {
+		try {
+			for (const option of sharingOptions) {
+				await pgQuery(queriesSettings.updateMediaSharingOption, [
+					option.name,
+					option.enabled,
+					option.options,
+					option.id,
+				])
+			}
+
+			return this.getSharingOptions()
+		} catch (error) {
+			console.error("Error updating sharing options:", error)
+			return [] as MediaShare[]
+		}
+	}
+
+	async getSharingOptions(): Promise<MediaShare[]> {
+		try {
+			const rows = await pgQuery(queriesSettings.getMediaSharingOptions)
+
+			if (!rows) return []
+
+			return rows.map(row => MediaShareMapper.fromRecord(row))
+		} catch (error) {
+			console.error("Error fetching sharing options:", error)
+			return [] as MediaShare[]
+		}
 	}
 }

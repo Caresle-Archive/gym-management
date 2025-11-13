@@ -1,3 +1,4 @@
+import { MediaShare } from "../entities/media-share"
 import {
 	Settings,
 	SettingsNotifications,
@@ -13,4 +14,6 @@ export interface SettingsRepository {
 	): Promise<Settings>
 	updatePreferences(settingsPreferences: SettingsPreferences): Promise<Settings>
 	deleteAccount(): Promise<boolean>
+	getSharingOptions(): Promise<MediaShare[]>
+	updateSharingOptions(sharingOptions: MediaShare[]): Promise<MediaShare[]>
 }
