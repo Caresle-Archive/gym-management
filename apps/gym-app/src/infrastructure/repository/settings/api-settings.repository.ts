@@ -118,12 +118,44 @@ export class ApiSettingsRepository implements SettingsRepository {
 	}
 
 	async getSharingOptions(): Promise<MediaShare[]> {
-		throw new Error("Method not implemented.")
+		try {
+			console.log("get sharing options")
+			const response = await axiosInstance.get(`${url}/sharing-media`)
+			const apiResponse: ApiResponse<MediaShare[]> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
+		}
 	}
 
 	async updateSharingOptions(
 		sharingOptions: MediaShare[],
 	): Promise<MediaShare[]> {
-		throw new Error("Method not implemented.")
+		try {
+			const response = await axiosInstance.put(
+				`${url}/sharing-media`,
+				sharingOptions,
+			)
+			const apiResponse: ApiResponse<MediaShare[]> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
+		}
 	}
 }
