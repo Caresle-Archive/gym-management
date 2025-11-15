@@ -245,7 +245,11 @@
 				"title": "Invoice Sharing Options",
 				"senderEmail": "Sender Email",
 				"smtpServer": "SMTP Server",
-				"smtpPort": "SMTP Port"
+				"smtpPort": "SMTP Port",
+				"apiKey": "API Key",
+				"telegramBotToken": "Bot Token",
+				"phoneNumber": "Phone Number",
+				"accountSid": "Account SID"
 			}
 		},
 		"notifications": {

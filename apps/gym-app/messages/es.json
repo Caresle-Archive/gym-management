@@ -245,7 +245,11 @@
 				"title": "Opciones para compartir Facturas",
 				"senderEmail": "Correo Electrónico del Remitente",
 				"smtpServer": "Servidor SMTP",
-				"smtpPort": "Puerto SMTP"
+				"smtpPort": "Puerto SMTP",
+				"apiKey": "API Key",
+				"telegramBotToken": "Bot Token",
+				"phoneNumber": "Número de Teléfono",
+				"accountSid": "Account SID"
 			}
 		},
 		"notifications": {

@@ -12,27 +12,40 @@ import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { useSharingMediaStore } from "../../../_states/sharing-media.state"
 import EmailOptionSection, {
-	EmailOptionSectionRef,
+	EmailOptionDataRef,
 } from "./sharing-options/email-option-section"
 import { shareMediaOptionsMap } from "@/constants/shareMediaOptions"
-import WhatsappOptionSection from "./sharing-options/whatsapp-option-section"
-import TelegramOptionSection from "./sharing-options/telegram-option-section"
+import WhatsappOptionSection, {
+	WhatsappOptionDataRef,
+} from "./sharing-options/whatsapp-option-section"
+import TelegramOptionSection, {
+	TelegramOptionDataRef,
+} from "./sharing-options/telegram-option-section"
 import { useRef } from "react"
+
+export interface SharingOptionData<T> {
+	getData: () => T
+	validate: () => boolean
+}
 
 const RenderOptionSection = ({
 	optionType,
 	emailRef,
+	whatsappRef,
+	telegramRef,
 }: {
 	optionType: string
-	emailRef: React.Ref<EmailOptionSectionRef>
+	emailRef: React.Ref<SharingOptionData<EmailOptionDataRef>>
+	whatsappRef: React.Ref<SharingOptionData<WhatsappOptionDataRef>>
+	telegramRef: React.Ref<SharingOptionData<TelegramOptionDataRef>>
 }) => {
 	switch (optionType) {
 		case shareMediaOptionsMap.email.type:
 			return <EmailOptionSection ref={emailRef} />
 		case shareMediaOptionsMap.whatsapp.type:
-			return <WhatsappOptionSection />
+			return <WhatsappOptionSection ref={whatsappRef} />
 		case shareMediaOptionsMap.telegram.type:
-			return <TelegramOptionSection />
+			return <TelegramOptionSection ref={telegramRef} />
 		default:
 			return <div>Option not supported yet</div>
 	}
@@ -47,13 +60,18 @@ export default function SharingOptionModal() {
 
 	const optionType = item?.name?.toLowerCase()
 
-	const refEmailSection = useRef<EmailOptionSectionRef>(null)
+	const refEmailSection = useRef<SharingOptionData<EmailOptionDataRef>>(null)
+	const refWhatsappSection =
+		useRef<SharingOptionData<WhatsappOptionDataRef>>(null)
+	const refTelegramSection =
+		useRef<SharingOptionData<TelegramOptionDataRef>>(null)
 
 	const onSave = () => {
 		console.log("save preferences")
 		console.log(optionType)
 
-		refEmailSection.current?.getData()
+		const data = refEmailSection.current?.getData()
+		console.log(data)
 	}
 
 	return (
@@ -71,6 +89,8 @@ export default function SharingOptionModal() {
 					<RenderOptionSection
 						optionType={optionType || ""}
 						emailRef={refEmailSection}
+						whatsappRef={refWhatsappSection}
+						telegramRef={refTelegramSection}
 					/>
 				</ModalBody>
 				<ModalFooter>
