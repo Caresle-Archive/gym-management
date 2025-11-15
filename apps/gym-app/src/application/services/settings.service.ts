@@ -1,3 +1,4 @@
+import { MediaShare } from "@/domain/entities/media-share"
 import {
 	Settings,
 	SettingsNotifications,
@@ -30,5 +31,13 @@ export class SettingsService {
 
 	deleteAccount(): Promise<boolean> {
 		return this.settingsRepository.deleteAccount()
+	}
+
+	getSharingOptions(): Promise<MediaShare[]> {
+		return this.settingsRepository.getSharingOptions()
+	}
+
+	updateSharingOptions(sharingOptions: MediaShare[]): Promise<MediaShare[]> {
+		return this.settingsRepository.updateSharingOptions(sharingOptions)
 	}
 }

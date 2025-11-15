@@ -37,4 +37,16 @@ export const queriesSettings = {
             email = $2
         where user_id = $3;
     `,
+	getMediaSharingOptions: `
+        SELECT
+            *
+        FROM tbl_gm_media_share_settings
+    `,
+	updateMediaSharingOption: `
+        update tbl_gm_media_share_settings
+        set name = $1,
+            enabled = $2,
+            options = $3
+        where media_share_id = $4;
+    `,
 }

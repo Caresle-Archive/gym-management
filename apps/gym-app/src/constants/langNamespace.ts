@@ -5,6 +5,7 @@ export const langNamespace = Object.freeze({
 	equipment: "Equipment",
 	settings: "Settings",
 	settingsTemplate: "Settings.invoicing.templateModal",
+	settingsSharingOptions: "Settings.invoicing.sharingOptionsModal",
 	navigation: "Navigation",
 	dashboard: "Dashboard",
 	login: "Login",

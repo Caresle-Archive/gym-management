@@ -1,4 +1,5 @@
 import { ResponseStatus } from "@/constants/response-status"
+import { MediaShare } from "@/domain/entities/media-share"
 import {
 	SettingsProfile,
 	SettingsNotifications,
@@ -113,6 +114,48 @@ export class ApiSettingsRepository implements SettingsRepository {
 		} catch (error) {
 			console.error(error)
 			return false
+		}
+	}
+
+	async getSharingOptions(): Promise<MediaShare[]> {
+		try {
+			console.log("get sharing options")
+			const response = await axiosInstance.get(`${url}/sharing-media`)
+			const apiResponse: ApiResponse<MediaShare[]> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
+	async updateSharingOptions(
+		sharingOptions: MediaShare[],
+	): Promise<MediaShare[]> {
+		try {
+			const response = await axiosInstance.put(
+				`${url}/sharing-media`,
+				sharingOptions,
+			)
+			const apiResponse: ApiResponse<MediaShare[]> = response.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
 		}
 	}
 }
