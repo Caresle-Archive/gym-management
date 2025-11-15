@@ -227,6 +227,8 @@
 			"sharingOptions": "Sharing Options",
 			"brandingAppearance": "Branding & Appearance",
 			"preview": "Preview",
+			"enable": "Enable",
+			"disable": "Disable",
 			"templateModal": {
 				"title": "Invoice Template",
 				"primaryColor": "Primary Color",
@@ -238,6 +240,12 @@
 				"companyPhone": "Company Phone",
 				"fontFamily": "Font Family",
 				"fontSize": "Font Size"
+			},
+			"sharingOptionsModal": {
+				"title": "Invoice Sharing Options",
+				"senderEmail": "Sender Email",
+				"smtpServer": "SMTP Server",
+				"smtpPort": "SMTP Port"
 			}
 		},
 		"notifications": {

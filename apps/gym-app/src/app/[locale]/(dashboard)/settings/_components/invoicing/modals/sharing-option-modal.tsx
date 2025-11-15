@@ -11,11 +11,50 @@ import {
 import { useTranslations } from "next-intl"
 import { langNamespace } from "@/constants/langNamespace"
 import { useSharingMediaStore } from "../../../_states/sharing-media.state"
+import EmailOptionSection, {
+	EmailOptionSectionRef,
+} from "./sharing-options/email-option-section"
+import { shareMediaOptionsMap } from "@/constants/shareMediaOptions"
+import WhatsappOptionSection from "./sharing-options/whatsapp-option-section"
+import TelegramOptionSection from "./sharing-options/telegram-option-section"
+import { useRef } from "react"
+
+const RenderOptionSection = ({
+	optionType,
+	emailRef,
+}: {
+	optionType: string
+	emailRef: React.Ref<EmailOptionSectionRef>
+}) => {
+	switch (optionType) {
+		case shareMediaOptionsMap.email.type:
+			return <EmailOptionSection ref={emailRef} />
+		case shareMediaOptionsMap.whatsapp.type:
+			return <WhatsappOptionSection />
+		case shareMediaOptionsMap.telegram.type:
+			return <TelegramOptionSection />
+		default:
+			return <div>Option not supported yet</div>
+	}
+}
 
 export default function SharingOptionModal() {
-	const { update, show } = useSharingMediaStore(state => state)
+	const { update, show, item, closeModal } = useSharingMediaStore(
+		state => state,
+	)
 	const t = useTranslations()
-	const tTemplate = useTranslations(langNamespace.settingsTemplate)
+	const tSharingOptions = useTranslations(langNamespace.settingsSharingOptions)
+
+	const optionType = item?.name?.toLowerCase()
+
+	const refEmailSection = useRef<EmailOptionSectionRef>(null)
+
+	const onSave = () => {
+		console.log("save preferences")
+		console.log(optionType)
+
+		refEmailSection.current?.getData()
+	}
 
 	return (
 		<Modal
@@ -26,14 +65,19 @@ export default function SharingOptionModal() {
 			<ModalContent>
 				<ModalHeader className="flex items-center gap-2">
 					<Icons.Misc.Users />
-					{tTemplate("title")}
+					{tSharingOptions("title")}
 				</ModalHeader>
-				<ModalBody>DYNAMIC FORM</ModalBody>
+				<ModalBody>
+					<RenderOptionSection
+						optionType={optionType || ""}
+						emailRef={refEmailSection}
+					/>
+				</ModalBody>
 				<ModalFooter>
-					<Button variant="ghost" onPress={() => update({ show: false })}>
+					<Button variant="ghost" onPress={closeModal}>
 						{t("cancel")}
 					</Button>
-					<Button color="primary" onPress={() => {}}>
+					<Button color="primary" onPress={onSave}>
 						{t("save")}
 					</Button>
 				</ModalFooter>

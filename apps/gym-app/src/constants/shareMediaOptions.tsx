@@ -28,4 +28,4 @@ export const shareMediaOptionsMap = {
 	email: emailOption,
 	whatsapp: whatsappOption,
 	telegram: telegramOption,
-}
+} as const

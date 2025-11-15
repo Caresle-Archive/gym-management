@@ -227,6 +227,8 @@
 			"sharingOptions": "Opciones de Compartición",
 			"brandingAppearance": "Marca y Apariencia",
 			"preview": "Vista Previa",
+			"enable": "Habilitar",
+			"disable": "Deshabilitar",
 			"templateModal": {
 				"title": "Plantilla de Factura",
 				"primaryColor": "Color principal",
@@ -238,6 +240,12 @@
 				"companyPhone": "Teléfono de la Empresa",
 				"fontFamily": "Tipografía",
 				"fontSize": "Tamaño de Fuente"
+			},
+			"sharingOptionsModal": {
+				"title": "Opciones para compartir Facturas",
+				"senderEmail": "Correo Electrónico del Remitente",
+				"smtpServer": "Servidor SMTP",
+				"smtpPort": "Puerto SMTP"
 			}
 		},
 		"notifications": {

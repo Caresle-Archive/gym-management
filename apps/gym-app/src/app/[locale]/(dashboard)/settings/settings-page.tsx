@@ -8,6 +8,7 @@ import { SettingsProvider } from "./_hooks/use-settings"
 import PasswordChangeModal from "./_components/_modals/password-change-modal"
 import DeleteAccountModal from "./_components/_modals/delete-account-modal"
 import LoginSessionModal from "./_components/_modals/login-sessions-modal"
+import SharingOptionModal from "./_components/invoicing/modals/sharing-option-modal"
 
 const Modals = () => {
 	return (
@@ -15,6 +16,7 @@ const Modals = () => {
 			<PasswordChangeModal />
 			<DeleteAccountModal />
 			<LoginSessionModal />
+			<SharingOptionModal />
 		</>
 	)
 }
