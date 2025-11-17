@@ -15,8 +15,15 @@ import TemplateSelect from "./invoicing/template-select"
 import PreviewInvoicingSettings from "./invoicing/preview-invoicing-settings"
 import { useState } from "react"
 import ColorPicker from "./invoicing/color-picker"
+import {
+	SettingsTemplateProvider,
+	useSettingsTemplate,
+} from "../_hooks/use-settings-template"
+import Icons from "@/components/icons"
 
 const InvoicingActions = () => {
+	const { templates } = useSettingsTemplate()
+
 	return (
 		<div className="flex items-center gap-2 px-2">
 			<TemplateSelect />
@@ -52,21 +59,16 @@ const BrandingAppearanceOptions = () => {
 	)
 }
 
-export default function SettingsInvoicing() {
+const Content = () => {
 	const t = useTranslations(langNamespace.settings)
 	const tTemplate = useTranslations(langNamespace.settingsTemplate)
+	const { templates } = useSettingsTemplate()
 
-	return (
-		<Card className="flex flex-col overflow-y-auto">
-			{/* Modals */}
-			<TemplateInvoicingModal />
+	const isTemplateEmpty = templates.length === 0
 
-			<CardHeader className="flex flex-col items-start">
-				<h3 className="font-semibold">{t("invoicing.title")}</h3>
-				<p className="text-slate-500">{t("invoicing.description")}</p>
-			</CardHeader>
-			<CardBody className="flex flex-col overflow-y-auto">
-				<InvoicingActions />
+	const GeneralForm = () => {
+		return (
+			<>
 				<div className="flex gap-2 p-2 flex-col">
 					<Input
 						placeholder={tTemplate("companyName")}
@@ -88,7 +90,37 @@ export default function SettingsInvoicing() {
 						<PreviewInvoicingSettings />
 					</div>
 				</div>
+			</>
+		)
+	}
+
+	return (
+		<Card className="flex flex-col overflow-y-auto">
+			{/* Modals */}
+			<TemplateInvoicingModal />
+
+			<CardHeader className="flex flex-col items-start">
+				<h3 className="font-semibold">{t("invoicing.title")}</h3>
+				<p className="text-slate-500">{t("invoicing.description")}</p>
+			</CardHeader>
+			<CardBody className="flex flex-col overflow-y-auto">
+				<InvoicingActions />
+				{isTemplateEmpty && (
+					<div className="flex items-center justify-center gap-2 text-neutral-500 bg-neutral-100 rounded-lg min-h-[200px] mt-2 flex-col font-semibold">
+						<Icons.Misc.HelpCircle className="size-20" />
+						<p>Please create a template to continue</p>
+					</div>
+				)}
+				{!isTemplateEmpty && <GeneralForm />}
 			</CardBody>
 		</Card>
+	)
+}
+
+export default function SettingsInvoicing() {
+	return (
+		<SettingsTemplateProvider>
+			<Content />
+		</SettingsTemplateProvider>
 	)
 }
