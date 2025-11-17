@@ -16,4 +16,5 @@ export const queryKeys = {
 	invoiceSummary: "invoiceSummary",
 	userSessions: "userSessions",
 	sharingMedia: "sharingMedia",
+	templates: "templates",
 }
