@@ -18,8 +18,32 @@ export class PostgreTemplateRepository implements TemplateRepository {
         `
 	}
 
-	createTemplate(template: Omit<Template, "id">): Promise<Template> {
-		throw new Error("Method not implemented.")
+	async createTemplate(template: Omit<Template, "id">): Promise<Template> {
+		const emptyTemplate: Template = {
+			content: "",
+			id: "",
+			name: template.name,
+			metadata: null,
+		}
+		try {
+			const headerRow = await pgQuery(queriesTemplate.createTemplateHeader, [
+				template.name,
+			])
+
+			if (!headerRow) return emptyTemplate
+
+			const createdHeader = TemplateMapper.fromRecord(headerRow[0])
+
+			await pgQuery(queriesTemplate.createTemplateDetail, [
+				createdHeader.id,
+				"Default Detail",
+			])
+
+			return createdHeader
+		} catch (error) {
+			console.error("Error creating template:", error)
+			return emptyTemplate
+		}
 	}
 
 	updateTemplate(template: Template): Promise<Template> {

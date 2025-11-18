@@ -7,19 +7,46 @@ const url = "/v1/templates"
 
 export class ApiTemplateRepository implements TemplateRepository {
 	convertTemplateToString(template: Template): Promise<string> {
-		throw new Error("Method not implemented.")
+		throw new Error("Method not allowed in API repository.")
 	}
 
-	createTemplate(template: Omit<Template, "id">): Promise<Template> {
-		throw new Error("Method not implemented.")
+	async createTemplate(template: Omit<Template, "id">): Promise<Template> {
+		try {
+			const response = await axiosInstance.post(url, template)
+			const apiResponse: ApiResponse<Template> = response.data
+
+			return apiResponse.data as Template
+		} catch (error) {
+			console.error("Error creating template via API:", error)
+			return template as Template
+		}
 	}
 
-	updateTemplate(template: Template): Promise<Template> {
-		throw new Error("Method not implemented.")
+	async updateTemplate(template: Template): Promise<Template> {
+		try {
+			const response = await axiosInstance.put(
+				`${url}/${template.id}`,
+				template,
+			)
+			const apiResponse: ApiResponse<Template> = response.data
+
+			return apiResponse.data as Template
+		} catch (error) {
+			console.error("Error updating template via API:", error)
+			return template
+		}
 	}
 
-	getTemplateById(id: string): Promise<Template | null> {
-		throw new Error("Method not implemented.")
+	async getTemplateById(id: string): Promise<Template | null> {
+		try {
+			const response = await axiosInstance.get(`${url}/${id}`)
+			const apiResponse: ApiResponse<Template> = response.data
+
+			return apiResponse.data || null
+		} catch (error) {
+			console.error("Error fetching template from API:", error)
+			return null
+		}
 	}
 
 	async getAllTemplates(): Promise<Template[]> {
@@ -34,7 +61,12 @@ export class ApiTemplateRepository implements TemplateRepository {
 		}
 	}
 
-	deleteTemplate(id: string): Promise<void> {
-		throw new Error("Method not implemented.")
+	async deleteTemplate(id: string): Promise<void> {
+		try {
+			const response = await axiosInstance.delete(`${url}/${id}`)
+			const apiResponse: ApiResponse<null> = response.data
+		} catch (error) {
+			console.error("Error deleting template via API:", error)
+		}
 	}
 }

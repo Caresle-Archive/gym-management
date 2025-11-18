@@ -14,5 +14,5 @@ export interface Template {
 	id: string
 	name: string
 	content: string
-	metadata: TemplateMetadata
+	metadata: TemplateMetadata | null
 }

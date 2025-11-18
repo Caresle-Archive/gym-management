@@ -11,4 +11,20 @@ export class TemplateService {
 	async getTemplateById(id: string): Promise<Template | null> {
 		return this.templateRepository.getTemplateById(id)
 	}
+
+	async createTemplate(template: Omit<Template, "id">): Promise<Template> {
+		return this.templateRepository.createTemplate(template)
+	}
+
+	async updateTemplate(template: Template): Promise<Template> {
+		return this.templateRepository.updateTemplate(template)
+	}
+
+	async deleteTemplate(id: string): Promise<void> {
+		return this.templateRepository.deleteTemplate(id)
+	}
+
+	async convertTemplateToString(template: Template): Promise<string> {
+		return this.templateRepository.convertTemplateToString(template)
+	}
 }
