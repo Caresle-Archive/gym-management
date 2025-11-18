@@ -9,11 +9,13 @@ import { createContext, useContext, useState } from "react"
 interface SettingsTemplateProps {
 	templates: Template[]
 	selectedTemplateId: string
+	setSelectedTemplateId: (id: string) => void
 }
 
 const SettingsTemplateContext = createContext<SettingsTemplateProps>({
 	templates: [],
 	selectedTemplateId: "",
+	setSelectedTemplateId: () => {},
 })
 
 export const useSettingsTemplate = () => useContext(SettingsTemplateContext)
@@ -35,6 +37,7 @@ export const SettingsTemplateProvider = ({
 	const value: SettingsTemplateProps = {
 		templates,
 		selectedTemplateId,
+		setSelectedTemplateId,
 	}
 
 	return (

@@ -62,9 +62,10 @@ const BrandingAppearanceOptions = () => {
 const Content = () => {
 	const t = useTranslations(langNamespace.settings)
 	const tTemplate = useTranslations(langNamespace.settingsTemplate)
-	const { templates } = useSettingsTemplate()
+	const { templates, selectedTemplateId } = useSettingsTemplate()
 
 	const isTemplateEmpty = templates.length === 0
+	const isValidTemplateSelected = selectedTemplateId.trim().length > 0
 
 	const GeneralForm = () => {
 		return (
@@ -111,7 +112,13 @@ const Content = () => {
 						<p>Please create a template to continue</p>
 					</div>
 				)}
-				{!isTemplateEmpty && <GeneralForm />}
+				{!isTemplateEmpty && isValidTemplateSelected && <GeneralForm />}
+				{!isTemplateEmpty && !isValidTemplateSelected && (
+					<div className="flex items-center justify-center gap-2 text-warning bg-warning-100 rounded-lg min-h-[200px] mt-2 flex-col font-semibold">
+						<Icons.Misc.Warning className="size-20" />
+						<p>Please select a template to continue</p>
+					</div>
+				)}
 			</CardBody>
 		</Card>
 	)

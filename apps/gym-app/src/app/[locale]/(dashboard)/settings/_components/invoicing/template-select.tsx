@@ -5,7 +5,8 @@ import { useSettingsTemplate } from "../../_hooks/use-settings-template"
 
 export default function TemplateSelect() {
 	const { openModal } = useInvocingSettingsStore.getState()
-	const { templates, selectedTemplateId } = useSettingsTemplate()
+	const { templates, selectedTemplateId, setSelectedTemplateId } =
+		useSettingsTemplate()
 
 	const onEdit = () => {
 		openModal()
@@ -15,7 +16,14 @@ export default function TemplateSelect() {
 
 	return (
 		<>
-			<Select label="Template" size="sm" selectedKeys={[selectedTemplateId]}>
+			<Select
+				label="Template"
+				size="sm"
+				selectedKeys={[selectedTemplateId]}
+				onSelectionChange={key => {
+					setSelectedTemplateId((key.currentKey as string) || "")
+				}}
+			>
 				{templates.map(template => (
 					<SelectItem key={template.id}>{template.name}</SelectItem>
 				))}
