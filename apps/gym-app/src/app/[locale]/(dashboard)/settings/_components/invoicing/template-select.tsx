@@ -1,15 +1,19 @@
-import Icons from "@/components/icons"
 import { Button, Select, SelectItem } from "@heroui/react"
-import { useInvocingSettingsStore } from "../../_states/invocing-settings.state"
 import { useSettingsTemplate } from "../../_hooks/use-settings-template"
 
 export default function TemplateSelect() {
-	const { openModal } = useInvocingSettingsStore.getState()
-	const { templates, selectedTemplateId, setSelectedTemplateId } =
-		useSettingsTemplate()
+	const {
+		templates,
+		selectedTemplateId,
+		setSelectedTemplateId,
+		templateItem,
+		onChangeTemplateItem,
+	} = useSettingsTemplate()
+
+	const isValidTemplateSelected = selectedTemplateId.trim().length > 0
 
 	const onEdit = () => {
-		openModal()
+		console.log(templateItem)
 	}
 
 	if (templates.length === 0) return <></>
@@ -17,20 +21,27 @@ export default function TemplateSelect() {
 	return (
 		<>
 			<Select
+				isClearable
 				label="Template"
 				size="sm"
 				selectedKeys={[selectedTemplateId]}
 				onSelectionChange={key => {
 					setSelectedTemplateId((key.currentKey as string) || "")
+					const selected = templates.find(
+						t => t.id === (key.currentKey as string),
+					)
+					onChangeTemplateItem(selected || null)
 				}}
 			>
 				{templates.map(template => (
 					<SelectItem key={template.id}>{template.name}</SelectItem>
 				))}
 			</Select>
-			<Button isIconOnly onPress={onEdit}>
-				<Icons.Actions.Edit />
-			</Button>
+			{isValidTemplateSelected && (
+				<Button onPress={onEdit} color="secondary" variant="flat">
+					Save
+				</Button>
+			)}
 		</>
 	)
 }
