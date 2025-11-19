@@ -27,7 +27,7 @@ export default function ColorPicker({
 				type="color"
 				className="w-40"
 				value={value ?? ""}
-				onChange={e => onChange?.(e.target.value)}
+				onChange={e => onChangeDelayed?.(e.target.value)}
 			/>
 			<Input
 				placeholder={label}

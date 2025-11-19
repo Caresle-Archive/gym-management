@@ -119,7 +119,6 @@ export class ApiSettingsRepository implements SettingsRepository {
 
 	async getSharingOptions(): Promise<MediaShare[]> {
 		try {
-			console.log("get sharing options")
 			const response = await axiosInstance.get(`${url}/sharing-media`)
 			const apiResponse: ApiResponse<MediaShare[]> = response.data
 
