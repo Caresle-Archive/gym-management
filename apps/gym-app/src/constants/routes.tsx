@@ -46,6 +46,13 @@ export const routes: AppRoute[] = [
 		readPermission: PERMISSIONS.READ_EQUIPMENT.name,
 	},
 	{
+		name: "Users",
+		path: "/users",
+		icon: <Icons.Misc.Users />,
+		show: true,
+		readPermission: PERMISSIONS.READ_SETTINGS.name,
+	},
+	{
 		name: "Settings",
 		path: "/settings",
 		icon: <Icons.Navbar.Settings />,
