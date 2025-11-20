@@ -1,6 +1,5 @@
 import { langNamespace } from "@/constants/langNamespace"
 import { useTranslations } from "next-intl"
-import { useState } from "react"
 import ColorPicker from "./color-picker"
 import { Divider, Input, Textarea } from "@heroui/react"
 import { useSettingsTemplate } from "../../_hooks/use-settings-template"
