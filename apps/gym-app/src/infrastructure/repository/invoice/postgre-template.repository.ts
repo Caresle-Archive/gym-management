@@ -46,8 +46,30 @@ export class PostgreTemplateRepository implements TemplateRepository {
 		}
 	}
 
-	updateTemplate(template: Template): Promise<Template> {
-		throw new Error("Method not implemented.")
+	async updateTemplate(template: Template): Promise<Template> {
+		try {
+			const updatedMetadata = (
+				await pgQuery(queriesTemplate.updateTemplateDetail, [
+					template.metadata?.primaryColor || "#000000",
+					template.metadata?.secondaryColor || "#ffffff",
+					template.metadata?.fontFamily || "sans-serif",
+					template.metadata?.logoUrl || null,
+					template.metadata?.companyName || null,
+					template.metadata?.companyAddress || null,
+					template.metadata?.companyPhone || null,
+					template.metadata?.companyEmail || null,
+					template.id,
+				])
+			)?.[0]
+
+			if (!updatedMetadata) return template
+
+			const newTemplate = await this.getTemplateById(template.id)
+			return newTemplate || template
+		} catch (error) {
+			console.error("Error updating template:", error)
+			return template
+		}
 	}
 
 	async getTemplateById(id: string): Promise<Template | null> {
