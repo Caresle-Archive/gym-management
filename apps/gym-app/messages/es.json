@@ -315,5 +315,10 @@
 		"noUpcomingPayments": "No se encontraron próximos pagos",
 		"loadingUpcomingPayments": "Cargando próximos pagos...",
 		"loadingRecentActivity": "Cargando actividad reciente..."
+	},
+	"Users": {
+		"title": "Usuarios",
+		"description": "Gestiona los usuarios de la aplicación y sus roles.",
+		"addUser": "Agregar Usuario"
 	}
 }

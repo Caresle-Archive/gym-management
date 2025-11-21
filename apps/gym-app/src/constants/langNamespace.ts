@@ -9,6 +9,7 @@ export const langNamespace = Object.freeze({
 	navigation: "Navigation",
 	dashboard: "Dashboard",
 	login: "Login",
+	users: "Users",
 })
 
 export interface LanguageSupportItem {
