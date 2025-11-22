@@ -2,7 +2,6 @@
 import Icons from "@/components/icons"
 import {
 	Button,
-	Chip,
 	Input,
 	Modal,
 	ModalBody,
@@ -11,25 +10,10 @@ import {
 	ModalHeader,
 	Select,
 	SelectItem,
-	Switch,
 } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import { useUserStore } from "../../_states/user.state"
 import { langNamespace } from "@/constants/langNamespace"
-
-const PermissionItem = () => {
-	return (
-		<div className="bg-white rounded-lg p-2 flex items-center justify-between transition-all ring-0 hover:ring-2 hover:ring-primary-300 cursor-pointer hover:bg-primary-50">
-			<div className="flex items-center gap-2">
-				<Chip color="secondary" variant="flat">
-					READ
-				</Chip>
-				<div>Permission</div>
-			</div>
-			<Switch />
-		</div>
-	)
-}
 
 const SelectRoleAlert = () => {
 	return (

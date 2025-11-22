@@ -1,5 +1,4 @@
 import { User } from "@/domain/entities/auth"
-import { Client } from "@/domain/entities/client"
 import { create } from "zustand"
 
 interface UserState {

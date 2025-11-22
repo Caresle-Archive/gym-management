@@ -319,6 +319,7 @@
 	"Users": {
 		"title": "Usuarios",
 		"description": "Gestiona los usuarios de la aplicación y sus roles.",
-		"addUser": "Agregar Usuario"
+		"addUser": "Agregar Usuario",
+		"modalTitle": "Detalles del Usuario"
 	}
 }
