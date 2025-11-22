@@ -8,13 +8,20 @@ import { Button } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import UserModal from "./_components/_modal/user-modal"
 import { useUserStore } from "./_states/user.state"
+import RoleModal from "./_components/_modal/role-modal"
+import { useRoleStore } from "./_states/role.state"
 
 const UsersActions = () => {
 	const t = useTranslations(langNamespace.users)
 	const { update } = useUserStore.getState()
+	const { update: updateRole } = useRoleStore.getState()
 
 	const onOpenCreate = () => {
 		update({ show: true, item: null })
+	}
+
+	const onOpenCreateRole = () => {
+		updateRole({ show: true, item: null })
 	}
 
 	return (
@@ -23,7 +30,7 @@ const UsersActions = () => {
 				startContent={<Icons.Actions.Settings />}
 				color="secondary"
 				variant="flat"
-				onPress={onOpenCreate}
+				onPress={onOpenCreateRole}
 			>
 				Create Role
 			</Button>
@@ -45,6 +52,7 @@ export default function UsersPage() {
 	return (
 		<div className="flex h-full overflow-y-auto">
 			<UserModal />
+			<RoleModal />
 
 			<GeneralDashboardLayout>
 				<GeneralHeaderSection
