@@ -18,7 +18,7 @@ create table tbl_gm_roles_permission (
     permission_id int not null,
     foreign key (role_id)
         references tbl_gm_roles(role_id)
-        on delete no action,
+        on delete cascade,
     foreign key (permission_id)
         references tbl_gm_permissions(permission_id)
         on delete no action
