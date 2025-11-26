@@ -10,6 +10,7 @@ import UserModal from "./_components/_modal/user-modal"
 import { useUserStore } from "./_states/user.state"
 import RoleModal from "./_components/_modal/role-modal"
 import { useRoleStore } from "./_states/role.state"
+import UsersTable from "./_components/users-table"
 
 const UsersActions = () => {
 	const t = useTranslations(langNamespace.users)
@@ -61,7 +62,7 @@ export default function UsersPage() {
 					actions={<UsersActions />}
 				/>
 				<GeneralContentWrapper>
-					<div>Future Users table</div>
+					<UsersTable />
 				</GeneralContentWrapper>
 			</GeneralDashboardLayout>
 		</div>
