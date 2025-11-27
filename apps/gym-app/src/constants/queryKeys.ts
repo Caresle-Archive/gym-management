@@ -17,4 +17,5 @@ export const queryKeys = {
 	userSessions: "userSessions",
 	sharingMedia: "sharingMedia",
 	templates: "templates",
+	permissions: "permissions",
 }
