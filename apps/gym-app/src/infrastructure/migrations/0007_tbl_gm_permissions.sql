@@ -1,4 +1,4 @@
-create type permission_type as enum ('get', 'post', 'delete', 'put');
+create type permission_type as enum ('get', 'post', 'put', 'delete');
 
 create table tbl_gm_roles (
     role_id serial primary key,
