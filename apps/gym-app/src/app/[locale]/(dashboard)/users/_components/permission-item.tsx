@@ -4,11 +4,13 @@ import { Chip, Switch } from "@heroui/react"
 interface PermissionItemProps {
 	permission: Permission
 	onToggle?: (permission: Permission, enabled: boolean) => void
+	isSelected?: boolean
 }
 
 export default function PermissionItem({
 	permission,
 	onToggle,
+	isSelected = false,
 }: PermissionItemProps) {
 	const variant = {
 		get: "primary",
@@ -30,6 +32,7 @@ export default function PermissionItem({
 				<div>{permission.name}</div>
 			</div>
 			<Switch
+				isSelected={isSelected}
 				onChange={e => {
 					if (!onToggle) return
 					onToggle(permission, e.target.checked)
