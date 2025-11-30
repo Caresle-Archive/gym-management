@@ -13,6 +13,23 @@ import { signToken } from "@/lib/jwt"
 import { pgQuery } from "@/lib/pg"
 
 export class PostgreAuthRepository implements AuthRepository {
+	async getAllUsers(): Promise<User[]> {
+		try {
+			const rows = await pgQuery(queriesAuth.getAllUsers)
+
+			if (!rows) return []
+
+			const users: User[] = rows.map((record: Record<string, any>) =>
+				AuthMapper.fromRecord(record),
+			)
+
+			return users
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
 	async createUser(
 		user: Omit<User, "id"> & { password: string },
 	): Promise<void> {

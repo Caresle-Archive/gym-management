@@ -9,6 +9,10 @@ import { AuthRepository } from "@/domain/repositories/auth.repository"
 export class AuthService {
 	constructor(private authRepository: AuthRepository) {}
 
+	async getAllUsers(): Promise<User[]> {
+		return this.authRepository.getAllUsers()
+	}
+
 	async createUser(
 		user: Omit<User, "id"> & { password: string },
 	): Promise<void> {

@@ -12,6 +12,24 @@ import { axiosInstance } from "@/lib/axios"
 const url = "/v1/auth"
 
 export class ApiAuthRepository implements AuthRepository {
+	async getAllUsers(): Promise<User[]> {
+		try {
+			const res = await axiosInstance.get(`${url}/user`)
+			const apiResponse: ApiResponse<User[]> = res.data
+
+			if (apiResponse.status !== ResponseStatus.OK) {
+				console.error(apiResponse.message)
+				console.error(apiResponse.errors)
+				return []
+			}
+
+			return apiResponse.data
+		} catch (error) {
+			console.error(error)
+			return []
+		}
+	}
+
 	async createUser(
 		user: Omit<User, "id"> & { password: string },
 	): Promise<void> {
