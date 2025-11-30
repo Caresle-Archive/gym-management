@@ -1,5 +1,6 @@
 import { rolesService } from "@/application/serve/roles.server"
 import { ResponseStatus } from "@/constants/response-status"
+import { Role } from "@/domain/entities/roles"
 import { roleValidator } from "@/domain/validators/role.validator"
 import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
@@ -35,12 +36,10 @@ export async function POST(req: NextRequest) {
 			})
 		}
 
-		// TODO: CHeck the permissions field
 		const createdRole = await rolesService.createRole({
 			...validated.data,
 			id: "",
-			permissions: [],
-		})
+		} as Role)
 		return apiResponse({
 			status: ResponseStatus.OK,
 			message: "Role created successfully",

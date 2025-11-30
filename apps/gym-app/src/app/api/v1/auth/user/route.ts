@@ -5,6 +5,21 @@ import { apiResponse, generalErrorHandler } from "@/helpers/api-response"
 import { NextRequest } from "next/server"
 import z from "zod"
 
+export async function GET() {
+	try {
+		const users = await authService.getAllUsers()
+
+		return apiResponse({
+			data: users,
+			status: ResponseStatus.OK,
+			message: "Users retrieved successfully",
+		})
+	} catch (error) {
+		console.error(error)
+		return generalErrorHandler(error)
+	}
+}
+
 export async function POST(req: NextRequest) {
 	try {
 		const json = await req.json()
