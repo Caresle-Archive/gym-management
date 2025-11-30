@@ -5,11 +5,13 @@ import { Button } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useRoleStore } from "./_states/role.state"
 import { Permission, Role } from "@/domain/entities/roles"
+import { useRoleDeleteStore } from "./_states/role-delete.state"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsRoles = () => {
 	const { update: updateRole, updatePermissionMap } = useRoleStore.getState()
+	const { update: updateRoleDelete } = useRoleDeleteStore.getState()
 
 	return [
 		columnHelper.accessor("name", {
@@ -33,6 +35,10 @@ export const useColumnsRoles = () => {
 					updateRole({ show: true, item: role })
 				}
 
+				const onDeleteRole = () => {
+					updateRoleDelete({ show: true, item: role })
+				}
+
 				return (
 					<div className="flex items-center gap-2">
 						<Button
@@ -43,7 +49,12 @@ export const useColumnsRoles = () => {
 						>
 							<Icons.Actions.Edit />
 						</Button>
-						<Button isIconOnly variant="flat" color="danger">
+						<Button
+							isIconOnly
+							variant="flat"
+							color="danger"
+							onPress={onDeleteRole}
+						>
 							<Icons.Actions.Delete />
 						</Button>
 					</div>

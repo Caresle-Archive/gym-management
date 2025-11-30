@@ -13,6 +13,7 @@ import { useRoleStore } from "./_states/role.state"
 import UsersTable from "./_components/users-table"
 import RolesTable from "./_components/roles-table"
 import { UserSectionProvider } from "./_hook/use-user-section"
+import RoleDeleteModal from "./_components/_modal/role-delete-modal"
 
 const UsersActions = () => {
 	const t = useTranslations(langNamespace.users)
@@ -57,6 +58,7 @@ export default function UsersPage() {
 			<div className="flex h-full overflow-y-auto">
 				<UserModal />
 				<RoleModal />
+				<RoleDeleteModal />
 
 				<GeneralDashboardLayout>
 					<GeneralHeaderSection
