@@ -19,4 +19,5 @@ export const queryKeys = {
 	templates: "templates",
 	permissions: "permissions",
 	roles: "roles",
+	users: "users",
 }
