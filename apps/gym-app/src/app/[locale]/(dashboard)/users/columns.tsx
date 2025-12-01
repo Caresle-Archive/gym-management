@@ -5,11 +5,14 @@ import { User } from "@/domain/entities/auth"
 import { Button, Chip, Switch } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
 import { useUserStore } from "./_states/user.state"
+import { useUserDeleteStore } from "./_states/user-delete.state"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsUsers = () => {
 	const { update: updateEdit } = useUserStore.getState()
+	const { update: updateDelete } = useUserDeleteStore.getState()
+
 	return [
 		columnHelper.accessor("id", {
 			header: "User ID",
@@ -39,6 +42,11 @@ export const useColumnsUsers = () => {
 				const onOpenEdit = () => {
 					updateEdit({ show: true, item })
 				}
+
+				const onOpenDelete = () => {
+					updateDelete({ show: true, item })
+				}
+
 				return (
 					<div className="flex items-center gap-2">
 						<Button
@@ -49,7 +57,12 @@ export const useColumnsUsers = () => {
 						>
 							<Icons.Actions.Edit />
 						</Button>
-						<Button isIconOnly variant="flat" color="danger">
+						<Button
+							isIconOnly
+							variant="flat"
+							color="danger"
+							onPress={onOpenDelete}
+						>
 							<Icons.Actions.Delete />
 						</Button>
 					</div>
