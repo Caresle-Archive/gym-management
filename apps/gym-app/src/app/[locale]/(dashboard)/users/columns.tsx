@@ -1,12 +1,15 @@
 "use client"
 
 import Icons from "@/components/icons"
+import { User } from "@/domain/entities/auth"
 import { Button, Chip, Switch } from "@heroui/react"
 import { createColumnHelper } from "@tanstack/react-table"
+import { useUserStore } from "./_states/user.state"
 
 const columnHelper = createColumnHelper()
 
 export const useColumnsUsers = () => {
+	const { update: updateEdit } = useUserStore.getState()
 	return [
 		columnHelper.accessor("id", {
 			header: "User ID",
@@ -30,16 +33,28 @@ export const useColumnsUsers = () => {
 		}),
 		columnHelper.accessor("actions", {
 			header: "Actions",
-			cell: info => (
-				<div className="flex items-center gap-2">
-					<Button isIconOnly variant="flat" color="secondary">
-						<Icons.Actions.Edit />
-					</Button>
-					<Button isIconOnly variant="flat" color="danger">
-						<Icons.Actions.Delete />
-					</Button>
-				</div>
-			),
+			cell: ({ row }) => {
+				const item = row.original as User
+
+				const onOpenEdit = () => {
+					updateEdit({ show: true, item })
+				}
+				return (
+					<div className="flex items-center gap-2">
+						<Button
+							isIconOnly
+							variant="flat"
+							color="secondary"
+							onPress={onOpenEdit}
+						>
+							<Icons.Actions.Edit />
+						</Button>
+						<Button isIconOnly variant="flat" color="danger">
+							<Icons.Actions.Delete />
+						</Button>
+					</div>
+				)
+			},
 		}),
 	]
 }
