@@ -4,13 +4,16 @@ import GeneralDashboardLayout from "@/components/layout/general-dashboard-layout
 import GeneralContentWrapper from "@/components/shared/general-content-wrapper"
 import GeneralHeaderSection from "@/components/shared/general-header-section"
 import { langNamespace } from "@/constants/langNamespace"
-import { Button } from "@heroui/react"
+import { Button, Tab, Tabs } from "@heroui/react"
 import { useTranslations } from "next-intl"
 import UserModal from "./_components/_modal/user-modal"
 import { useUserStore } from "./_states/user.state"
 import RoleModal from "./_components/_modal/role-modal"
 import { useRoleStore } from "./_states/role.state"
 import UsersTable from "./_components/users-table"
+import RolesTable from "./_components/roles-table"
+import { UserSectionProvider } from "./_hook/use-user-section"
+import RoleDeleteModal from "./_components/_modal/role-delete-modal"
 
 const UsersActions = () => {
 	const t = useTranslations(langNamespace.users)
@@ -51,20 +54,46 @@ export default function UsersPage() {
 	const t = useTranslations(langNamespace.users)
 
 	return (
-		<div className="flex h-full overflow-y-auto">
-			<UserModal />
-			<RoleModal />
+		<UserSectionProvider>
+			<div className="flex h-full overflow-y-auto">
+				<UserModal />
+				<RoleModal />
+				<RoleDeleteModal />
 
-			<GeneralDashboardLayout>
-				<GeneralHeaderSection
-					title={t("title")}
-					description={t("description")}
-					actions={<UsersActions />}
-				/>
-				<GeneralContentWrapper>
-					<UsersTable />
-				</GeneralContentWrapper>
-			</GeneralDashboardLayout>
-		</div>
+				<GeneralDashboardLayout>
+					<GeneralHeaderSection
+						title={t("title")}
+						description={t("description")}
+						actions={<UsersActions />}
+					/>
+					<GeneralContentWrapper>
+						<Tabs defaultSelectedKey={"users"}>
+							<Tab
+								key={"users"}
+								title={
+									<div className="flex items-center gap-2">
+										<Icons.Misc.Users />
+										Users
+									</div>
+								}
+							>
+								<UsersTable />
+							</Tab>
+							<Tab
+								key={"roles"}
+								title={
+									<div className="flex items-center gap-2">
+										<Icons.Actions.Settings />
+										Roles
+									</div>
+								}
+							>
+								<RolesTable />
+							</Tab>
+						</Tabs>
+					</GeneralContentWrapper>
+				</GeneralDashboardLayout>
+			</div>
+		</UserSectionProvider>
 	)
 }
