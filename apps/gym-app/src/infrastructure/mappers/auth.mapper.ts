@@ -5,6 +5,7 @@ export class AuthMapper {
 		const user: User = {
 			id: json.id,
 			username: json.username,
+			email: json.email,
 			role: json.role,
 			createdAt: new Date(json.createdAt),
 			updatedAt: new Date(json.updatedAt),
@@ -17,6 +18,7 @@ export class AuthMapper {
 		return {
 			id: `${record.user_id}`,
 			username: record.username,
+			email: record.email ?? "",
 			role: record.role,
 			createdAt: record.created_at ? new Date(record.created_at) : null,
 			updatedAt: record.updated_at ? new Date(record.updated_at) : null,
