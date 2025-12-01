@@ -151,4 +151,12 @@ export class ApiAuthRepository implements AuthRepository {
 			return false
 		}
 	}
+
+	async updateUser(user: User & { password?: string }): Promise<void> {
+		try {
+			await axiosInstance.put(`${url}/user/`, user)
+		} catch (error) {
+			console.error(error)
+		}
+	}
 }

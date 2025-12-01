@@ -158,4 +158,19 @@ export class PostgreAuthRepository implements AuthRepository {
 			return false
 		}
 	}
+
+	async updateUser(user: User & { password?: string }): Promise<void> {
+		try {
+			const hashPassword = user.password ? encrypt(user.password) : null
+
+			await pgQuery(queriesAuth.updateUser, [
+				user.username,
+				hashPassword,
+				user.role,
+				user.id,
+			])
+		} catch (error) {
+			console.error(error)
+		}
+	}
 }

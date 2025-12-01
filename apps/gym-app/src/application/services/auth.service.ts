@@ -46,4 +46,8 @@ export class AuthService {
 	async changePassword(newPassword: string): Promise<boolean> {
 		return this.authRepository.changePassword(newPassword)
 	}
+
+	async updateUser(user: User & { password?: string }): Promise<void> {
+		return this.authRepository.updateUser(user)
+	}
 }
