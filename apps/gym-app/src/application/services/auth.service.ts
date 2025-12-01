@@ -50,4 +50,8 @@ export class AuthService {
 	async updateUser(user: User & { password?: string }): Promise<void> {
 		return this.authRepository.updateUser(user)
 	}
+
+	async deleteAccountByAdmin(userId: string): Promise<boolean> {
+		return this.authRepository.deleteAccountByAdmin(userId)
+	}
 }
