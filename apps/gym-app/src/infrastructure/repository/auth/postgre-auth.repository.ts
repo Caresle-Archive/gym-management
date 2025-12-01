@@ -173,4 +173,14 @@ export class PostgreAuthRepository implements AuthRepository {
 			console.error(error)
 		}
 	}
+
+	async deleteAccountByAdmin(userId: string): Promise<boolean> {
+		try {
+			await pgQuery(queriesAuth.deleteAccount, [userId])
+			return true
+		} catch (error) {
+			console.error(error)
+			return false
+		}
+	}
 }
