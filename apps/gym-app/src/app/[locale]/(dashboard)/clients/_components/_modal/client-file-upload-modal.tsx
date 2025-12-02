@@ -27,11 +27,11 @@ const FileList = ({
 	onRemove: (file: File) => void
 }) => {
 	return (
-		<div className="max-h-[300px] bg-neutral-100 rounded-lg p-2 flex flex-col overflow-y-auto">
+		<div className="max-h-[300px] bg-neutral-100 dark:bg-neutral-800 rounded-lg p-2 flex flex-col overflow-y-auto">
 			{files.map((file, index) => (
 				<div
 					key={index}
-					className="bg-white p-2 rounded-lg flex items-center justify-between"
+					className="bg-white dark:bg-neutral-700 p-2 rounded-lg flex items-center justify-between"
 				>
 					{file.name}
 					<Tooltip color="danger" content="Remove file">

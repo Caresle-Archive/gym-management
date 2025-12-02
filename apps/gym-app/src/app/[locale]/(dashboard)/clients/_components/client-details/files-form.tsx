@@ -14,7 +14,7 @@ import { ClientFile } from "@/domain/entities/client"
 
 const EmptyFiles = () => {
 	return (
-		<div className="bg-neutral-100 flex-1 rounded-lg text-neutral-500 flex flex-col items-center justify-center gap-2">
+		<div className="bg-neutral-100 dark:bg-neutral-800 flex-1 rounded-lg text-neutral-500 dark:text-neutral-400 flex flex-col items-center justify-center gap-2">
 			<Icons.Misc.Folder className="size-28" />
 			<h2>No Files upload for this client</h2>
 		</div>
@@ -68,7 +68,7 @@ export default function FilesForm() {
 	return (
 		<div className="flex flex-1 overflow-y-auto flex-col h-full gap-2">
 			<div className="flex items-center justify-between">
-				<h2 className="font-semibold">{t("files.title")}</h2>
+				<h2 className="font-semibold dark:text-neutral-100">{t("files.title")}</h2>
 				<AddFileButton />
 			</div>
 			<div className="flex flex-col flex-1 gap-2 overflow-y-auto">

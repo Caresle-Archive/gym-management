@@ -21,13 +21,13 @@ export default function FileItem({ file }: { file: ClientFile }) {
 	}
 
 	return (
-		<div className="border border-neutral-200 rounded-lg p-2">
+		<div className="border border-neutral-200 dark:border-neutral-700 rounded-lg p-2">
 			<div className="flex items-center justify-between">
 				<div className="flex items-center gap-2">
 					<Button isIconOnly color="secondary" variant="flat">
 						<Icons.Misc.File />
 					</Button>
-					<h2 className="font-semibold text-secondary-500">{file.name}</h2>
+					<h2 className="font-semibold text-secondary-500 dark:text-secondary-400">{file.name}</h2>
 				</div>
 				<Dropdown>
 					<DropdownTrigger>

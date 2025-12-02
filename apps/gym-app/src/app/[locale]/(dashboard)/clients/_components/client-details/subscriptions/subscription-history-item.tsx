@@ -34,20 +34,20 @@ export default function SubscriptionHistoryItem({
 	}
 
 	return (
-		<div className="border border-slate-200 rounded-lg p-2">
-			<div className="flex items-center justify-between border-b border-b-slate-200 pb-1">
+		<div className="border border-neutral-200 dark:border-neutral-700 rounded-lg p-2">
+			<div className="flex items-center justify-between border-b border-b-neutral-200 dark:border-b-neutral-700 pb-1">
 				<div className="flex items-center gap-2">
 					<Button isIconOnly color="success" variant="flat">
 						<Icons.Misc.File />
 					</Button>
-					<h2 className="font-semibold text-success-500 capitalize">
+					<h2 className="font-semibold text-success-500 dark:text-success-400 capitalize">
 						{subscription.membership}
 					</h2>
 				</div>
 			</div>
 
 			<div className="flex items-center justify-between">
-				<p className="font-semibold text-neutral-500">{subscriptionStamp}</p>
+				<p className="font-semibold text-neutral-500 dark:text-neutral-400">{subscriptionStamp}</p>
 				<ChipStatus />
 			</div>
 			<div className="flex items-center justify-between my-2">
@@ -66,7 +66,7 @@ export default function SubscriptionHistoryItem({
 					</Chip>
 				</div>
 			</div>
-			<p className="font-semibold text-end">{pricing}</p>
+			<p className="font-semibold text-end dark:text-neutral-100">{pricing}</p>
 		</div>
 	)
 }
