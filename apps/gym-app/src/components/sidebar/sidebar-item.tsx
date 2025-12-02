@@ -26,9 +26,9 @@ export default function SidebarItem({
 				<Tooltip content={route.name} placement="right">
 					<li
 						className={twMerge(
-							"p-2 hover:bg-slate-800 hover:text-white rounded-xl transition-all text-black cursor-pointer font-semibold flex items-center text-lg justify-center",
+							"p-2 hover:bg-neutral-800 hover:text-white dark:hover:bg-neutral-700 rounded-xl transition-all text-black dark:text-neutral-100 cursor-pointer font-semibold flex items-center text-lg justify-center",
 							isCurrentRoute &&
-								"bg-black text-white border-white hover:bg-slate-800",
+								"bg-black dark:bg-neutral-700 text-white border-white dark:border-neutral-500 hover:bg-neutral-800 dark:hover:bg-neutral-600",
 						)}
 					>
 						{route.icon}
@@ -42,9 +42,9 @@ export default function SidebarItem({
 		<RouteLink>
 			<li
 				className={twMerge(
-					"p-2 hover:bg-slate-800 rounded-xl transition-all text-black hover:text-white cursor-pointer font-semibold flex items-center gap-2 text-lg",
+					"p-2 hover:bg-neutral-800 rounded-xl transition-all text-black dark:text-neutral-100 hover:text-white cursor-pointer font-semibold flex items-center gap-2 text-lg dark:hover:bg-neutral-700",
 					isCurrentRoute &&
-						"bg-black text-white border-white hover:bg-slate-800",
+						"bg-black dark:bg-neutral-700 text-white border-white dark:border-neutral-500 hover:bg-neutral-800 dark:hover:bg-neutral-600",
 				)}
 			>
 				{route.icon}

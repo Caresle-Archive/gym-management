@@ -13,15 +13,15 @@ const UpcomingPaymentCard = () => {
 	}
 	return (
 		<motion.div className="flex items-center gap-2 p-2" variants={cardVariants}>
-			<div className="bg-blue-500/10 w-fit p-3 rounded-lg text-blue-500 h-fit">
+			<div className="bg-blue-500/10 dark:bg-blue-500/20 w-fit p-3 rounded-lg text-blue-500 dark:text-blue-400 h-fit">
 				<Icons.Misc.Card />
 			</div>
 			<div className="flex-1 flex items-center justify-between">
 				<div>
-					<h1 className="font-semibold">John Doe</h1>
-					<p className="text-slate-500">Due Today</p>
+					<h1 className="font-semibold dark:text-neutral-100">John Doe</h1>
+					<p className="text-neutral-500 dark:text-neutral-400">Due Today</p>
 				</div>
-				<p className="font-bold">$100</p>
+				<p className="font-bold dark:text-neutral-100">$100</p>
 			</div>
 		</motion.div>
 	)
@@ -29,7 +29,7 @@ const UpcomingPaymentCard = () => {
 
 const Container = ({ children }: { children: React.ReactNode }) => {
 	return (
-		<div className="bg-slate-100 flex-1 flex flex-col justify-center items-center text-slate-500 rounded-lg gap-2">
+		<div className="bg-neutral-100 dark:bg-neutral-800 flex-1 flex flex-col justify-center items-center text-neutral-500 dark:text-neutral-400 rounded-lg gap-2">
 			{children}
 		</div>
 	)
@@ -74,8 +74,10 @@ export default function DashboardUpcomingPayments() {
 	}
 
 	return (
-		<div className="bg-white w-full flex-col overflow-y-auto flex p-2 rounded-lg">
-			<h3 className="font-semibold text-xl">{t("upcomingPayments")}</h3>
+		<div className="bg-white dark:bg-neutral-800 w-full flex-col overflow-y-auto flex p-2 rounded-lg">
+			<h3 className="font-semibold text-xl dark:text-neutral-100">
+				{t("upcomingPayments")}
+			</h3>
 
 			<AnimatePresence mode="wait">
 				{isLoading && (

@@ -41,7 +41,7 @@ export default function DashboardPage() {
 						actions={<></>}
 					/>
 					<DashboardSummary />
-					<div className="bg-slate-100 flex-1 rounded-lg flex p-2 gap-2 overflow-y-auto">
+					<div className="bg-neutral-100 dark:bg-neutral-900 flex-1 rounded-lg flex p-2 gap-2 overflow-y-auto">
 						<DashboardRecentActivity />
 						<DashboardUpcomingPayments />
 					</div>
