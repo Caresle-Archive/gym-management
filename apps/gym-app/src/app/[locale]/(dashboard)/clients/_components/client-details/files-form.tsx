@@ -68,7 +68,9 @@ export default function FilesForm() {
 	return (
 		<div className="flex flex-1 overflow-y-auto flex-col h-full gap-2">
 			<div className="flex items-center justify-between">
-				<h2 className="font-semibold dark:text-neutral-100">{t("files.title")}</h2>
+				<h2 className="font-semibold dark:text-neutral-100">
+					{t("files.title")}
+				</h2>
 				<AddFileButton />
 			</div>
 			<div className="flex flex-col flex-1 gap-2 overflow-y-auto">

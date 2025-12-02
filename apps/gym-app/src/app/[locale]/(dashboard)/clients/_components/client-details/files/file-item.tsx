@@ -27,7 +27,9 @@ export default function FileItem({ file }: { file: ClientFile }) {
 					<Button isIconOnly color="secondary" variant="flat">
 						<Icons.Misc.File />
 					</Button>
-					<h2 className="font-semibold text-secondary-500 dark:text-secondary-400">{file.name}</h2>
+					<h2 className="font-semibold text-secondary-500 dark:text-secondary-400">
+						{file.name}
+					</h2>
 				</div>
 				<Dropdown>
 					<DropdownTrigger>

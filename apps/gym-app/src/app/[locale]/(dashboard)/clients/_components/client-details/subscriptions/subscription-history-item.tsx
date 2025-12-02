@@ -47,7 +47,9 @@ export default function SubscriptionHistoryItem({
 			</div>
 
 			<div className="flex items-center justify-between">
-				<p className="font-semibold text-neutral-500 dark:text-neutral-400">{subscriptionStamp}</p>
+				<p className="font-semibold text-neutral-500 dark:text-neutral-400">
+					{subscriptionStamp}
+				</p>
 				<ChipStatus />
 			</div>
 			<div className="flex items-center justify-between my-2">

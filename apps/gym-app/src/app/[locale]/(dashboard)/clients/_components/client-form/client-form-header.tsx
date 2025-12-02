@@ -19,7 +19,9 @@ const Title = () => {
 	const isEdit = item?.id && item?.id?.length > 0 && !item?.id?.includes("temp")
 	const title = isEdit ? tClients("formTitleEdit") : tClients("formTitle")
 
-	return <h2 className="text-xl font-semibold dark:text-neutral-100">{title}</h2>
+	return (
+		<h2 className="text-xl font-semibold dark:text-neutral-100">{title}</h2>
+	)
 }
 
 export default function ClientFormHeader() {
