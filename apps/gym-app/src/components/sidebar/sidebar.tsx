@@ -8,6 +8,7 @@ import Icons from "../icons"
 import { Button } from "@heroui/react"
 import { twMerge } from "tailwind-merge"
 import { useAuth } from "@/providers/auth-provider"
+import ThemeSwitcher from "../shared/theme-switcher"
 
 export default function Sidebar() {
 	const t = useTranslations()
@@ -57,6 +58,7 @@ export default function Sidebar() {
 					))}
 				</ul>
 			</nav>
+			<ThemeSwitcher />
 		</motion.div>
 	)
 }
