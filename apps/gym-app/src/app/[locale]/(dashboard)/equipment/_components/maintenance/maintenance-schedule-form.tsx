@@ -25,7 +25,11 @@ import { useMutation } from "@tanstack/react-query"
 const EquipmentTitle = () => {
 	const { item } = useEquipmentMaintenanceStore(state => state)
 
-	return <div className="p-2 rounded-lg font-semibold">{item?.name}</div>
+	return (
+		<div className="p-2 rounded-lg font-semibold dark:text-neutral-100">
+			{item?.name}
+		</div>
+	)
 }
 
 export default function MaintenanceScheduleForm() {
@@ -100,7 +104,7 @@ export default function MaintenanceScheduleForm() {
 				{files.map((file, index) => (
 					<div
 						key={index}
-						className="flex items-center justify-between border border-neutral-200 p-2 rounded-lg"
+						className="flex items-center justify-between border border-neutral-200 dark:border-neutral-700 p-2 rounded-lg"
 					>
 						{file.name}
 						<Button
@@ -118,7 +122,7 @@ export default function MaintenanceScheduleForm() {
 
 	return (
 		<motion.div
-			className="bg-white flex flex-1 overflow-y-auto flex-col gap-2"
+			className="bg-white dark:bg-neutral-900 flex flex-1 overflow-y-auto flex-col gap-2"
 			variants={appAnimations.general}
 			initial="hidden"
 			animate="visible"

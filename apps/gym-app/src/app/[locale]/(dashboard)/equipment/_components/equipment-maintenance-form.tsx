@@ -57,7 +57,7 @@ const FormHeader = () => {
 					{view !== MaintenanceView.none && <Icons.Actions.Back />}
 					{view === MaintenanceView.none && <Icons.Actions.Close />}
 				</Button>
-				<h2 className="text-xl font-semibold">{text}</h2>
+				<h2 className="text-xl font-semibold dark:text-neutral-100">{text}</h2>
 			</div>
 		</div>
 	)
@@ -79,7 +79,7 @@ const CardMaintenanceItem = ({
 	return (
 		<Card
 			shadow="none"
-			className="border border-slate-200 transition-all hover:bg-blue-500 hover:text-white cursor-pointer"
+			className="border border-neutral-200 dark:border-neutral-700 transition-all hover:bg-blue-500 hover:text-white cursor-pointer dark:hover:bg-blue-600"
 		>
 			<CardBody
 				className="flex items-center justify-center flex-col gap-2"
@@ -155,7 +155,7 @@ const FormContent = () => {
 export default function EquipmentMaitenanceForm() {
 	return (
 		<motion.div
-			className="w-1/2 p-4 border-l border-slate-300 bg-white flex flex-col overflow-y-auto"
+			className="w-1/2 p-4 border-l border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex flex-col overflow-y-auto"
 			variants={appAnimations.general}
 			initial="hidden"
 			animate="visible"
