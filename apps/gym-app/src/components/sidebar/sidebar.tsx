@@ -8,7 +8,11 @@ import Icons from "../icons"
 import { Button } from "@heroui/react"
 import { twMerge } from "tailwind-merge"
 import { useAuth } from "@/providers/auth-provider"
-import ThemeSwitcher from "../shared/theme-switcher"
+import dynamic from "next/dynamic"
+
+const ThemeSwitcher = dynamic(() => import("../shared/theme-switcher"), {
+	ssr: false,
+})
 
 export default function Sidebar() {
 	const t = useTranslations()
