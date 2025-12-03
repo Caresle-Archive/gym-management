@@ -33,10 +33,11 @@ const ShareOption = ({
 		<div
 			onClick={onPress}
 			className={cn(
-				`bg-white border border-neutral-300 rounded-lg flex items-center gap-2 p-2 font-semibold
-			transition-all cursor-pointer ring-0 hover:ring-1 hover:ring-primary-300`,
+				`bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-lg flex items-center gap-2 p-2 font-semibold
+			transition-all cursor-pointer ring-0 hover:ring-1 hover:ring-primary-300 dark:hover:ring-primary-500`,
 				{
-					"ring-2 ring-primary-500 bg-primary-50": isSelected,
+					"ring-2 ring-primary-500 bg-primary-50 dark:bg-primary-950/30":
+						isSelected,
 				},
 			)}
 		>

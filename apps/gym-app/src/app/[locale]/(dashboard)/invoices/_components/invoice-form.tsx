@@ -64,7 +64,9 @@ const FormHeader = () => {
 				<Button isIconOnly variant="light" onPress={onCloseForm}>
 					<Icons.Actions.Close className="size-5" />
 				</Button>
-				<h2 className="text-xl font-semibold">{tInvoice("formTitle")}</h2>
+				<h2 className="text-xl font-semibold dark:text-neutral-100">
+					{tInvoice("formTitle")}
+				</h2>
 			</div>
 			<Button color="primary" variant="solid" onPress={onSaveForm}>
 				{t("save")}
@@ -76,7 +78,7 @@ const FormHeader = () => {
 export default function InvoiceForm() {
 	return (
 		<motion.div
-			className="w-1/2 p-4 border-l border-slate-300 bg-white"
+			className="w-1/2 p-4 border-l border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"
 			variants={appAnimations.general}
 			initial="hidden"
 			animate="visible"
