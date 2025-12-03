@@ -56,17 +56,23 @@ export default function SettingsProfile() {
 	}
 
 	return (
-		<Card>
+		<Card className="dark:bg-neutral-800">
 			<CardHeader className="flex flex-col items-start">
-				<h3 className="font-semibold">{t("profile.title")}</h3>
-				<p className="text-slate-500">{t("profile.description")}</p>
+				<h3 className="font-semibold dark:text-neutral-100">
+					{t("profile.title")}
+				</h3>
+				<p className="text-neutral-500 dark:text-neutral-400">
+					{t("profile.description")}
+				</p>
 			</CardHeader>
 			<CardBody>
 				<div className="flex items-center gap-2">
 					<Avatar showFallback size="lg" />
 					<div>
 						<Button variant="bordered">{t("profile.changePhoto")}</Button>
-						<p className="text-slate-500 text-sm">JPG, GIF or PNG. 1MB max.</p>
+						<p className="text-neutral-500 dark:text-neutral-400 text-sm">
+							JPG, GIF or PNG. 1MB max.
+						</p>
 					</div>
 				</div>
 				<Divider className="my-4" />
