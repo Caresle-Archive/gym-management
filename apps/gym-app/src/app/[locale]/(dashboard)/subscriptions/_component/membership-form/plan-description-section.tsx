@@ -11,7 +11,7 @@ const NoDescriptionProvided = () => {
 	const t = useTranslations(langNamespace.subscriptions)
 
 	return (
-		<div className="text-neutral-500 flex-1 flex-col flex items-center justify-center gap-1">
+		<div className="text-neutral-500 dark:text-neutral-400 flex-1 flex-col flex items-center justify-center gap-1">
 			<Icons.Misc.HelpCircle className="size-28" />
 			<div className="font-semibold">{t("noDescriptionAdded")}</div>
 		</div>
@@ -60,9 +60,11 @@ export default function PlanDescriptionSection() {
 
 	return (
 		<div className="flex-1 overflow-y-auto flex flex-col gap-2">
-			<h2 className="font-semibold">{t("planDescription")}</h2>
+			<h2 className="font-semibold dark:text-neutral-100">
+				{t("planDescription")}
+			</h2>
 			<AddDescriptionItem />
-			<div className="bg-neutral-100 rounded-lg flex flex-1 flex-col p-2 overflow-y-auto gap-2">
+			<div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg flex flex-1 flex-col p-2 overflow-y-auto gap-2">
 				{!isDescriptionEmpty &&
 					description.map((value, i) => (
 						<PlanDescriptionItem key={i} description={value} />

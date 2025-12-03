@@ -49,15 +49,19 @@ export default function MembershipDeleteModal() {
 			onOpenChange={isOpen => update({ show: isOpen })}
 			size="xl"
 		>
-			<ModalContent>
-				<ModalHeader className="text-red-500 flex items-center gap-2">
+			<ModalContent className="dark:bg-neutral-800">
+				<ModalHeader className="text-red-500 dark:text-red-400 flex items-center gap-2">
 					<Icons.Misc.Users />
 					{tSubscription("formMembershipDelete")}
 				</ModalHeader>
 				<ModalBody>
-					<p>{tSubscription("formMembershipDeleteMsg")}</p>
-					<div className="bg-slate-100 p-2 rounded-lg">
-						<div className="bg-white rounded-lg p-2">{item?.name}</div>
+					<p className="dark:text-neutral-300">
+						{tSubscription("formMembershipDeleteMsg")}
+					</p>
+					<div className="bg-neutral-100 dark:bg-neutral-900 p-2 rounded-lg">
+						<div className="bg-white dark:bg-neutral-800 rounded-lg p-2">
+							{item?.name}
+						</div>
 					</div>
 				</ModalBody>
 				<ModalFooter>
