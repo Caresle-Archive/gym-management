@@ -44,12 +44,12 @@ export default function UserDeleteModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader className="flex items-center gap-2 text-danger">
+				<ModalHeader className="flex items-center gap-2 text-danger dark:text-red-400">
 					<Icons.Misc.Users />
 					{tUsers("modalTitle")}
 				</ModalHeader>
 				<ModalBody>
-					<div>
+					<div className="dark:text-neutral-300">
 						<p>
 							<span className="font-semibold">Username:</span>
 							{item?.username}

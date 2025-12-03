@@ -49,7 +49,7 @@ export default function SubscriptionDeleteModal() {
 			onOpenChange={isOpen => update({ show: isOpen })}
 			size="xl"
 		>
-			<ModalContent className="dark:bg-neutral-800">
+			<ModalContent>
 				<ModalHeader className="text-red-500 dark:text-red-400 flex items-center gap-2">
 					<Icons.Misc.Users />
 					{tSubscription("formDelete")}

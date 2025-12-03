@@ -26,7 +26,7 @@ import { queryKeys } from "@/constants/queryKeys"
 
 const SelectRoleAlert = () => {
 	return (
-		<div className="mt-2 flex flex-col justify-center items-center overflow-y-auto bg-warning-50 text-warning rounded-lg p-2 gap-2 font-semibold">
+		<div className="mt-2 flex flex-col justify-center items-center overflow-y-auto bg-warning-50 dark:bg-warning-900/20 text-warning dark:text-warning-400 rounded-lg p-2 gap-2 font-semibold">
 			<Icons.Misc.HelpCircle className="size-28" />
 			<p>Please select a role to load associated permissions.</p>
 		</div>
@@ -90,7 +90,7 @@ export default function UserModal() {
 	const PermissionList = () => {
 		const permissions = selectedRole?.permissions || []
 		return (
-			<div className="mt-2 max-h-64 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2 p-2 bg-neutral-100 rounded-lg">
+			<div className="mt-2 max-h-64 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-2 p-2 bg-neutral-100 dark:bg-neutral-900 rounded-lg">
 				{permissions.map(permission => (
 					<PermissionItem
 						key={permission.id}
@@ -109,7 +109,7 @@ export default function UserModal() {
 			size="4xl"
 		>
 			<ModalContent>
-				<ModalHeader className="flex items-center gap-2">
+				<ModalHeader className="flex items-center gap-2 dark:text-neutral-100">
 					<Icons.Misc.Users />
 					{tUsers("modalTitle")}
 				</ModalHeader>
