@@ -17,7 +17,7 @@ const FormHeader = () => {
 				<Button isIconOnly variant="light" onPress={() => closeModal()}>
 					<Icons.Actions.Close className="size-5" />
 				</Button>
-				<h2 className="text-xl font-semibold">Details</h2>
+				<h2 className="text-xl font-semibold dark:text-neutral-100">Details</h2>
 			</div>
 		</div>
 	)
@@ -49,7 +49,7 @@ const tabs = [
 export default function ClientDetailsForm() {
 	return (
 		<motion.div
-			className="w-1/2 p-4 border-l border-slate-300 bg-white flex flex-col overflow-y-auto"
+			className="w-1/2 p-4 border-l border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex flex-col overflow-y-auto"
 			initial={"hidden"}
 			variants={appAnimations.general}
 			animate={"visible"}

@@ -50,11 +50,15 @@ export default function LoginPage() {
 	}
 
 	return (
-		<div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-blue-100">
-			<Card className="w-1/4 max-w-[300px]">
+		<div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-blue-100 dark:from-neutral-900 dark:to-neutral-800">
+			<Card className="w-1/4 max-w-[300px] dark:bg-neutral-900">
 				<CardHeader className="flex items-center justify-center flex-col gap-2">
-					<h1 className="text-2xl font-bold text-center">{t("title")}</h1>
-					<p className="text-slate-500">{t("description")}</p>
+					<h1 className="text-2xl font-bold text-center dark:text-neutral-100">
+						{t("title")}
+					</h1>
+					<p className="text-neutral-500 dark:text-neutral-400">
+						{t("description")}
+					</p>
 				</CardHeader>
 				<CardBody>
 					<div className="flex flex-col gap-2">

@@ -50,14 +50,18 @@ export default function SubscriptionDeleteModal() {
 			size="xl"
 		>
 			<ModalContent>
-				<ModalHeader className="text-red-500 flex items-center gap-2">
+				<ModalHeader className="text-red-500 dark:text-red-400 flex items-center gap-2">
 					<Icons.Misc.Users />
 					{tSubscription("formDelete")}
 				</ModalHeader>
 				<ModalBody>
-					<p>{tSubscription("formDeleteMsg")}</p>
-					<div className="bg-slate-100 p-2 rounded-lg">
-						<div className="bg-white rounded-lg p-2">{item?.clientId}</div>
+					<p className="dark:text-neutral-300">
+						{tSubscription("formDeleteMsg")}
+					</p>
+					<div className="bg-neutral-100 dark:bg-neutral-900 p-2 rounded-lg">
+						<div className="bg-white dark:bg-neutral-800 rounded-lg p-2">
+							{item?.clientId}
+						</div>
 					</div>
 				</ModalBody>
 				<ModalFooter>

@@ -19,7 +19,7 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 	const description = membership.description || []
 
 	return (
-		<Card>
+		<Card className="dark:bg-neutral-800">
 			<CardHeader className="flex flex-col items-center gap-2">
 				<div className="flex w-full flex-col items-end">
 					<div className="flex items-center gap-2">
@@ -46,14 +46,16 @@ const MembershipCard = ({ membership }: { membership: Membership }) => {
 							</Button>
 						)}
 					</div>
-					<h3 className="font-semibold w-full text-center capitalize">
+					<h3 className="font-semibold w-full text-center capitalize dark:text-neutral-100">
 						{membership.name}
 					</h3>
 				</div>
-				<h2 className="text-blue-500 font-bold text-2xl">
+				<h2 className="text-blue-500 dark:text-blue-400 font-bold text-2xl">
 					$ {membership.price} {membership.currency}
 				</h2>
-				<p className="text-slate-500 text-sm">per 1 month</p>
+				<p className="text-neutral-500 dark:text-neutral-400 text-sm">
+					per 1 month
+				</p>
 			</CardHeader>
 			<CardBody>
 				<ul className="p-2 list-disc">

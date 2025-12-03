@@ -8,6 +8,7 @@ import Icons from "../icons"
 import { Button } from "@heroui/react"
 import { twMerge } from "tailwind-merge"
 import { useAuth } from "@/providers/auth-provider"
+import ThemeSwitcher from "../shared/theme-switcher"
 
 export default function Sidebar() {
 	const t = useTranslations()
@@ -25,7 +26,7 @@ export default function Sidebar() {
 	return (
 		<motion.div
 			className={twMerge(
-				"p-2 bg-white border-r border-slate-300",
+				"p-2 bg-white dark:bg-neutral-900 border-r border-neutral-300 dark:border-neutral-700",
 				isCollapsed ? "w-fit" : "w-1/6",
 			)}
 			initial={false}
@@ -38,15 +39,17 @@ export default function Sidebar() {
 					onPress={() => setIsCollapsed(!isCollapsed)}
 					startContent={
 						isCollapsed ? (
-							<Icons.Actions.LastPage className="text-black size-5" />
+							<Icons.Actions.LastPage className="text-black dark:text-neutral-100 size-5" />
 						) : (
-							<Icons.Actions.FirstPage className="text-black size-5" />
+							<Icons.Actions.FirstPage className="text-black dark:text-neutral-100 size-5" />
 						)
 					}
 					isIconOnly={isCollapsed}
 				>
 					{!isCollapsed && (
-						<h1 className="text-xl font-bold text-black">{t("appName")}</h1>
+						<h1 className="text-xl font-bold text-black dark:text-neutral-100">
+							{t("appName")}
+						</h1>
 					)}
 				</Button>
 			</div>
@@ -57,6 +60,7 @@ export default function Sidebar() {
 					))}
 				</ul>
 			</nav>
+			<ThemeSwitcher />
 		</motion.div>
 	)
 }

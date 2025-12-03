@@ -48,10 +48,14 @@ export default function SettingsSecurity() {
 	}
 
 	return (
-		<Card>
+		<Card className="dark:bg-neutral-800">
 			<CardHeader className="flex flex-col items-start">
-				<h3 className="font-semibold">{t("securityTitle")}</h3>
-				<p className="text-slate-500">{t("securityDescription")}</p>
+				<h3 className="font-semibold dark:text-neutral-100">
+					{t("securityTitle")}
+				</h3>
+				<p className="text-neutral-500 dark:text-neutral-400">
+					{t("securityDescription")}
+				</p>
 			</CardHeader>
 			<CardBody>
 				<SecurityCard
@@ -79,8 +83,10 @@ export default function SettingsSecurity() {
 
 				<div className="flex flex-col gap-2">
 					<div>
-						<h3 className="font-semibold">{t("security.deleteAccount")}</h3>
-						<p className="text-slate-500">
+						<h3 className="font-semibold dark:text-neutral-100">
+							{t("security.deleteAccount")}
+						</h3>
+						<p className="text-neutral-500 dark:text-neutral-400">
 							{t("security.deleteAccountDescription")}
 						</p>
 					</div>

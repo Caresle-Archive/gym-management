@@ -33,7 +33,7 @@ const FormContent = () => {
 export default function EquipmentCategoryForm() {
 	return (
 		<motion.div
-			className="w-1/2 p-4 border-l border-slate-300 bg-white flex flex-col overflow-y-auto"
+			className="w-1/2 p-4 border-l border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 flex flex-col overflow-y-auto"
 			variants={appAnimations.general}
 			initial="hidden"
 			animate="visible"

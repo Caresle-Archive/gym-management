@@ -31,7 +31,7 @@ export default function MaintenanceHistoryForm() {
 
 	return (
 		<motion.div
-			className="bg-white flex flex-1 overflow-y-auto flex-col gap-2"
+			className="bg-white dark:bg-neutral-900 flex flex-1 overflow-y-auto flex-col gap-2"
 			variants={appAnimations.general}
 			initial="hidden"
 			animate="visible"

@@ -10,7 +10,7 @@ export default function SubscriptionsTable() {
 
 	if (isMembershipsEmpty) {
 		return (
-			<div className="flex-1 flex flex-col items-center justify-center gap-2 text-neutral-500">
+			<div className="flex-1 flex flex-col items-center justify-center gap-2 text-neutral-500 dark:text-neutral-400">
 				<Icons.Misc.HelpCircle className="size-28" />
 				<p className="font-semibold">
 					No plans found. Please create one to get started.

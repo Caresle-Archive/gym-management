@@ -22,7 +22,9 @@ const Title = () => {
 
 	const title = isEdit ? tEquipment("formTitleEdit") : tEquipment("formTitle")
 
-	return <h2 className="text-xl font-semibold">{title}</h2>
+	return (
+		<h2 className="text-xl font-semibold dark:text-neutral-100">{title}</h2>
+	)
 }
 
 export default function EquipmentFormHeader() {

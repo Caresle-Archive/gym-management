@@ -62,8 +62,10 @@ export default function EquipmentCategoryDeleteModal() {
 				</ModalHeader>
 				<ModalBody>
 					<p>{tEquipment("formCategoryDeleteMsg")}</p>
-					<div className="bg-slate-100 p-2 rounded-lg">
-						<div className="bg-white p-2 rounded-lg">{item.name}</div>
+					<div className="bg-neutral-100 dark:bg-neutral-800 p-2 rounded-lg">
+						<div className="bg-white dark:bg-neutral-700 p-2 rounded-lg">
+							{item.name}
+						</div>
 					</div>
 				</ModalBody>
 				<ModalFooter>

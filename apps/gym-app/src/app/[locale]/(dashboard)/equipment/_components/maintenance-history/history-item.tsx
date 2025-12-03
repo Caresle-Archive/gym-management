@@ -12,9 +12,11 @@ export default function HistoryItem({
 }) {
 	return (
 		<HistoryProvider history={history}>
-			<div className="border px-3 py-2 border-slate-300 rounded-lg">
+			<div className="border px-3 py-2 border-neutral-300 dark:border-neutral-700 rounded-lg">
 				<HistoryTitle />
-				<div className="text-slate-500 capitalize">{history.status}</div>
+				<div className="text-neutral-500 dark:text-neutral-400 capitalize">
+					{history.status}
+				</div>
 				<div className="flex items-center gap-2 my-1">
 					<DateDisplay />
 					<TimeSpent />

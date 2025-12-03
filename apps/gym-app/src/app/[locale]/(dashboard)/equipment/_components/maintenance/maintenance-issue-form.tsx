@@ -28,8 +28,10 @@ const HeaderTitle = () => {
 	const tEquipment = useTranslations(langNamespace.equipment)
 	return (
 		<div>
-			<h2 className="font-semibold">{tEquipment("maintenance.issue.title")}</h2>
-			<p className="text-sm text-slate-500">
+			<h2 className="font-semibold dark:text-neutral-100">
+				{tEquipment("maintenance.issue.title")}
+			</h2>
+			<p className="text-sm text-neutral-500 dark:text-neutral-400">
 				{tEquipment("maintenance.issue.description")}
 			</p>
 		</div>
@@ -112,7 +114,7 @@ export default function MaintenanceIssueForm() {
 				{files.map((file, index) => (
 					<div
 						key={index}
-						className="flex items-center justify-between border border-neutral-200 p-2 rounded-lg"
+						className="flex items-center justify-between border border-neutral-200 dark:border-neutral-700 p-2 rounded-lg"
 					>
 						{file.name}
 						<Button
@@ -130,7 +132,7 @@ export default function MaintenanceIssueForm() {
 
 	return (
 		<motion.div
-			className="bg-white flex flex-1 overflow-y-auto flex-col gap-2"
+			className="bg-white dark:bg-neutral-900 flex flex-1 overflow-y-auto flex-col gap-2"
 			variants={appAnimations.general}
 			initial="hidden"
 			animate="visible"

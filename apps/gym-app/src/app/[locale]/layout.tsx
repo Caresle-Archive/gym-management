@@ -34,7 +34,7 @@ export default async function RootLayout({
 	}
 
 	return (
-		<html lang={locale}>
+		<html lang={locale} suppressHydrationWarning>
 			<head>
 				<script
 					crossOrigin="anonymous"

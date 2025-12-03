@@ -82,7 +82,7 @@ export default function RoleModal() {
 			size="5xl"
 		>
 			<ModalContent>
-				<ModalHeader className="flex items-center gap-2">
+				<ModalHeader className="flex items-center gap-2 dark:text-neutral-100">
 					<Icons.Misc.Users />
 					{tUsers("modalTitle")}
 				</ModalHeader>
@@ -98,7 +98,7 @@ export default function RoleModal() {
 							}
 						/>
 					</div>
-					<div className="flex flex-col overflow-y-auto h-[350px] bg-neutral-100 rounded-lg">
+					<div className="flex flex-col overflow-y-auto h-[350px] bg-neutral-100 dark:bg-neutral-900 rounded-lg">
 						<div className="mt-2 grid grid-cols-2 overflow-y-auto h-fit p-2 gap-2">
 							{permissions.map((permission, index) => (
 								<PermissionItem

@@ -14,7 +14,7 @@ const CategoryItem = ({ category }: { category: EquipmentCategory }) => {
 	const { update } = useEquipmentCategoryDeleteStore.getState()
 
 	return (
-		<div className="p-2 border border-slate-200 rounded-lg flex items-center justify-between">
+		<div className="p-2 border border-neutral-200 dark:border-neutral-700 rounded-lg flex items-center justify-between">
 			<div>{category.name}</div>
 			<div className="flex items-center gap-2">
 				<Button

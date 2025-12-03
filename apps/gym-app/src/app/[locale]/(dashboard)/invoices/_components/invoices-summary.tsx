@@ -42,16 +42,17 @@ export default function InvoicesSummary() {
 			<InvoiceCard
 				title={t("totalPaid")}
 				value={`$ ${summary?.totalPaid ?? "0"}`}
-				className="bg-gradient-to-tr from-green-500 to-green-400 text-white"
+				className="bg-gradient-to-tr from-green-500 to-green-400 text-white dark:from-green-600 dark:to-green-500"
 			/>
 			<InvoiceCard
 				title={t("pending")}
 				value={`$ ${summary?.totalPending ?? "0"}`}
+				className="dark:bg-neutral-800"
 			/>
 			<InvoiceCard
 				title={t("overdue")}
 				value={`$ ${summary?.totalOverdue ?? "0"}`}
-				className="bg-gradient-to-tr from-red-500 to-red-400 text-white"
+				className="bg-gradient-to-tr from-red-500 to-red-400 text-white dark:from-red-600 dark:to-red-500"
 			/>
 		</div>
 	)

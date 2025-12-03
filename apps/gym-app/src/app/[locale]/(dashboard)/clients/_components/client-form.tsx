@@ -87,7 +87,7 @@ const FormContent = () => {
 export default function ClientForm() {
 	return (
 		<motion.div
-			className="w-1/2 p-4 border-l border-slate-300 bg-white"
+			className="w-1/2 p-4 border-l border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"
 			initial={"hidden"}
 			variants={appAnimations.general}
 			animate={"visible"}

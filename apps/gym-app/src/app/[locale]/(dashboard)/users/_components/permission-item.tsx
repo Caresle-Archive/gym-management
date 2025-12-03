@@ -21,13 +21,13 @@ export default function PermissionItem({
 		delete: "danger",
 	}
 
-	const variantKey =
-		variant[permission.actionType?.toLowerCase() as keyof typeof variant] ||
-		"default"
+	const variantKey = (variant[
+		permission.actionType?.toLowerCase() as keyof typeof variant
+	] || "default") as "primary" | "success" | "warning" | "danger" | "default"
 
 	return (
-		<div className="bg-white rounded-lg p-2 flex items-center justify-between transition-all ring-0 hover:ring-2 hover:ring-primary-300 cursor-pointer hover:bg-primary-50">
-			<div className="flex items-center gap-2">
+		<div className="bg-white dark:bg-neutral-800 rounded-lg p-2 flex items-center justify-between transition-all ring-0 hover:ring-2 hover:ring-primary-300 dark:hover:ring-primary-600 cursor-pointer hover:bg-primary-50 dark:hover:bg-primary-900/20">
+			<div className="flex items-center gap-2 dark:text-neutral-100">
 				<Chip color={variantKey} variant="flat" className="uppercase">
 					{permission.actionType}
 				</Chip>
