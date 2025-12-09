@@ -13,4 +13,8 @@ export class StorageService {
 	async deleteFile(filePath: string): Promise<boolean> {
 		return this.storageRepository.deleteFile(filePath)
 	}
+
+	async getFileBuffer(filePath: string): Promise<Buffer | null> {
+		return this.storageRepository.getFileBuffer(filePath)
+	}
 }

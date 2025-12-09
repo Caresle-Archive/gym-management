@@ -53,4 +53,14 @@ export class LocalStorageRepository implements StorageRepository {
 			return false
 		}
 	}
+
+	async getFileBuffer(filePath: string): Promise<Buffer | null> {
+		try {
+			const fileBuffer = fs.readFileSync(filePath)
+			return fileBuffer
+		} catch (error) {
+			console.error("Error getting file buffer from local storage:", error)
+			return null
+		}
+	}
 }
