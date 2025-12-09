@@ -32,4 +32,8 @@ export class InvoiceService {
 	async sendInvoice(invoiceId: string, media: InvoiceMediaMethod) {
 		await this.invoiceRepository.sendInvoice(invoiceId, media)
 	}
+
+	async downloadInvoice(invoiceId: string): Promise<Blob> {
+		return this.invoiceRepository.downloadInvoice(invoiceId)
+	}
 }
