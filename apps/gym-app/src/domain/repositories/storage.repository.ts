@@ -8,4 +8,5 @@ export interface StorageResponse {
 export interface StorageRepository {
 	uploadFile(file: File, path: string): Promise<StorageResponse | null>
 	deleteFile(filePath: string): Promise<boolean>
+	getFileBuffer(filePath: string): Promise<Buffer | null>
 }

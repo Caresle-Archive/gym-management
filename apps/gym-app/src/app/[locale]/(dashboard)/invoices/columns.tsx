@@ -11,6 +11,8 @@ import { useAuth } from "@/providers/auth-provider"
 import { PERMISSIONS } from "@/constants/permissions"
 import { Invoice } from "@/domain/entities/invoice"
 import { useInvoiceShareStore } from "./_states/invoice-share.state"
+import { useMutation } from "@tanstack/react-query"
+import { invoiceConsumer } from "@/application/client/invoice.client"
 
 const columnHelper = createColumnHelper()
 
@@ -23,6 +25,21 @@ export const useColumnsInvoices = () => {
 
 	const canEditInvoice = permissions.includes(PERMISSIONS.UPDATE_INVOICE.name)
 	const canDeleteInvoice = permissions.includes(PERMISSIONS.DELETE_INVOICE.name)
+
+	const mutDownload = useMutation({
+		mutationFn: (invoiceId: string) =>
+			invoiceConsumer.downloadInvoice(invoiceId),
+		onSuccess: blob => {
+			const url = window.URL.createObjectURL(blob)
+			const a = document.createElement("a")
+			a.href = url
+			a.download = `invoice_${Date.now()}.pdf`
+			document.body.appendChild(a)
+			a.click()
+			a.remove()
+			window.URL.revokeObjectURL(url)
+		},
+	})
 
 	return [
 		columnHelper.accessor("id", {
@@ -62,6 +79,10 @@ export const useColumnsInvoices = () => {
 			cell: ({ row }) => {
 				const item = row.original as Invoice
 
+				const onDownload = () => {
+					mutDownload.mutate(item.id)
+				}
+
 				return (
 					<div className="flex items-center gap-2">
 						<Tooltip content={t("table.viewInvoice")}>
@@ -70,7 +91,12 @@ export const useColumnsInvoices = () => {
 							</Button>
 						</Tooltip>
 						<Tooltip content={t("table.downloadInvoice")}>
-							<Button isIconOnly variant="flat" color="default">
+							<Button
+								isIconOnly
+								variant="flat"
+								color="default"
+								onPress={onDownload}
+							>
 								<Icons.Actions.Download />
 							</Button>
 						</Tooltip>

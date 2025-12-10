@@ -15,4 +15,5 @@ export interface InvoiceRepository {
 	update(invoice: Invoice): Promise<Invoice>
 	delete(id: string): Promise<void>
 	sendInvoice(id: string, media: InvoiceMediaMethod): Promise<void>
+	downloadInvoice(id: string): Promise<Blob>
 }

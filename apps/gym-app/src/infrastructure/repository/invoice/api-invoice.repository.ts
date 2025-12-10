@@ -156,4 +156,17 @@ export class ApiInvoiceRepository implements InvoiceRepository {
 			console.error(error)
 		}
 	}
+
+	async downloadInvoice(id: string): Promise<Blob> {
+		try {
+			const response = await axiosInstance.get(`${url}/${id}/download`, {
+				responseType: "blob",
+			})
+
+			return response.data as Blob
+		} catch (error) {
+			console.error(error)
+			return new Blob()
+		}
+	}
 }

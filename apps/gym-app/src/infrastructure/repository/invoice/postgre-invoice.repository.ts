@@ -118,4 +118,13 @@ export class PostgreInvoiceRepository implements InvoiceRepository {
 	sendInvoice(id: string, media: InvoiceMediaMethod): Promise<void> {
 		throw new Error("Method implemented by the facade")
 	}
+
+	async downloadInvoice(id: string): Promise<Blob> {
+		try {
+			return new Blob()
+		} catch (error) {
+			console.error(error)
+			return new Blob()
+		}
+	}
 }
