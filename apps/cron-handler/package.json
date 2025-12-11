@@ -6,7 +6,9 @@
 	"main": "index.js",
 	"scripts": {
 		"start": "node index.js",
-		"dev": "nodemon index.js"
+		"dev": "nodemon index.js",
+		"docker:build": "docker build -t gym-cron-handler .",
+		"docker:run": "docker run --env-file .env gym-cron-handler"
 	},
 	"keywords": [],
 	"author": "",
